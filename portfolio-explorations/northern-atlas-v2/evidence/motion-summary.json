@@ -1,0 +1,74 @@
+{
+  "axes": [
+    "layer",
+    "horizontal CSS pixels",
+    "vertical CSS pixels"
+  ],
+  "atlasToLake": [
+    [
+      "atlas.webp:atlas-scan",
+      -124.4,
+      -19.4
+    ],
+    [
+      "compass",
+      257.2,
+      -558.1
+    ],
+    [
+      "botanical",
+      -344.4,
+      -226.6
+    ],
+    [
+      "lake-base.webp:artboard lake-base",
+      -34.7,
+      -0.0
+    ],
+    [
+      "lake-bank.webp:artboard lake-bank",
+      -162.9,
+      -45.2
+    ],
+    [
+      "painted-pine",
+      -2438.9,
+      1.6
+    ]
+  ],
+  "lakeToExhibition": [
+    [
+      "lake-base.webp:artboard lake-base",
+      -57.6,
+      0.0
+    ],
+    [
+      "lake-bank.webp:artboard lake-bank",
+      -139.0,
+      28.3
+    ],
+    [
+      "painted-pine",
+      -585.0,
+      54.0
+    ]
+  ],
+  "exhibitionToHorizon": [
+    [
+      "night-base.webp:artboard night-base",
+      -31.0,
+      3.7
+    ],
+    [
+      "night-trees.webp:artboard night-trees",
+      80.1,
+      -10.9
+    ],
+    [
+      "night-rail.webp:artboard night-rail",
+      536.3,
+      -185.3
+    ]
+  ],
+  "maximumMatchedReturnDeltaCssPx": 0
+}
