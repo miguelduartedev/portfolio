@@ -1,0 +1,8 @@
+{
+  "initial": "FI-01",
+  "regionAfterActualTouchTap": "FI-19",
+  "regionAfterKeyboardArrow": "FI-21",
+  "fineWheelPixels": 90,
+  "fastWheelForward": "Beyond the Fells",
+  "fastWheelReverse": "Into the North"
+}

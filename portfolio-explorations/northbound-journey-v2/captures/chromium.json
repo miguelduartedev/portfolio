@@ -1,0 +1,92 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.4",
+  "errors": [],
+  "issues": [
+    {
+      "chapter": 1,
+      "violations": []
+    },
+    {
+      "chapter": 2,
+      "violations": []
+    },
+    {
+      "chapter": 3,
+      "violations": []
+    }
+  ],
+  "checks": {
+    "firstTab": "Skip to selected work",
+    "keyboardSkip": "Across the Water",
+    "region": "1.9 people/km²",
+    "experienceLink": "Beyond the Fells",
+    "reversible": true,
+    "deepLake": "Across the Water",
+    "deepFells": "Beyond the Fells",
+    "wheel": 1000,
+    "reduced": {
+      "out": "0",
+      "still": "true",
+      "sleep": "true"
+    },
+    "touchScroll": 365,
+    "mobileRegion": "1.9 people/km²",
+    "noScriptHeadings": [
+      "Miguel Duarte",
+      "MapSculpt",
+      "Lisbon to Helsinki."
+    ],
+    "noScriptUrl": "http://127.0.0.1:4303/journey-v2/#lake",
+    "layout": [
+      {
+        "width": 320,
+        "height": 640,
+        "docWidth": 320,
+        "missing": [],
+        "offOrigin": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "docWidth": 390,
+        "missing": [],
+        "offOrigin": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "docWidth": 768,
+        "missing": [],
+        "offOrigin": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "docWidth": 844,
+        "missing": [],
+        "offOrigin": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "docWidth": 1440,
+        "missing": [],
+        "offOrigin": []
+      }
+    ],
+    "stillMode": {
+      "before": "0.2703929409050542",
+      "after": {
+        "out": "0",
+        "still": "true",
+        "play": "paused"
+      },
+      "resumed": "0.2703929409050542"
+    },
+    "credits": [
+      200,
+      1
+    ]
+  }
+}
