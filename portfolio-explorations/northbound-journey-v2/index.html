@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182c2c" />
+    <meta
+      name="description"
+      content="Travel through Nordic landscapes with Miguel Duarte, a Portuguese software engineer in Helsinki."
+    />
+    <link rel="icon" href="data:," />
+    <title>Miguel Duarte — Northbound Journey V2</title>
+  </head>
+  <body style="margin: 0; background: #182c2c; color: #fff9ec">
+    <noscript>
+      <style>
+        body {
+          font:
+            17px/1.55 system-ui,
+            sans-serif;
+        }
+        main section {
+          box-sizing: border-box;
+          min-height: 100svh;
+          display: grid;
+          align-content: center;
+          text-align: center;
+          padding: 12vh 8vw;
+          background-color: #23393c;
+          background-position: center;
+          background-size: cover;
+        }
+        h1,
+        h2 {
+          font:
+            normal clamp(3.5rem, 8vw, 7rem)/1 Georgia,
+            serif;
+          margin: 0.2em 0;
+        }
+        p {
+          max-width: 42ch;
+          margin: 0.5em auto;
+        }
+        nav {
+          display: flex;
+          justify-content: center;
+          gap: 1em;
+          flex-wrap: wrap;
+        }
+        a {
+          color: inherit;
+          text-underline-offset: 0.2em;
+        }
+        #forest {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/forest.webp);
+        }
+        #lake {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/lake.webp);
+        }
+        #fells {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/fells.webp);
+        }
+        @media (max-width: 640px) {
+          #forest {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/forest-mobile.webp);
+          }
+          #lake {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/lake-mobile.webp);
+          }
+          #fells {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/fells-mobile.webp);
+          }
+        }
+      </style>
+      <main>
+        <section id="forest">
+          <h1>Miguel Duarte</h1>
+          <p>Software engineer. From Lisbon. Based in Helsinki.</p>
+          <nav>
+            <a href="#lake">Work</a><a href="#fells">Experience</a
+            ><a href="https://flowcv.com/resume/ufj2gfikvl">CV</a>
+          </nav>
+        </section>
+        <section id="lake">
+          <h2>MapSculpt</h2>
+          <p>My studio for making maps, one region at a time.</p>
+          <nav>
+            <a href="https://mapsculpt.net/">Open MapSculpt</a
+            ><a href="./maps/mapsculpt-density.webp">Finland map export</a>
+          </nav>
+        </section>
+        <section id="fells">
+          <h2>Lisbon to Helsinki.</h2>
+          <p>
+            At Talkdesk I worked on web applications and the Storybook design
+            system. At Savantiq I led frontend development for a B2B product and
+            contributed across its Python backend.
+          </p>
+          <nav>
+            <a href="https://flowcv.com/resume/ufj2gfikvl">Read my CV</a
+            ><a href="./credits.html">Art credits</a
+            ><a href="#forest">Return to forest</a>
+          </nav>
+        </section>
+      </main>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

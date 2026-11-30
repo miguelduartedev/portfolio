@@ -1,0 +1,216 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Experience } from './Fells'
+import MapChapter from './MapChapter'
+import { Forest, Lake } from './Landscape'
+import { Opening, useOpening } from './Opening'
+
+export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
+const stops = ['forest', 'lake', 'fells']
+const names = ['Into the North', 'Across the Water', 'Beyond the Fells']
+const ease = (v: number) => {
+  const t = Math.min(1, Math.max(0, v))
+  return t * t * (3 - 2 * t)
+}
+export function position(el: HTMLElement, p: number, still = false) {
+  const leave = ease((p - 0.04) / 0.82)
+  const climb = ease((p - 1.12) / 0.74)
+  const vars = {
+    p,
+    out: leave,
+    climb,
+    approach: leave * leave,
+    shore: ease((p - 1.07) / 0.52),
+    ascent: ease((p - 1.16) / 0.56),
+    intro: 1 - ease((p - 0.12) / 0.47),
+    lake: ease((p - 0.56) / 0.27) * (1 - ease((p - 1.12) / 0.23)),
+    end: ease((p - 1.57) / 0.28),
+    veil: 1 - leave,
+  }
+  for (const [key, value] of Object.entries(vars))
+    el.style.setProperty('--' + key, String(value))
+  el.dataset.still = String(still)
+  el.dataset.crossing = p <= 1.16 ? 'lake' : p >= 1.72 ? 'fells' : 'passing'
+}
+export default function Journey() {
+  const track = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const opening = useOpening(
+    stage,
+    !reduced && window.scrollY === 0 && ['', '#forest'].includes(location.hash),
+  )
+  const skipOpening = opening.phase === 'loading' ? opening.skip : undefined
+
+  useLayoutEffect(() => {
+    const chapter = window.location.hash.slice(1)
+    if (stops.includes(chapter))
+      document.getElementById(chapter)?.scrollIntoView()
+  }, [])
+  useLayoutEffect(() => {
+    const q = matchMedia('(prefers-reduced-motion: reduce)')
+    const change = () => setReduced(q.matches)
+    q.addEventListener('change', change)
+    return () => q.removeEventListener('change', change)
+  }, [])
+  useLayoutEffect(() => {
+    if (!skipOpening) return
+    const onScroll = () => {
+      if (window.scrollY > 0) skipOpening()
+    }
+    if (reduced) skipOpening()
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [reduced, skipOpening])
+
+  useLayoutEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const shell = stage.current!,
+        road = track.current!
+      const p = Math.max(
+        0,
+        Math.min(
+          2,
+          (2 * -road.getBoundingClientRect().top) /
+            (road.offsetHeight - shell.offsetHeight),
+        ),
+      )
+      const index = Math.round(p)
+      position(shell, reduced || paused ? index : p, reduced || paused)
+      setCurrent(index)
+      shell.dataset.sleep = String(
+        document.hidden || paused || reduced || p >= 1.91,
+      )
+    }
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [paused, reduced])
+  return (
+    <main className="road" ref={track} onFocusCapture={skipOpening}>
+      <a className="skip" href="#lake">
+        Skip to selected work
+      </a>
+      {stops.map((id, i) => (
+        <span
+          key={id}
+          id={id}
+          tabIndex={-1}
+          className={'destination stop-' + i}
+        />
+      ))}
+      <div
+        className="stage"
+        data-chapter={current}
+        ref={stage}
+        data-entry={opening.phase}
+      >
+        <Lake />
+
+        <div className="wash" />
+        <section className="intro" aria-hidden={current !== 0}>
+          <p className="eyebrow">Software engineer</p>
+          <h1>
+            Miguel <em>Duarte</em>
+          </h1>
+          <p className="origin">
+            From Lisbon <span aria-hidden="true">↗</span> Based in Helsinki
+          </p>
+        </section>
+        <MapChapter active={current === 1} />
+        <Experience active={current === 2} />
+        <Forest />
+        <div className="edges" />
+        <header>
+          <a
+            className="signature"
+            href="#forest"
+            aria-label="Miguel Duarte, introduction"
+          >
+            m<span>/</span>d<span>.</span>
+          </a>
+          <nav aria-label="Portfolio">
+            <a href="#lake">Work</a>
+            <a href="#fells">Experience</a>
+            <a className="cv" href={cv} target="_blank" rel="noreferrer">
+              CV ↗
+            </a>
+          </nav>
+        </header>
+        <nav className="route" aria-label="Jump to chapter">
+          {stops.map((id, i) => (
+            <a
+              key={id}
+              href={'#' + id}
+              aria-label={names[i]}
+              aria-current={current === i ? 'step' : undefined}
+            >
+              <span>0{i + 1}</span>
+              <i />
+            </a>
+          ))}
+        </nav>
+        <footer>
+          <div className="chapter">
+            <span className="micro">
+              Chapter 0{current + 1} <b>/</b> 03
+            </span>
+            <strong>{names[current]}</strong>
+          </div>
+          <a className="travel micro" href={'#' + stops[(current + 1) % 3]}>
+            <i>{current === 2 ? '↑' : '↓'}</i>
+            {current === 0
+              ? 'Scroll to travel'
+              : current === 1
+                ? 'On to the fells'
+                : 'Return to forest'}
+          </a>
+          <div className="tools">
+            <a
+              className="micro"
+              href="./credits.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Art credits ↗
+            </a>
+            <button
+              className="motion micro"
+              disabled={reduced}
+              aria-pressed={paused || reduced}
+              onClick={() => setPaused(!paused)}
+            >
+              {reduced
+                ? 'Reduced motion'
+                : paused
+                  ? 'Enable motion'
+                  : 'Still mode'}
+            </button>
+          </div>
+        </footer>
+      </div>
+      {opening.phase !== 'settled' && !reduced && (
+        <Opening
+          percent={opening.percent}
+          leaving={opening.phase === 'reveal'}
+        />
+      )}
+    </main>
+  )
+}

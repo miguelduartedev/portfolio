@@ -1,0 +1,29 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "errors": [],
+  "issues": [],
+  "checks": {
+    "firstTab": "Skip to selected work",
+    "keyboardSkip": "Across the Water",
+    "region": "1.9 people/km²",
+    "experienceLink": "Beyond the Fells",
+    "reversible": true,
+    "deepLake": "Across the Water",
+    "deepFells": "Beyond the Fells",
+    "wheel": 1000,
+    "stillMode": {
+      "before": "0.2692507383157461",
+      "after": {
+        "out": "0",
+        "still": "true",
+        "play": "paused"
+      },
+      "resumed": "0.2692507383157461"
+    },
+    "credits": [
+      200,
+      1
+    ]
+  }
+}

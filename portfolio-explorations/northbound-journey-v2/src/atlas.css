@@ -1,0 +1,333 @@
+/* The two transparent edges allow the painted lake to show through the survey lines. */
+.map-chapter.lake-atlas {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  padding: 0 9vw;
+  text-shadow: none;
+  transform: none;
+  color: #253e33;
+}
+.atlas-paper {
+  width: clamp(480px, 46vw, 760px);
+  max-width: 100%;
+  position: relative;
+  padding: clamp(17px, 1.7vw, 28px);
+  border: 1px solid #f7f0da95;
+  background-color: #efefdcf5;
+  background-image: linear-gradient(
+    92deg,
+    #f7f2df9c,
+    transparent 38%,
+    #afc1a326 75%
+  );
+  box-shadow:
+    0 14px 45px #1c423027,
+    0 1px 2px #304b3540;
+  transform: translateY(calc((1 - var(--lake)) * 5svh))
+    rotate(calc((1 - var(--lake)) * -1.5deg));
+}
+.atlas-imprint,
+.atlas-colophon,
+.atlas-reading label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.atlas-imprint {
+  padding-bottom: 9px;
+  border-bottom: 1px solid #51655173;
+}
+.atlas-imprint h2 {
+  color: #244436;
+  font:
+    650 clamp(17px, 1.5vw, 25px)/1 DM,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.atlas-imprint span,
+.atlas-reading label,
+.atlas-legend,
+.atlas-north {
+  font:
+    600 9px/1.2 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.atlas-survey {
+  position: relative;
+  height: clamp(200px, 37svh, 410px);
+  background-image:
+    linear-gradient(to right, #6577561c 1px, transparent 1px),
+    linear-gradient(to bottom, #6577561c 1px, transparent 1px);
+  background-size: 37px 37px;
+  background-position: center;
+}
+.atlas-survey::before,
+.atlas-survey::after {
+  content: '+';
+  position: absolute;
+  color: #4f6452;
+  font: 14px/1 monospace;
+}
+.atlas-survey::before {
+  left: -3px;
+  top: 6px;
+}
+.atlas-survey::after {
+  right: -3px;
+  bottom: 7px;
+}
+.atlas-cartouche {
+  position: absolute;
+  top: 8%;
+  left: 2%;
+}
+.atlas-cartouche h3 {
+  font:
+    400 clamp(44px, 5.2vw, 80px)/0.91 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.atlas-cartouche h3 span {
+  display: block;
+  color: #68745b;
+  font-size: 0.62em;
+  font-style: italic;
+  letter-spacing: -0.025em;
+}
+.atlas-cartouche p {
+  font:
+    500 12px/1.3 DM,
+    sans-serif;
+  margin-top: 10px;
+}
+.lake-atlas .chart {
+  position: absolute;
+  left: 41%;
+  top: 3%;
+  height: 94%;
+  width: 51%;
+  filter: none;
+}
+.lake-atlas .chart path {
+  stroke: #f6f1dd;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.lake-atlas .chart path.selected,
+.lake-atlas .chart path:hover {
+  fill: #a44e37;
+  stroke: #fcf7e7;
+  stroke-width: 3;
+}
+.atlas-north {
+  position: absolute;
+  right: 2%;
+  top: 8%;
+  text-align: center;
+}
+.atlas-north svg {
+  display: block;
+  width: 18px;
+  height: 28px;
+  margin-top: 2px;
+}
+.atlas-reading {
+  position: absolute;
+  bottom: 7%;
+  left: 2%;
+  width: clamp(118px, 16vw, 185px);
+}
+.atlas-reading label span {
+  color: #884730;
+  font-size: 9px;
+}
+.atlas-reading select {
+  width: 100%;
+  font:
+    600 clamp(12px, 1vw, 16px)/1.3 DM,
+    sans-serif;
+  border: 0;
+  border-bottom: 1px solid #616f56;
+  padding: 7px 0 5px;
+  border-radius: 0;
+  background: #edf0dc;
+  color: #263e31;
+  cursor: pointer;
+}
+.atlas-reading output {
+  display: block;
+  font:
+    400 clamp(26px, 2.4vw, 40px)/1.2 Passage,
+    serif;
+  margin-top: 5px;
+}
+.atlas-reading small {
+  font:
+    500 10px DM,
+    sans-serif;
+}
+.atlas-legend {
+  display: flex;
+  width: min(65%, 300px);
+  gap: 2px;
+  margin: 5px 0 12px;
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.atlas-legend span {
+  flex: 1;
+}
+.atlas-legend i {
+  display: block;
+  height: 5px;
+  margin-bottom: 4px;
+}
+.atlas-colophon {
+  border-top: 1px solid #51655173;
+  padding-top: 9px;
+  font:
+    600 11px/1.3 DM,
+    sans-serif;
+}
+.atlas-colophon a:first-child {
+  font-weight: 400;
+  margin-right: auto;
+}
+.atlas-colophon a:focus-visible,
+.atlas-reading select:focus-visible {
+  outline-color: #95472f;
+  outline-offset: 2px;
+}
+.atlas-colophon a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .map-chapter.lake-atlas {
+    padding: 0 7.5vw 2svh 4.5vw;
+    justify-items: center;
+  }
+  .atlas-paper {
+    width: 100%;
+    padding: 15px 13px;
+  }
+  .atlas-survey {
+    height: clamp(200px, 33svh, 308px);
+    background-size: 27px 27px;
+  }
+  .atlas-cartouche {
+    left: 0;
+    top: 8%;
+  }
+  .atlas-cartouche h3 {
+    font-size: clamp(42px, 13vw, 68px);
+  }
+  .atlas-reading {
+    width: 41%;
+    left: 0;
+  }
+  .lake-atlas .chart {
+    left: 41%;
+    width: 55%;
+  }
+  .atlas-colophon {
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    font-size: 11px;
+  }
+  .atlas-colophon a:first-child {
+    flex-basis: 100%;
+    font-size: 10px;
+  }
+  .atlas-legend {
+    width: 79%;
+    margin-bottom: 8px;
+  }
+  .atlas-north {
+    right: 0;
+  }
+  .atlas-cartouche p {
+    font-size: 11px;
+  }
+}
+@media (max-height: 580px) and (min-aspect-ratio: 4/3) {
+  .map-chapter.lake-atlas {
+    padding: 0 7vw;
+    justify-items: center;
+  }
+  .atlas-paper {
+    width: 66vw;
+    padding: 8px 14px;
+  }
+  .atlas-survey {
+    height: clamp(128px, 40svh, 200px);
+  }
+  .atlas-imprint {
+    padding-bottom: 5px;
+  }
+  .atlas-cartouche {
+    top: 5%;
+  }
+  .atlas-cartouche h3 {
+    font-size: 37px;
+  }
+  .atlas-cartouche h3 span {
+    display: inline;
+    margin-left: 0.2em;
+  }
+  .atlas-cartouche p {
+    margin-top: 3px;
+    font-size: 10px;
+  }
+  .atlas-reading {
+    bottom: 2%;
+    width: 36%;
+  }
+  .atlas-reading select {
+    padding: 2px 0;
+  }
+  .atlas-reading output {
+    font-size: 24px;
+    margin: 0;
+  }
+  .atlas-legend {
+    margin: 0 0 4px;
+  }
+  .atlas-colophon {
+    padding-top: 4px;
+    font-size: 10px;
+  }
+}
+
+.lake-atlas::before {
+  content: '';
+  position: absolute;
+  inset: 22% 3% 20% 5%;
+  background-image:
+    linear-gradient(to right, #f6efd953 1px, transparent 1px),
+    linear-gradient(to bottom, #f6efd94d 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at 46% 53%, black 8%, transparent 69%);
+  pointer-events: none;
+}
+.atlas-legend .atlas-legend-selected {
+  margin-left: 8px;
+  color: #793c2b;
+}
+.atlas-legend-selected i {
+  background: #a44e37;
+}
+@media (max-width: 680px) {
+  .map-chapter.lake-atlas {
+    padding-inline-end: max(38px, 9vw);
+  }
+  .atlas-legend {
+    width: 100%;
+  }
+}

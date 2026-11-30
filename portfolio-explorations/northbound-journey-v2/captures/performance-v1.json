@@ -1,0 +1,74 @@
+{
+  "engine": "156.0.8078.4",
+  "test": "Cold localhost page, settled before continuous 120-frame scripted scroll, DPR 1. Three trials per viewport. Ambient motion enabled.",
+  "desktop": [
+    {
+      "frameIntervalMs": {
+        "median": 16.700000000000045,
+        "p95": 33.40000000000009,
+        "max": 33.400000000000546
+      },
+      "sceneBytes": 2472880,
+      "imageSources": 13,
+      "rgbaBytes": 84245836,
+      "maxOpeningDecodeWaitMs": 112
+    },
+    {
+      "frameIntervalMs": {
+        "median": 16.699999999999818,
+        "p95": 33.40000000000009,
+        "max": 33.40000000000009
+      },
+      "sceneBytes": 2472880,
+      "imageSources": 13,
+      "rgbaBytes": 84245836,
+      "maxOpeningDecodeWaitMs": 112
+    },
+    {
+      "frameIntervalMs": {
+        "median": 16.699999999999818,
+        "p95": 33.399999999999636,
+        "max": 33.40000000000009
+      },
+      "sceneBytes": 2472880,
+      "imageSources": 13,
+      "rgbaBytes": 84245836,
+      "maxOpeningDecodeWaitMs": 109
+    }
+  ],
+  "mobile": [
+    {
+      "frameIntervalMs": {
+        "median": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "max": 16.800000000000182
+      },
+      "sceneBytes": 596626,
+      "imageSources": 13,
+      "rgbaBytes": 23609048,
+      "maxOpeningDecodeWaitMs": 38
+    },
+    {
+      "frameIntervalMs": {
+        "median": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "max": 16.700000000000273
+      },
+      "sceneBytes": 596626,
+      "imageSources": 13,
+      "rgbaBytes": 23609048,
+      "maxOpeningDecodeWaitMs": 46
+    },
+    {
+      "frameIntervalMs": {
+        "median": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "max": 16.800000000000182
+      },
+      "sceneBytes": 596626,
+      "imageSources": 13,
+      "rgbaBytes": 23609048,
+      "maxOpeningDecodeWaitMs": 37
+    }
+  ]
+}
