@@ -1,0 +1,23 @@
+{
+  "horizontalTouchScrollY": 0,
+  "verticalTouchScrollY": 226,
+  "reducedMotion": {
+    "reduced": true,
+    "animations": [],
+    "selected": "FI-01",
+    "scrollY": 1224
+  },
+  "cpuFrameTiming": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "samples": 60,
+    "medianMs": 50,
+    "p95Ms": 83.4
+  },
+  "withoutWebGL": {
+    "canvasPixels": 921600,
+    "heading": "Miguel Duarte"
+  }
+}

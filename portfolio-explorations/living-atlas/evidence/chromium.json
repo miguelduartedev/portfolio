@@ -1,0 +1,107 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.4",
+  "pageErrors": [],
+  "failedResponses": [],
+  "axe": [
+    {
+      "chapter": "world",
+      "violations": []
+    },
+    {
+      "chapter": "work",
+      "violations": []
+    },
+    {
+      "chapter": "experience",
+      "violations": []
+    }
+  ],
+  "links": {
+    "#experience": 2,
+    "#work": 1,
+    "#world": 0
+  },
+  "skip": [
+    [
+      "Skip to selected work",
+      "#work"
+    ],
+    [
+      "Miguel Duarte",
+      "#world"
+    ],
+    [
+      "Work",
+      "#work"
+    ],
+    [
+      "Experience",
+      "#experience"
+    ],
+    [
+      "I",
+      "#world"
+    ],
+    [
+      "II",
+      "#work"
+    ],
+    [
+      "III",
+      "#experience"
+    ],
+    [
+      "Scroll to unfold ↓",
+      "#work"
+    ]
+  ],
+  "regionBefore": "FI-01",
+  "regionAfter": "FI-19",
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        640
+      ],
+      "pageWidth": 320,
+      "regionVisible": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "regionVisible": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "regionVisible": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "pageWidth": 768,
+      "regionVisible": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "regionVisible": true
+    }
+  ],
+  "wheel": 400,
+  "fast": 2610,
+  "reverse": 0,
+  "noJS": "Miguel Duarte\n\nSoftware engineer. From Lisbon. Based in Helsinki.\n\nMapSculpt\n\nI build a map-making studio for colouring regions, visualising data and exporting finished maps. Explore MapSculpt or view my Finland map.\n\nLisbon to Helsinki\n\nAt Talkdesk in Lisbon, I built web applications and Storybook components. In Helsinki, I led frontend development at Savantiq and contributed to its Python backend.\n\nRead my CV · Email me · Sources"
+}

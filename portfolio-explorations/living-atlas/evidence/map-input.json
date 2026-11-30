@@ -1,0 +1,20 @@
+[
+  {
+    "mobile": false,
+    "x": 797,
+    "y": 198,
+    "id": "FI-19",
+    "selected": "FI-19",
+    "passed": true,
+    "candidateRegions": 19
+  },
+  {
+    "mobile": true,
+    "x": 197,
+    "y": 258,
+    "id": "FI-19",
+    "selected": "FI-19",
+    "passed": true,
+    "candidateRegions": 18
+  }
+]
