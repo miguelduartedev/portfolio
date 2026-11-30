@@ -1,0 +1,278 @@
+[
+  {
+    "progress": 0,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 751.9425090829989,
+        "y": 287.7416005985289,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 628.6689156225021,
+        "y": 386.7745579094477,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 738.9202155636491,
+        "y": 289.41545845221447,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.25,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 768.1983488105617,
+        "y": 246.99139234995098,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 582.8624883026235,
+        "y": 394.1831257293934,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 748.8679059135939,
+        "y": 249.50938229952527,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.5,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 796.4440364485423,
+        "y": 208.85770660317777,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 349.7579057139247,
+        "y": 526.71610795714,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 751.4609513429706,
+        "y": 213.40060249906102,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.75,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 781.162835369797,
+        "y": 457.06339399532584,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": -259.96403339805283,
+        "y": 1061.5563029868601,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 681.7367519369747,
+        "y": 460.9842482563747,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 1,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 749.2947766466484,
+        "y": 716.6694309730224,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": -656.6480678742151,
+        "y": 1460.8707722106228,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 617.47265478157,
+        "y": 718.4224242299924,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 1.5,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 882.3745543923528,
+        "y": 351.6558910778513,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 33.72089815871277,
+        "y": 972.3287246054607,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 796.863965729517,
+        "y": 364.1878589291025,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 2,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 906.488933098553,
+        "y": 171.90303481007146,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 422.781303716247,
+        "y": 638.5731244867194,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 853.5472775673502,
+        "y": 186.64013752478462,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 1,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 749.2947766466484,
+        "y": 716.6694309730224,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": -656.6480678742151,
+        "y": 1460.8707722106228,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 617.47265478157,
+        "y": 718.4224242299924,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.75,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 781.162835369797,
+        "y": 457.06339399532584,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": -259.96403339805283,
+        "y": 1061.5563029868601,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 681.7367519369747,
+        "y": 460.9842482563747,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.5,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 796.4440364485423,
+        "y": 208.85770660317777,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 349.7579057139247,
+        "y": 526.71610795714,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 751.4609513429706,
+        "y": 213.40060249906102,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0.25,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 768.1983488105617,
+        "y": 246.99139234995098,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 582.8624883026235,
+        "y": 394.1831257293934,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 748.8679059135939,
+        "y": 249.50938229952527,
+        "visible": true
+      }
+    ]
+  },
+  {
+    "progress": 0,
+    "points": [
+      {
+        "name": "Helsinki",
+        "x": 751.9425090829989,
+        "y": 287.7416005985289,
+        "visible": true
+      },
+      {
+        "name": "Lisbon",
+        "x": 628.6689156225021,
+        "y": 386.7745579094477,
+        "visible": true
+      },
+      {
+        "name": "Meridian crossing 20°E 60°N",
+        "x": 738.9202155636491,
+        "y": 289.41545845221447,
+        "visible": true
+      }
+    ]
+  }
+]

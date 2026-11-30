@@ -1,0 +1,97 @@
+[
+  {
+    "id": "FI-01",
+    "name": "Uusimaa",
+    "density": 197.5
+  },
+  {
+    "id": "FI-02",
+    "name": "Southwest Finland",
+    "density": 46.6
+  },
+  {
+    "id": "FI-04",
+    "name": "Satakunta",
+    "density": 26.9
+  },
+  {
+    "id": "FI-05",
+    "name": "Kanta-Häme",
+    "density": 32.5
+  },
+  {
+    "id": "FI-06",
+    "name": "Pirkanmaa",
+    "density": 41.4
+  },
+  {
+    "id": "FI-07",
+    "name": "Päijät-Häme",
+    "density": 35.8
+  },
+  {
+    "id": "FI-08",
+    "name": "Kymenlaakso",
+    "density": 34.2
+  },
+  {
+    "id": "FI-09",
+    "name": "South Karelia",
+    "density": 23.3
+  },
+  {
+    "id": "FI-10",
+    "name": "South Savo",
+    "density": 10.1
+  },
+  {
+    "id": "FI-11",
+    "name": "North Savo",
+    "density": 14.3
+  },
+  {
+    "id": "FI-12",
+    "name": "North Karelia",
+    "density": 8.6
+  },
+  {
+    "id": "FI-13",
+    "name": "Central Finland",
+    "density": 17.1
+  },
+  {
+    "id": "FI-14",
+    "name": "South Ostrobothnia",
+    "density": 13.7
+  },
+  {
+    "id": "FI-15",
+    "name": "Ostrobothnia",
+    "density": 24.3
+  },
+  {
+    "id": "FI-16",
+    "name": "Central Ostrobothnia",
+    "density": 13.4
+  },
+  {
+    "id": "FI-17",
+    "name": "North Ostrobothnia",
+    "density": 11.3
+  },
+  {
+    "id": "FI-18",
+    "name": "Kainuu",
+    "density": 3.4
+  },
+  {
+    "id": "FI-19",
+    "name": "Lapland",
+    "density": 1.9
+  },
+  {
+    "id": "FI-21",
+    "name": "Åland",
+    "density": 19.8
+  }
+]

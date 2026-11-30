@@ -1,0 +1,33 @@
+# Geographic sources and rendering
+
+## Physical atlas plates
+
+The opening globe is a contemporary geographic construction. Its engraved coastal lines and graticules are drawn for this portfolio. The adjoining Cassini archive study is separately identified by date and institution.
+
+Natural Earth’s *Natural Earth II with Shaded Relief* (1:50m, release 3.2.0, Tom Patterson / Natural Earth) supplies actual, registered terrain. It uses the equirectangular grid of the source GeoTIFF and its accompanying TFW. The first pixel centre is at 179.983333° W and 89.983333° N. Spacing is one thirtieth of a degree in each direction. Natural Earth’s physical land, lake and river vector layers provide geometry for land masks, coastlines, graduated coastal ink and hydrography. The project uses Natural Earth data in the public domain. Attribution is optional under the provider’s terms. [Raster item](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/) · [Raster download](https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR.zip) · [Land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) · [Natural Earth vector archive](https://github.com/nvkelso/natural-earth-vector/tree/master/geojson) · [Public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
+
+The preparation script takes the raster zip and these three GeoJSONs: `ne_50m_land.geojson`, `ne_50m_lakes.geojson`, `ne_50m_rivers_lake_centerlines.geojson`. It preserves the coordinate system while sampling detail at two scales, grading relief into a sage and ochre palette and tracing offset coastal lines from the land mask. The 3072 × 1536 world plate covers the entire globe. The 2492 × 1728 regional plate covers 28° W to 61° E and 30° N to 78° N. Pixels at identical longitudes and latitudes in both plates register. The regional tile adds detail during the approach. The globe-to-map transformation operates independently of this change in sampling resolution. The original source archive names and output files are documented in the script. [Preparation script](../scripts/prepare-geography.py) · [World plate](../public/geography/world.webp) · [European plate](../public/geography/europe.webp)
+
+To reproduce the two plates and regional geometry, download the inputs into one directory using the local names `living-ne-relief.zip`, `living-ne-land.json`, `living-ne-lakes.json`, `living-ne-rivers.json`, and `living-regions.geojson`. Run `python scripts/prepare-geography.py /path/to/inputs` with NumPy and Pillow installed.
+
+## Finnish region geometry and observations
+
+Statistics Finland / Tilastokeskus, *Regions 2026*, 1:1,000,000 polygons, `maakunta1000k`. The source is the same Statistics Finland geographic fixture cited by MapSculpt. The original coordinates are WGS84 longitude and latitude. Ring simplification and rounding to 0.001° produce `src/boundaries.json`, including multipart regions and Åland. The script also chooses an interior annotation point on each region’s largest polygon. MapSculpt’s existing verified 2025 population density observations from StatFin table 11ra are joined by the matching regional identifier. Outputs are simplified and recoloured. Credit Statistics Finland and identify adaptations when reusing the exhibit. [Geographic fixture](https://github.com/mrauhala/meteocore/blob/main/testdata/regions.geojson) · [2026 regional classification](https://stat.fi/en/luokitukset/maakunta/maakunta_1_20260101) · [StatFin 11ra](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/11ra.px/) · [Statistics Finland terms](https://stat.fi/en/services/statistical-data-services/open-data-and-interfaces) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Lisbon and Helsinki
+
+The city markers use geographic reference points from GeoNames. The Lisbon entry is 38.72509° N, 9.14980° W (ID 2267057). The Helsinki entry is 60.16952° N, 24.93545° E (ID 658225). The route uses spherical linear interpolation between their unit vectors. The reported approximate great-circle distance is computed from the central angle and mean Earth radius of 6371.0088 km. It represents their separation on a sphere. It makes no claim about Miguel’s means of transport or actual itinerary. Coordinate values were transcribed into `src/Geography.ts`; credit GeoNames under CC BY 4.0. [Lisbon record](https://www.geonames.org/2267057/lisbon.html) · [Helsinki record](https://www.geonames.org/658225/helsinki.html) · [GeoNames data terms](https://www.geonames.org/export/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Projection and interaction
+
+Dragging changes the longitude and latitude of the view centre. Native scroll gradually returns that centre to a Finland-oriented frame while changing the scale and projection. For angular distance `c` from the view centre and interpolation `t`, normalised radius is
+
+```
+r = (1 - t) sin(c) + t · 2 sin(c / 2)
+```
+
+At the start this is orthographic; at the regional stage it is Lambert azimuthal equal-area. The common azimuth is preserved. A WebGL fragment shader recovers angular distance from that monotone function using the analytic inverse at the endpoints and five bounded Newton iterations between them. It then computes the latitude and longitude to sample from the two geographic plates. Globe shading uses the recovered unit normal and a fixed light from the upper left. The far hemisphere is clipped at a 90° central angle. Texture longitude wraps at the antimeridian. The flat stage retains a regional hemisphere, avoiding the discontinuity at the antipode of a full-world azimuthal projection.
+
+A transparent 2D ink layer uses the forward equation to register the meridian ring, printed geographic names, the Finnish polygons, great-circle route and city points. Pointer selection uses the same projected Path2D rings as the choropleth. The 2D fallback inverse-projects the same materials at limited raster resolution and draws vector graticules. Requests render on input, resize, texture arrival or opt-in rotation. Shader resources are reused between frames. The stage limits DPR to 1.5. The flat camera also preserves projection and coordinates when expanding from Finland to the Lisbon–Helsinki view.
+
+The globe’s text and physical geography are modern. The finer hydrography and simplified regional polygons have different cartographic source scales, so local coastline generalisations can differ. The CPU fallback uses lower sampling resolution and can render visibly slower on larger displays; it preserves geographic interaction and point correspondence. All source-derived art uses conventional raster processing or original projection mathematics. No generative AI imagery was used.

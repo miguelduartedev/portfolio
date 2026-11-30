@@ -1,0 +1,32 @@
+{
+  "defaultAtRest": true,
+  "arrowRotates": true,
+  "homeRestores": true,
+  "spinMoves": true,
+  "pauseHolds": true,
+  "resetRestores": true,
+  "hashes": {
+    "initial": "3ea9617899ba3b3f3201bf82e181cca8b1dc549202347f0910075834167111a7",
+    "idle": "3ea9617899ba3b3f3201bf82e181cca8b1dc549202347f0910075834167111a7",
+    "arrow": "faf3470e4e41d87e14ab6ccfed18523b1f43ee062db092f0605633cdf920098f",
+    "home": "3ea9617899ba3b3f3201bf82e181cca8b1dc549202347f0910075834167111a7",
+    "spinning": "c0639146ee1b72c5c0259b728708f88f994560ddce21ce240f559a48662e7497",
+    "paused": "a2d589fd65d5ea405ffea8066f98b458c593ba66110a63415c67bc1bb52e0eb0",
+    "pausedLater": "a2d589fd65d5ea405ffea8066f98b458c593ba66110a63415c67bc1bb52e0eb0",
+    "reset": "3ea9617899ba3b3f3201bf82e181cca8b1dc549202347f0910075834167111a7"
+  },
+  "fallback": [
+    {
+      "src": "http://127.0.0.1:4313/living-atlas/stills/world-mobile.webp",
+      "width": 390
+    },
+    {
+      "src": "http://127.0.0.1:4313/living-atlas/stills/work-mobile.webp",
+      "width": 390
+    },
+    {
+      "src": "http://127.0.0.1:4313/living-atlas/stills/experience-mobile.webp",
+      "width": 390
+    }
+  ]
+}
