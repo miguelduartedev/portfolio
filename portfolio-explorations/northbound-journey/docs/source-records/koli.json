@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Landscape from Koli",
+    "titleFi": "Maisema Kolilta",
+    "record": "https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb",
+    "artist": "Eero Järnefelt",
+    "year": "1928",
+    "accession": "A-1994-193",
+    "image": "240342",
+    "imageRights": {
+      "copyright": "CC0",
+      "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.fi",
+      "creditLine": "Kansallisgalleria / Yehia Eweis"
+    },
+    "originalDownload": "https://kokoelma.kansallisgalleria.fi/api/image-download?filename=240342.jpg",
+    "originalSize": [
+      1575,
+      1011
+    ],
+    "sha256": "eea100d98b1497d1e8d1ff3a1a12e1a8b0376a5b92d37cd413ee1f5cfd9fa869"
+  },
+  {
+    "title": "Study from Koli",
+    "titleFi": "Harjoitelma Kolilta",
+    "record": "https://www.finna.fi/Record/kansallisgalleria.451990E5967A65EE59881280D3DC2A2D?lng=en-gb",
+    "artist": "Eero Järnefelt",
+    "year": "1895",
+    "accession": "A III 2640",
+    "image": "270251",
+    "imageRights": {
+      "copyright": "CC0",
+      "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.fi",
+      "creditLine": "Kansallisgalleria / Yehia Eweis"
+    },
+    "originalDownload": "https://kokoelma.kansallisgalleria.fi/api/image-download?filename=270251.jpg",
+    "originalSize": [
+      1575,
+      1220
+    ],
+    "sha256": "205376b5f2a516ea5b8dc2830ecb63c66d65a81c6cea213586fde444662f94b0"
+  },
+  {
+    "title": "Autumn Landscape of Lake Pielisjärvi",
+    "titleFi": "Syysmaisema Pielisjärveltä",
+    "record": "https://www.finna.fi/Record/kansallisgalleria.8CC6648B4672B45688F67F347CC68582?lng=en-gb",
+    "artist": "Eero Järnefelt",
+    "year": "1899",
+    "accession": "A I 694",
+    "image": "2650846",
+    "imageRights": {
+      "copyright": "CC0",
+      "link": "http://creativecommons.org/publicdomain/zero/1.0/deed.fi",
+      "creditLine": "Kansallisgalleria / Hannu Aaltonen"
+    },
+    "originalDownload": "https://kokoelma.kansallisgalleria.fi/api/image-download?filename=2650846.jpg",
+    "originalSize": [
+      3543,
+      1064
+    ],
+    "sha256": "5424a10952fe8437dfb4587c4c6419a1d266b9eddf6ec1472329ff2641d6bc20"
+  }
+]

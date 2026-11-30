@@ -1,0 +1,82 @@
+{
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "errors": []
+    },
+    "webkit": {
+      "version": "27.2",
+      "errors": []
+    }
+  },
+  "layout": {
+    "320x640": {
+      "width": 320,
+      "viewport": 320,
+      "planes": true,
+      "mapFits": true
+    },
+    "390x844": {
+      "width": 390,
+      "viewport": 390,
+      "planes": true,
+      "mapFits": true
+    },
+    "768x1024": {
+      "width": 768,
+      "viewport": 768,
+      "planes": true,
+      "mapFits": true
+    },
+    "844x390": {
+      "width": 844,
+      "viewport": 844,
+      "planes": true,
+      "mapFits": true
+    },
+    "1440x900": {
+      "width": 1440,
+      "viewport": 1440,
+      "planes": true,
+      "mapFits": true
+    }
+  },
+  "accessibility": {
+    "0": [],
+    "1": [],
+    "2": []
+  },
+  "resources": {
+    "lake-atmosphere.webp": 591158,
+    "lake-ridge.webp": 38108,
+    "lake-east-island.webp": 33548,
+    "lake-west-island.webp": 58316,
+    "fells-sky.webp": 605720,
+    "fells-summits.webp": 149606,
+    "pine-east.webp": 45214,
+    "fells-slope.webp": 156238,
+    "wooded-bank.webp": 62342,
+    "fells-rock.webp": 320216,
+    "granite.webp": 54002,
+    "pine-west.webp": 157652,
+    "pine-near.webp": 200760,
+    "lake-ridge-small.webp": 12260,
+    "lake-east-island-small.webp": 7084,
+    "lake-west-island-small.webp": 14196,
+    "lake-atmosphere-small.webp": 92954,
+    "fells-sky-small.webp": 38444,
+    "fells-summits-small.webp": 46238,
+    "wooded-bank-small.webp": 29156,
+    "fells-rock-small.webp": 63662,
+    "fells-slope-small.webp": 38212,
+    "granite-small.webp": 26284,
+    "pine-east-small.webp": 45214,
+    "pine-west-small.webp": 105734,
+    "pine-near-small.webp": 77188
+  },
+  "frameSample": {
+    "samples": 120,
+    "median": 16.699999999999818,
+    "p95": 33.400000000000546
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "buildCommand": "sh scripts/build-journey-preview.sh",
+  "outputDirectory": "dist"
+}
