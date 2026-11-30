@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect, useLayoutEffect } from 'react'
 import regions from './regions.json'
 import { Geography, routeKilometres } from './Geography'
+import { coordinate } from './atlas-instruments'
+import { radians } from './projection'
 
 const ids = ['world', 'work', 'experience']
 const plates = ['The World', 'A Cartographer’s Workshop', 'Two Points on a Map']
@@ -36,6 +38,7 @@ export function Atlas() {
   const stage = useRef<HTMLDivElement>(null),
     road = useRef<HTMLElement>(null),
     canvas = useRef<HTMLCanvasElement>(null)
+  const viewIndex = useRef<HTMLDivElement>(null)
   const camera = useRef({ yaw: 0, pitch: 0 }),
     engine = useRef<Geography | null>(null),
     invalidate = useRef(() => {})
@@ -85,8 +88,7 @@ export function Atlas() {
       )
       const { reduced, auto, selected } = controls.current
       const p = reduced ? Math.round(raw) : raw
-      const index = Math.round(p)
-      setChapter(index)
+      setChapter(Math.round(p))
       if (p > 0 && auto) setAuto(false)
       const rotating = auto && !reduced && !drag.current && p === 0
       if (rotating && last)
@@ -101,14 +103,28 @@ export function Atlas() {
         String(smooth(0.6, 0.9, p) * (1 - smooth(1.08, 1.4, p))),
       )
       s.style.setProperty('--experience', String(smooth(1.55, 1.9, p)))
-      s.style.setProperty('--p', String(p))
       try {
-        engine.current?.render(
+        const view = engine.current?.render(
           p,
           camera.current.yaw,
           camera.current.pitch,
           selected,
         )
+        const index = viewIndex.current
+        if (view && index && p < 0.38) {
+          index.style.setProperty(
+            '--index-x',
+            view.x + view.globeRadius + 28 + 37 * p + 'px',
+          )
+          index.style.setProperty('--index-y', view.y - 18 - 50 * p + 'px')
+          const longitude = ((((view.lon / radians + 180) % 360) + 360) % 360) - 180
+          const coordinates =
+            coordinate(view.lat / radians, 'S', 'N', 1) +
+            ' / ' +
+            coordinate(longitude, 'W', 'E', 1)
+          const label = index.lastElementChild
+          if (label && label.textContent !== coordinates) label.textContent = coordinates
+        }
       } catch {
         engine.current?.destroy()
         engine.current = null
@@ -170,7 +186,6 @@ export function Atlas() {
           Skip to selected work
         </a>
         <div className="paper" aria-hidden="true" />
-        <div className="calibration" aria-hidden="true" />
         <header>
           <a className="ident" href="#world">
             <Compass />
@@ -271,6 +286,12 @@ export function Atlas() {
             drag.current = null
           }}
         />
+        {!fallback && (
+          <div ref={viewIndex} className="view-index" aria-hidden="true">
+            <span>View centre</span>
+            <span />
+          </div>
+        )}
         <section
           className="world-ink chapter-panel"
           inert={chapter !== 0}
@@ -337,17 +358,6 @@ export function Atlas() {
             </a>
           </div>
           <div className="specimen">
-            <div className="north" aria-hidden="true">
-              N
-              <svg viewBox="0 0 16 32" aria-hidden="true">
-                <path
-                  d="M8 1 15 31 8 24 1 31Z"
-                  fill="none"
-                  stroke="currentColor"
-                />
-                <path d="M8 1v23l-7 7Z" fill="currentColor" />
-              </svg>
-            </div>
             <div className="small">Regional atlas · 2025</div>
             <h3>
               Finland <em lang="fi">Suomi</em>

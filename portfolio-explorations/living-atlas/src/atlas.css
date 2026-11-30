@@ -147,32 +147,64 @@ header nav {
 .origin span {
   color: var(--copper);
 }
-.calibration {
+/* The registration label floats over the plate at a slower depth than its rim. */
+.view-index {
   position: absolute;
-  top: 14%;
-  bottom: 14%;
-  left: 1.55%;
-  width: 8px;
-  border-left: 1px solid var(--line);
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 15px,
-    #3c514250 15px 16px
-  );
+  z-index: 2;
+  left: var(--index-x, 100%);
+  top: var(--index-y, 50%);
+  display: grid;
+  gap: 4px;
+  padding-left: 19px;
+  color: #354d40;
+  font: 500 9px/1.4 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: calc(var(--world) * 0.58);
   pointer-events: none;
 }
-.calibration::after {
+.view-index::before {
   content: '';
   position: absolute;
+  top: 4px;
   left: 0;
-  top: 0;
-  height: 100%;
-  width: 15px;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 79px,
-    #3c514270 79px 80px
-  );
+  width: 12px;
+  height: 11px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 1px 100%,
+    linear-gradient(currentColor, currentColor) center / 100% 1px;
+  background-repeat: no-repeat;
+  opacity: 0.68;
+}
+.view-index span + span {
+  letter-spacing: 0.04em;
+}
+@media (max-width: 950px) {
+  .view-index {
+    left: 50%;
+    top: calc(var(--index-y) - min(37vw, 34.5svh) - 8px);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 8px;
+  }
+  .view-index::before {
+    top: 1px;
+    height: 9px;
+  }
+}
+@media (max-width: 719px) {
+  .view-index {
+    top: calc(var(--index-y) - min(46.3vw, 34.5svh) - 5px);
+  }
+}
+@media (max-height: 535px) {
+  .view-index {
+    display: none;
+  }
 }
 .world-name {
   position: absolute;
@@ -569,15 +601,6 @@ footer nav [aria-current] {
   .running {
     font-size: 8px;
   }
-  .calibration {
-    left: 5px;
-    top: 25%;
-    bottom: 25%;
-    width: 3px;
-  }
-  .calibration::after {
-    width: 6px;
-  }
   .identity-note {
     bottom: 13.5%;
     max-width: 56%;
@@ -825,21 +848,6 @@ footer nav [aria-current] {
 .work-note h2 {
   font-size: clamp(44px, 4.65vw, 78px);
 }
-.north {
-  position: absolute;
-  right: 16px;
-  top: 15px;
-  text-align: center;
-  font:
-    9px Georgia,
-    serif;
-}
-.north svg {
-  display: block;
-  width: 12px;
-  height: 24px;
-  margin: 2px auto;
-}
 .key i:nth-child(1) {
   background: #c5ccaf;
 }
@@ -896,9 +904,6 @@ footer::before {
   }
   .work-note h2 {
     font-size: 34px;
-  }
-  .north {
-    display: none;
   }
   .route-legend {
     font-size: 9px;

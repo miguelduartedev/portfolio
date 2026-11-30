@@ -1,4 +1,5 @@
-const radians = Math.PI / 180
+export const radians = Math.PI / 180
+export const earthRadiusKm = 6371.0088
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t
 export const ease = (a: number, b: number, value: number) => {
   const t = Math.max(0, Math.min(1, (value - a) / (b - a)))

@@ -1,10 +1,17 @@
-import { camera, ease, project, type Camera } from './projection'
+import {
+  camera,
+  ease,
+  earthRadiusKm,
+  project,
+  radians as degrees,
+  type Camera,
+} from './projection'
 import { createGlPlate } from './plate-renderer'
 import { createCpuPlate } from './cpu-plate'
 import regions from './regions.json'
 import boundaries from './boundaries.json'
+import { coordinate, drawFinlandInstruments } from './atlas-instruments'
 
-const degrees = Math.PI / 180
 const palette = ['#c5ccaf', '#a0b495', '#829d7e', '#54775e', '#325846']
 const locations = [
   { lon: -9.1498, lat: 38.72509, name: 'Lisbon' },
@@ -50,8 +57,8 @@ const [routeStart, routeEnd] = locations.map(({ lon, lat }) => [
 const centralAngle = Math.acos(
   routeStart.reduce((s, v, i) => s + v * routeEnd[i], 0),
 )
-export const routeKilometres = 6371.0088 * centralAngle
-function geodesic(t: number) {
+export const routeKilometres = earthRadiusKm * centralAngle
+function geodesic(t: number): [number, number] {
   const p = routeStart.map(
     (v, i) =>
       (Math.sin((1 - t) * centralAngle) * v +
@@ -122,8 +129,11 @@ export class Geography {
     const regionAlpha = ease(0.6, 0.92, p) * (1 - ease(1.05, 1.53, p))
     if (regionAlpha > 0.001) this.regions(selected, regionAlpha)
     if (detail > 0.15) this.labels(detail)
+    const scaleAlpha = ease(0.82, 0.99, p) * (1 - ease(1.06, 1.31, p))
+    if (scaleAlpha > 0) drawFinlandInstruments(g, c, scaleAlpha)
     this.points()
     g.globalAlpha = 1
+    return c
   }
   private globeLabels(alpha: number) {
     const c = this.state,
@@ -302,6 +312,9 @@ export class Geography {
       g.setLineDash([8, 2.5])
       g.stroke()
       g.restore()
+
+      const annotation = ease(1.62, 1.96, c.p)
+      if (annotation > 0) this.routeMidpoint(annotation)
     }
     const alpha = Math.max(1 - ease(0.2, 0.56, c.p), ease(1.34, 1.82, c.p))
     if (alpha <= 0) return
@@ -329,8 +342,41 @@ export class Geography {
         ty = pt.y - 6
       g.strokeText(name, tx, ty)
       g.fillText(name, tx, ty)
+      if (c.p > 1.65) {
+        g.globalAlpha = ease(1.65, 1.98, c.p) * 0.64
+        g.font = '9px Inter, sans-serif'
+        const coords =
+          coordinate(lat, 'S', 'N', 2) + ' / ' + coordinate(lon, 'W', 'E', 2)
+        g.strokeText(coords, tx, ty + 15)
+        g.fillText(coords, tx, ty + 15)
+        g.globalAlpha = alpha
+      }
     }
     g.restore()
+  }
+  private routeMidpoint(alpha: number) {
+    const ink = this.ink
+    const mid = this.point(...route[60])
+    const next = this.point(...route[61])
+    const normal = Math.atan2(next.y - mid.y, next.x - mid.x) + Math.PI / 2
+    const dx = Math.cos(normal) * 6
+    const dy = Math.sin(normal) * 6
+    ink.save()
+    ink.globalAlpha = alpha * 0.62
+    ink.strokeStyle = ink.fillStyle = '#713e2c'
+    ink.lineWidth = 0.9
+    ink.beginPath()
+    ink.moveTo(mid.x - dx, mid.y - dy)
+    ink.lineTo(mid.x + dx, mid.y + dy)
+    ink.stroke()
+    if (this.state.w >= 720 && this.state.h > 500) {
+      ink.font = '9px Inter, sans-serif'
+      ink.textAlign = 'left'
+      ink.textBaseline = 'top'
+      const distance = Math.round(routeKilometres / 2).toLocaleString('en-US')
+      ink.fillText('HALFWAY · ' + distance + ' KM', mid.x + dx + 5, mid.y + dy + 14)
+    }
+    ink.restore()
   }
   private fallbackGrid() {
     const c = this.state,
