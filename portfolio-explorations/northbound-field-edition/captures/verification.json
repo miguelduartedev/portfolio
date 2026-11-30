@@ -1,0 +1,149 @@
+{
+  "tests": [
+    "Keyboard skip link, About dialog, Escape dismissal and focus return",
+    "Split lens, keyboard panning and three-plate next/previous wraparound",
+    "Manual pause persists after reload",
+    "Slow and fast scroll in both directions; original plate restored",
+    "All 19 regions, geographic hit testing, two metrics, live editor image and native export",
+    "Visible source credits, external link destinations and return-to-top navigation",
+    "Touch activation, lens drag, dismissal, plate selection and work navigation",
+    "System-reduced motion suppresses animations and scrolling transformations while keeping plate controls",
+    "WebKit mobile-size smoke test of layout, assets, optical lens and About dialog"
+  ],
+  "layout": {
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "workY": 826,
+      "overflow": []
+    },
+    "laptop": {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "workY": 765,
+      "overflow": []
+    },
+    "compact-desktop": {
+      "width": 801,
+      "scrollWidth": 801,
+      "workY": 622,
+      "overflow": []
+    },
+    "tablet": {
+      "width": 768,
+      "scrollWidth": 768,
+      "workY": 1021,
+      "overflow": []
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390,
+      "workY": 832,
+      "overflow": []
+    },
+    "narrow": {
+      "width": 320,
+      "scrollWidth": 320,
+      "workY": 781,
+      "overflow": []
+    },
+    "webkit": {
+      "width": 390,
+      "scrollWidth": 390,
+      "workY": 832,
+      "overflow": []
+    }
+  },
+  "accessibility": {
+    "desktop": [],
+    "colophon": [],
+    "mobile": []
+  },
+  "console": [],
+  "failedResponses": [],
+  "externalRequests": [],
+  "chromium": "156.0.8078.4",
+  "initialAnimation": [
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "ms": 50
+    },
+    {
+      "name": "typeset",
+      "ms": 50
+    },
+    {
+      "name": "typeset",
+      "ms": 50
+    },
+    {
+      "name": "settle-print",
+      "ms": 50
+    },
+    {
+      "name": "ripple",
+      "ms": 50
+    }
+  ],
+  "forwardTrace": [
+    0,
+    0.07874030651935666,
+    0.2402588839949601,
+    0.4421571058394644,
+    0.6440553276839687
+  ],
+  "webkit": "27.2"
+}
