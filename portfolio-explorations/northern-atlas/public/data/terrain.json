@@ -1,0 +1,167 @@
+{
+  "width": 513,
+  "height": 513,
+  "crs": "EPSG:32634",
+  "verticalDatum": "EGM2008",
+  "xmin": 449000,
+  "xmax": 497000,
+  "ymin": 7697000,
+  "ymax": 7745000,
+  "spacingM": 93.75,
+  "cornersLonLat": [
+    [
+      19.676007159096844,
+      69.80786460848526
+    ],
+    [
+      20.922105073027097,
+      69.81280704692219
+    ],
+    [
+      20.92366144244803,
+      69.38236152596912
+    ],
+    [
+      19.702451920827556,
+      69.37753109019658
+    ]
+  ],
+  "heights": "height.u16",
+  "water": "water.u8",
+  "landcover": "cover.u8",
+  "waterClasses": [
+    "land",
+    "ocean",
+    "lake",
+    "river"
+  ],
+  "elevationRangeM": [
+    0,
+    1829
+  ],
+  "landmarks": [
+    {
+      "name": "Lyngseidet",
+      "id": 503944,
+      "kind": "settlement",
+      "lon": 20.21878,
+      "lat": 69.57633,
+      "u": 0.42866751,
+      "v": 0.54537338,
+      "nearestHeightM": 9,
+      "nearestWaterClass": 0,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Lyngseidet&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Olderdalen",
+      "id": 80657,
+      "kind": "settlement",
+      "lon": 20.53705,
+      "lat": 69.60298,
+      "u": 0.68735479,
+      "v": 0.48608988,
+      "nearestHeightM": 4,
+      "nearestWaterClass": 0,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Olderdalen&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Jiehkkevárri",
+      "id": 807012,
+      "kind": "mountain",
+      "lon": 19.87764,
+      "lat": 69.46925,
+      "u": 0.1473458,
+      "v": 0.78979164,
+      "nearestHeightM": 1827,
+      "nearestWaterClass": 0,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Jiehkkev%C3%A1rri&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Lyngen",
+      "id": 200243,
+      "kind": "fjord",
+      "lon": 20.38268,
+      "lat": 69.77968,
+      "u": 0.56641433,
+      "v": 0.07449366,
+      "nearestHeightM": 0,
+      "nearestWaterClass": 1,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Lyngen&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Kåfjorden",
+      "id": 868547,
+      "kind": "fjord",
+      "lon": 20.72914,
+      "lat": 69.51746,
+      "u": 0.84213102,
+      "v": 0.68569933,
+      "nearestHeightM": 0,
+      "nearestWaterClass": 1,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=K%C3%A5fjorden&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Jægervatnet",
+      "id": 321088,
+      "kind": "lake",
+      "lon": 19.90169,
+      "lat": 69.72154,
+      "u": 0.17748408,
+      "v": 0.20411604,
+      "nearestHeightM": 2,
+      "nearestWaterClass": 2,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=J%C3%A6gervatnet&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Rottenvikvatnet",
+      "id": 19962,
+      "kind": "lake",
+      "lon": 20.19893,
+      "lat": 69.60879,
+      "u": 0.41355141,
+      "v": 0.46976042,
+      "nearestHeightM": 505,
+      "nearestWaterClass": 0,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Rottenvikvatnet&utkoordsys=4258&treffPerSide=100"
+    },
+    {
+      "name": "Koppangen",
+      "id": 928016,
+      "kind": "settlement",
+      "lon": 20.26409,
+      "lat": 69.67913,
+      "u": 0.46830316,
+      "v": 0.30702147,
+      "nearestHeightM": 16,
+      "nearestWaterClass": 0,
+      "source": "https://ws.geonorge.no/stedsnavn/v1/navn?sok=Koppangen&utkoordsys=4258&treffPerSide=100"
+    }
+  ],
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N69_00_E019_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N69_00_E019_00_DEM/Copernicus_DSM_COG_10_N69_00_E019_00_DEM.tif",
+      "sha256": "ce1c1a37b811d969712a217adf79be4d01c44d26098ba58b15b4f9b5aceee2e7"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N69_00_E020_00_DEM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N69_00_E020_00_DEM/Copernicus_DSM_COG_10_N69_00_E020_00_DEM.tif",
+      "sha256": "a6d250f094f3930c1f1c20a45c137cf97af80b736fd457c1585552a77572dbec"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N69_00_E019_00_WBM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N69_00_E019_00_DEM/AUXFILES/Copernicus_DSM_COG_10_N69_00_E019_00_WBM.tif",
+      "sha256": "5c284b855d3330fc4be01365ce781abe50a1dadaf8e8bd1829462096bdbe8903"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N69_00_E020_00_WBM.tif",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N69_00_E020_00_DEM/AUXFILES/Copernicus_DSM_COG_10_N69_00_E020_00_WBM.tif",
+      "sha256": "4d959f45e40e17c0fc824c35f5fb72368d4efc6c3bf76f9366d6f6441960e9a0"
+    },
+    {
+      "file": "ESA_WorldCover_10m_2021_v200_N69E018_Map.tif",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N69E018_Map.tif",
+      "sha256": "d1abd253c52f1c4a1875323574910cb815200b70ba3d0d89d5cc765422904f48"
+    }
+  ]
+}

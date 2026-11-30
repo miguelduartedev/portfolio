@@ -1,0 +1,56 @@
+{
+  "nativeTouch": {
+    "before": 0,
+    "after": 135
+  },
+  "workDirect": {
+    "hash": "#work",
+    "scrollY": 1266,
+    "stage": {
+      "part": "1",
+      "ready": "true",
+      "static": "false",
+      "quality": "economy"
+    }
+  },
+  "controlTap": {
+    "label": "Contour ink\nOff",
+    "ariaPressed": "false"
+  },
+  "tabOrder": [
+    "Skip to work",
+    "The Northern Atlas",
+    "Work",
+    "Experience",
+    "CV ↗",
+    "01Atlas sheet",
+    "02Raised relief",
+    "03Fjord passage",
+    "04Horizon",
+    "Scroll to explore ↓",
+    "Motion on",
+    "Sources"
+  ],
+  "deepLinks": [
+    {
+      "hash": "#work",
+      "progress": 1,
+      "target": "SPAN"
+    },
+    {
+      "hash": "#atlas",
+      "progress": 0,
+      "target": "SPAN"
+    },
+    {
+      "hash": "#experience",
+      "progress": 2,
+      "target": "SPAN"
+    },
+    {
+      "hash": "#contact",
+      "progress": 3,
+      "target": "SPAN"
+    }
+  ]
+}

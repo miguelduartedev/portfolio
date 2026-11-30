@@ -1,0 +1,278 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 1,
+    "median": 16.7,
+    "p95": 33.4,
+    "worst": 66.7,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/stills/atlas.webp",
+        157148
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3422630,
+    "canvas": [
+      [
+        792,
+        495
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 2,
+    "median": 16.7,
+    "p95": 33.3,
+    "worst": 49.9,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/stills/atlas.webp",
+        157148
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3422630,
+    "canvas": [
+      [
+        792,
+        495
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 3,
+    "median": 16.7,
+    "p95": 33.4,
+    "worst": 50,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/stills/atlas.webp",
+        157148
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3422630,
+    "canvas": [
+      [
+        792,
+        495
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 1,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 50,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/stills/atlas-mobile.webp",
+        34228
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3299710,
+    "canvas": [
+      [
+        366,
+        792
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 2,
+    "median": 16.7,
+    "p95": 16.7,
+    "worst": 49.9,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/stills/atlas-mobile.webp",
+        34228
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3299710,
+    "canvas": [
+      [
+        366,
+        792
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 3,
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 49.9,
+    "quality": "economy",
+    "entryAssets": [
+      [
+        "/northern-atlas/data/terrain.json",
+        1390
+      ],
+      [
+        "/northern-atlas/data/height.u16",
+        299561
+      ],
+      [
+        "/northern-atlas/data/engraving.webp",
+        2719956
+      ],
+      [
+        "/northern-atlas/stills/atlas-mobile.webp",
+        34228
+      ],
+      [
+        "/northern-atlas/archive/birch.webp",
+        72982
+      ],
+      [
+        "/northern-atlas/archive/paper.webp",
+        7116
+      ]
+    ],
+    "entries": 11,
+    "resourcesBytes": 3299710,
+    "canvas": [
+      [
+        366,
+        792
+      ]
+    ],
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  }
+]

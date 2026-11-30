@@ -1,0 +1,704 @@
+{
+  "samples": [
+    {
+      "name": "Lyngseidet",
+      "uv": [
+        0.42866751,
+        0.54537338
+      ],
+      "meshUV": [
+        0.42866751,
+        0.54537338
+      ],
+      "meshHeightM": 9.269521520967457,
+      "meshSize": 257,
+      "everyVertexHeightMatchesDem": true,
+      "crs": "EPSG:32634",
+      "eastM": 469531.25,
+      "northM": 7718843.75,
+      "grid": [
+        219,
+        279
+      ],
+      "heightM": 9,
+      "waterClass": 0,
+      "worldXZ": [
+        -3.46875,
+        2.15625
+      ]
+    },
+    {
+      "name": "Jiehkkevárri",
+      "uv": [
+        0.1473458,
+        0.78979164
+      ],
+      "meshUV": [
+        0.1473458,
+        0.78979164
+      ],
+      "meshHeightM": 1811.4591202026365,
+      "meshSize": 257,
+      "everyVertexHeightMatchesDem": true,
+      "crs": "EPSG:32634",
+      "eastM": 456031.25,
+      "northM": 7707125,
+      "grid": [
+        75,
+        404
+      ],
+      "heightM": 1827,
+      "waterClass": 0,
+      "worldXZ": [
+        -16.96875,
+        13.875
+      ]
+    },
+    {
+      "name": "Lyngen",
+      "uv": [
+        0.56641433,
+        0.07449366
+      ],
+      "meshUV": [
+        0.56641433,
+        0.07449366
+      ],
+      "meshHeightM": 0,
+      "meshSize": 257,
+      "everyVertexHeightMatchesDem": true,
+      "crs": "EPSG:32634",
+      "eastM": 476187.5,
+      "northM": 7741437.5,
+      "grid": [
+        290,
+        38
+      ],
+      "heightM": 0,
+      "waterClass": 1,
+      "worldXZ": [
+        3.1875,
+        -20.4375
+      ]
+    },
+    {
+      "name": "Jægervatnet",
+      "uv": [
+        0.17748408,
+        0.20411604
+      ],
+      "meshUV": [
+        0.17748408,
+        0.20411604
+      ],
+      "meshHeightM": 2.0000000949949026,
+      "meshSize": 257,
+      "everyVertexHeightMatchesDem": true,
+      "crs": "EPSG:32634",
+      "eastM": 457531.25,
+      "northM": 7735156.25,
+      "grid": [
+        91,
+        105
+      ],
+      "heightM": 2,
+      "waterClass": 2,
+      "worldXZ": [
+        -15.46875,
+        -14.15625
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "progress": 0,
+      "scrollY": 0,
+      "rise": 0,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 0,
+          "x": 478.749,
+          "y": 570.841,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 0,
+          "x": -131.875,
+          "y": 923.169,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 904.504,
+          "y": -253.838,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 0,
+          "x": 135.492,
+          "y": -153.522,
+          "depthKm": 23.75
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 0.25,
+      "scrollY": 337,
+      "rise": 0.4519172636691562,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 4.19,
+          "x": 492.391,
+          "y": 599.927,
+          "depthKm": 22.447
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 818.63,
+          "x": -184.729,
+          "y": 1110.732,
+          "depthKm": 20.305
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 811.832,
+          "y": -235.056,
+          "depthKm": 25.158
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 0.9,
+          "x": 89.21,
+          "y": -58.809,
+          "depthKm": 24.533
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 0.5,
+      "scrollY": 675,
+      "rise": 1.45,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 13.44,
+          "x": 530.586,
+          "y": 651.735,
+          "depthKm": 19.283
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 2626.62,
+          "x": -464.355,
+          "y": 1826.104,
+          "depthKm": 11.296
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 629.056,
+          "y": -131.183,
+          "depthKm": 28.296
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 2.9,
+          "x": -28.851,
+          "y": 143.717,
+          "depthKm": 24.31
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0.001
+        }
+      ]
+    },
+    {
+      "progress": 0.75,
+      "scrollY": 1012,
+      "rise": 2.4456660702535182,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 22.67,
+          "x": 581.981,
+          "y": 676.214,
+          "depthKm": 16.142
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 4430.22,
+          "x": -2660.868,
+          "y": 6514.283,
+          "depthKm": 2.246
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 469.53,
+          "y": 13.101,
+          "depthKm": 30.211
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 4.89,
+          "x": -213.767,
+          "y": 341.922,
+          "depthKm": 21.108
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 1,
+      "scrollY": 1350,
+      "rise": 2.9,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 26.88,
+          "x": 610.046,
+          "y": 675.697,
+          "depthKm": 14.824
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 5253.23,
+          "x": 4470.859,
+          "y": -8488.39,
+          "depthKm": -1.287
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 397.46,
+          "y": 83.23,
+          "depthKm": 30.315
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 5.8,
+          "x": -346.507,
+          "y": 435.544,
+          "depthKm": 18.717
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 1.5,
+      "scrollY": 2025,
+      "rise": 2.1,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 19.47,
+          "x": 380.882,
+          "y": 991.149,
+          "depthKm": 7.063
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 3804.06,
+          "x": 420.674,
+          "y": -373.283,
+          "depthKm": -9.732
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": -250.707,
+          "y": 324.034,
+          "depthKm": 20.163
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 4.2,
+          "x": -6871.632,
+          "y": 2609.828,
+          "depthKm": 2.75
+        }
+      ],
+      "labelErrors": []
+    },
+    {
+      "progress": 2,
+      "scrollY": 2700,
+      "rise": 1.3,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 12.05,
+          "x": 592.027,
+          "y": -683.585,
+          "depthKm": -2.202
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 2354.9,
+          "x": -163.416,
+          "y": 291.453,
+          "depthKm": -14.4
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": -13133.57,
+          "y": 1668.776,
+          "depthKm": 1.55
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 2.6,
+          "x": 1570.09,
+          "y": 150.668,
+          "depthKm": -15.952
+        }
+      ],
+      "labelErrors": []
+    },
+    {
+      "progress": 3,
+      "scrollY": 4050,
+      "rise": 1.3,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 12.05,
+          "x": -767.497,
+          "y": 398.004,
+          "depthKm": -3.517
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 2354.9,
+          "x": -1711.211,
+          "y": 683.473,
+          "depthKm": -8.737
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 2337.101,
+          "y": 434.047,
+          "depthKm": -9.887
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 2.6,
+          "x": 799.845,
+          "y": 446.27,
+          "depthKm": -22.422
+        }
+      ],
+      "labelErrors": []
+    },
+    {
+      "progress": 2,
+      "scrollY": 2700,
+      "rise": 1.3,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 12.05,
+          "x": 592.027,
+          "y": -683.585,
+          "depthKm": -2.202
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 2354.9,
+          "x": -163.416,
+          "y": 291.453,
+          "depthKm": -14.4
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": -13133.57,
+          "y": 1668.776,
+          "depthKm": 1.55
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 2.6,
+          "x": 1570.09,
+          "y": 150.668,
+          "depthKm": -15.952
+        }
+      ],
+      "labelErrors": []
+    },
+    {
+      "progress": 1.5,
+      "scrollY": 2025,
+      "rise": 2.1,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 19.47,
+          "x": 380.882,
+          "y": 991.149,
+          "depthKm": 7.063
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 3804.06,
+          "x": 420.674,
+          "y": -373.283,
+          "depthKm": -9.732
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": -250.707,
+          "y": 324.034,
+          "depthKm": 20.163
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 4.2,
+          "x": -6871.632,
+          "y": 2609.828,
+          "depthKm": 2.75
+        }
+      ],
+      "labelErrors": []
+    },
+    {
+      "progress": 1,
+      "scrollY": 1350,
+      "rise": 2.9,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 26.88,
+          "x": 610.046,
+          "y": 675.697,
+          "depthKm": 14.824
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 5253.23,
+          "x": 4470.859,
+          "y": -8488.39,
+          "depthKm": -1.287
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 397.46,
+          "y": 83.23,
+          "depthKm": 30.315
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 5.8,
+          "x": -346.507,
+          "y": 435.544,
+          "depthKm": 18.717
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 0.75,
+      "scrollY": 1012,
+      "rise": 2.4456660702535182,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 22.67,
+          "x": 581.981,
+          "y": 676.214,
+          "depthKm": 16.142
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 4430.22,
+          "x": -2660.868,
+          "y": 6514.283,
+          "depthKm": 2.246
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 469.53,
+          "y": 13.101,
+          "depthKm": 30.211
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 4.89,
+          "x": -213.767,
+          "y": 341.922,
+          "depthKm": 21.108
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 0.5,
+      "scrollY": 675,
+      "rise": 1.45,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 13.44,
+          "x": 530.586,
+          "y": 651.735,
+          "depthKm": 19.283
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 2626.62,
+          "x": -464.355,
+          "y": 1826.104,
+          "depthKm": 11.296
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 629.056,
+          "y": -131.183,
+          "depthKm": 28.296
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 2.9,
+          "x": -28.851,
+          "y": 143.717,
+          "depthKm": 24.31
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0.001
+        }
+      ]
+    },
+    {
+      "progress": 0.25,
+      "scrollY": 337,
+      "rise": 0.4519172636691562,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 4.19,
+          "x": 492.391,
+          "y": 599.927,
+          "depthKm": 22.447
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 818.63,
+          "x": -184.729,
+          "y": 1110.732,
+          "depthKm": 20.305
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 811.832,
+          "y": -235.056,
+          "depthKm": 25.158
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 0.9,
+          "x": 89.21,
+          "y": -58.809,
+          "depthKm": 24.533
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    },
+    {
+      "progress": 0,
+      "scrollY": 0,
+      "rise": 0,
+      "points": [
+        {
+          "name": "Lyngseidet",
+          "meshHeightM": 0,
+          "x": 478.749,
+          "y": 570.841,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Jiehkkevárri",
+          "meshHeightM": 0,
+          "x": -131.875,
+          "y": 923.169,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Lyngen",
+          "meshHeightM": 0,
+          "x": 904.504,
+          "y": -253.838,
+          "depthKm": 23.75
+        },
+        {
+          "name": "Jægervatnet",
+          "meshHeightM": 0,
+          "x": 135.492,
+          "y": -153.522,
+          "depthKm": 23.75
+        }
+      ],
+      "labelErrors": [
+        {
+          "name": "Lyngseidet",
+          "errorPx": 0
+        }
+      ]
+    }
+  ]
+}
