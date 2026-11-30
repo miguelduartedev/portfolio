@@ -1,0 +1,91 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "errors": [],
+  "http": [],
+  "axe": [],
+  "pointerRegion": {
+    "xy": {
+      "x": 775.427490234375,
+      "y": 257.760009765625
+    },
+    "selected": "FI-19",
+    "originalFill": "#c5cdb0",
+    "selectedFill": "#a45939"
+  },
+  "region": {
+    "prior": "FI-19",
+    "selected": {
+      "value": "FI-01",
+      "label": "Uusimaa"
+    },
+    "count": 19
+  },
+  "wheel": 480,
+  "fastEnd": 4320,
+  "reverse": 0,
+  "fastWheelReturned": true,
+  "skip": {
+    "hash": "#work",
+    "act": "2"
+  },
+  "paused": true,
+  "motionRestored": true,
+  "deepLinks": [
+    {
+      "hash": "atlas",
+      "progress": 0
+    },
+    {
+      "hash": "lake",
+      "progress": 1
+    },
+    {
+      "hash": "work",
+      "progress": 2
+    },
+    {
+      "hash": "experience",
+      "progress": 3
+    }
+  ],
+  "layouts": [
+    [
+      320,
+      640,
+      320
+    ],
+    [
+      390,
+      844,
+      390
+    ],
+    [
+      844,
+      390,
+      844
+    ],
+    [
+      768,
+      1024,
+      768
+    ],
+    [
+      1440,
+      900,
+      1440
+    ]
+  ],
+  "noScript": "Selected work\nExperience\nCV ↗\n\nThe Northern Atlas\n\nMiguel Duarte\n\nSoftware engineer. From Lisbon. Based in Helsinki.\n\nInto the North\n\nLakeside Landscape\n\nAkseli Gallen-Kallela · 1911\n\nMapSculpt\n\nMy map-making studio. The plate shows population density in Finland’s 19 regions in 2025.\n\nExplore MapSculpt ↗\nLisbon to Helsinki\n\nTalkdesk · 2019–2023. Web applications and a shared Storybook design system.\n\nSavantiq · 2023–2026. Frontend ownership for a B2B product and Python backend development.\n\nGet in touch · GitHub · CV\n\nArtwork credits · Return to atlas ↑",
+  "noScriptLinks": [
+    "http://127.0.0.1:4333/northern-atlas-v2/#work",
+    "http://127.0.0.1:4333/northern-atlas-v2/#experience",
+    "https://flowcv.com/resume/ufj2gfikvl",
+    "https://mapsculpt.net/",
+    "mailto:miguelduarte.contact@gmail.com",
+    "https://github.com/miguelduartedev",
+    "https://flowcv.com/resume/ufj2gfikvl",
+    "http://127.0.0.1:4333/northern-atlas-v2/credits.html",
+    "http://127.0.0.1:4333/northern-atlas-v2/#atlas"
+  ]
+}

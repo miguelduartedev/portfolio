@@ -1,0 +1,62 @@
+.static-atlas {
+  color: #1e392e;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+.static-atlas nav {
+  background: #eeeadd;
+  padding: 16px 5vw;
+  display: flex;
+  gap: 24px;
+}
+.static-atlas a {
+  color: inherit;
+  text-decoration: underline;
+}
+.static-atlas section {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 8vw;
+  background-size: cover;
+  background-position: center;
+}
+.static-atlas h1,
+.static-atlas h2 {
+  font:
+    bold clamp(2.4rem, 8vw, 8rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0;
+  text-transform: none;
+}
+.static-atlas section div {
+  max-width: 36rem;
+  padding: 1.5rem;
+  background: #efebddeb;
+}
+.static-atlas #atlas {
+  background-image: url(print/atlas.webp);
+}
+.static-atlas #lake {
+  align-content: end;
+  background-image: url(paint/lake-bank.webp), url(paint/lake-base.webp);
+}
+.static-atlas #work {
+  background: #eeeddd;
+}
+.static-atlas #work img {
+  max-width: min(100%, 36rem);
+  max-height: 70svh;
+  object-fit: contain;
+}
+.static-atlas #experience {
+  align-content: end;
+  background-image:
+    url(paint/night-rail.webp), url(paint/night-trees.webp),
+    url(paint/night-base.webp);
+}
+.static-atlas p {
+  margin: 1em 0;
+}

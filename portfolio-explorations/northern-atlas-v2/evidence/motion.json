@@ -1,0 +1,2127 @@
+[
+  {
+    "v": 0,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -57.59,
+        "y": -36,
+        "w": 1555.19,
+        "h": 972,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 972,
+        "y": -55.81,
+        "w": 676.82,
+        "h": 676.82,
+        "matrix": "matrix(0.961262, -0.275637, 0.275637, 0.961262, 0, 0)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 972,
+        "y": -55.81,
+        "w": 676.82,
+        "h": 676.82,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -146.1,
+        "y": 483.83,
+        "w": 504.42,
+        "h": 573.93,
+        "matrix": "matrix(0.920505, 0.390731, -0.390731, 0.920505, 0, 0)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -146.1,
+        "y": 483.83,
+        "w": 504.42,
+        "h": 573.93,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -112.96,
+        "y": -92.29,
+        "w": 1735.33,
+        "h": 1084.59,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -21.89,
+        "y": -70.23,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 1829.44,
+        "y": -233.85,
+        "w": 1065.93,
+        "h": 1355.5,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, 2412, -18)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 1829.44,
+        "y": -233.85,
+        "w": 1065.93,
+        "h": 1355.5,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.25,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -115.22,
+        "y": -60.34,
+        "w": 1620.6,
+        "h": 1012.88,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1068.21,
+        "y": -122.9,
+        "w": 587.41,
+        "h": 587.41,
+        "matrix": "matrix(0.997075, -0.0764266, 0.0764266, 0.997075, 51.5101, -111.788)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1068.21,
+        "y": -122.9,
+        "w": 587.41,
+        "h": 587.41,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -202.7,
+        "y": 443.34,
+        "w": 481.96,
+        "h": 563.32,
+        "matrix": "matrix(0.945551, 0.325473, -0.325473, 0.945551, -65.7579, -37.244)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -202.7,
+        "y": 443.34,
+        "w": 481.96,
+        "h": 563.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -108.41,
+        "y": -84.87,
+        "w": 1711.56,
+        "h": 1069.74,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -37.98,
+        "y": -68,
+        "w": 1770.87,
+        "h": 1106.8,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 1347.61,
+        "y": -228.73,
+        "w": 1052.75,
+        "h": 1345.67,
+        "matrix": "matrix(0.999123, 0.0418605, -0.0418605, 0.999123, 1928.9, -14.3948)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 1347.61,
+        "y": -228.73,
+        "w": 1052.75,
+        "h": 1345.67,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -207.94,
+        "y": -99.49,
+        "w": 1725.85,
+        "h": 1078.66,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1112.07,
+        "y": -341.78,
+        "w": 665.45,
+        "h": 665.45,
+        "matrix": "matrix(0.96898, 0.24714, -0.24714, 0.96898, 134.39, -291.656)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1112.07,
+        "y": -341.78,
+        "w": 665.45,
+        "h": 665.45,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -292.56,
+        "y": 381.42,
+        "w": 440.93,
+        "h": 540.49,
+        "matrix": "matrix(0.976111, 0.217272, -0.217272, 0.976111, -171.563, -97.1701)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -292.56,
+        "y": 381.42,
+        "w": 440.93,
+        "h": 540.49,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -100.68,
+        "y": -72.92,
+        "w": 1673.33,
+        "h": 1045.84,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -60.94,
+        "y": -63.59,
+        "w": 1708.73,
+        "h": 1067.97,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 572.39,
+        "y": -220.22,
+        "w": 1031.31,
+        "h": 1329.56,
+        "matrix": "matrix(0.999688, 0.0249962, -0.0249962, 0.999688, 1151.59, -8.59396)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 572.39,
+        "y": -220.22,
+        "w": 1031.31,
+        "h": 1329.56,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.75,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -298.8,
+        "y": -137.86,
+        "w": 1828.99,
+        "h": 1143.13,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1148.09,
+        "y": -563.27,
+        "w": 755.86,
+        "h": 755.86,
+        "matrix": "matrix(0.842206, 0.539156, -0.539156, 0.842206, 215.614, -467.928)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1148.09,
+        "y": -563.27,
+        "w": 755.86,
+        "h": 755.86,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -379.35,
+        "y": 324.63,
+        "w": 395.31,
+        "h": 511.5,
+        "matrix": "matrix(0.99409, 0.108561, -0.108561, 0.99409, -275.253, -155.898)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -379.35,
+        "y": 324.63,
+        "w": 395.31,
+        "h": 511.5,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -92.64,
+        "y": -61.21,
+        "w": 1635.85,
+        "h": 1022.42,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -79.95,
+        "y": -58.3,
+        "w": 1647.84,
+        "h": 1029.91,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -187.28,
+        "y": -211.56,
+        "w": 1010.01,
+        "h": 1313.41,
+        "matrix": "matrix(0.999964, 0.00846216, -0.00846216, 0.999964, 389.821, -2.90911)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -187.28,
+        "y": -211.56,
+        "w": 1010.01,
+        "h": 1313.41,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -88.34,
+        "y": -55.22,
+        "w": 1616.67,
+        "h": 1010.43,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -88.34,
+        "y": -55.22,
+        "w": 1616.67,
+        "h": 1010.43,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -576,
+        "y": -207,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -576,
+        "y": -207,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 1.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -139.52,
+        "y": -70.38,
+        "w": 1665.2,
+        "h": 1040.76,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -196.22,
+        "y": -70.91,
+        "w": 1706.8,
+        "h": 1066.76,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -849.44,
+        "y": -181.76,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -273.436, 25.2402)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -849.44,
+        "y": -181.76,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 494.12,
+        "y": 160.94,
+        "w": 798.89,
+        "h": 789.02,
+        "matrix": "matrix(1.09587, 0, 0, 1.09587, -234.122, 105.452)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -197.85,
+        "y": -87.66,
+        "w": 1720.5,
+        "h": 1075.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -323.77,
+        "y": -87.2,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -585, 54)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 398.69,
+        "y": 90,
+        "w": 729,
+        "h": 720,
+        "matrix": "matrix(1, 0, 0, 1, -364.5, 0)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 2.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -197.85,
+        "y": -87.66,
+        "w": 1720.5,
+        "h": 1075.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -323.77,
+        "y": -87.2,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -585, 54)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 306.02,
+        "y": 47.88,
+        "w": 755.76,
+        "h": 746.43,
+        "matrix": "matrix(1.03671, 0, 0, 1.03671, -443.786, -28.9065)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -80.28,
+        "y": -65.68,
+        "w": 1627.14,
+        "h": 1016.97,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -181.82,
+        "y": -86.09,
+        "w": 1715.44,
+        "h": 1072.16,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -426.5,
+        "y": -8.85,
+        "w": 1747.54,
+        "h": 1092.22,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 3,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -197.85,
+        "y": -87.66,
+        "w": 1720.5,
+        "h": 1075.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -323.77,
+        "y": -87.2,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -585, 54)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 196.73,
+        "y": -1.8,
+        "w": 787.32,
+        "h": 777.6,
+        "matrix": "matrix(1.08, 0, 0, 1.08, -537.3, -63)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -76.62,
+        "y": -51.14,
+        "w": 1587.01,
+        "h": 991.89,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -76.62,
+        "y": -51.14,
+        "w": 1587.01,
+        "h": 991.89,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -76.62,
+        "y": -51.14,
+        "w": 1587.01,
+        "h": 991.89,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 2.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -197.85,
+        "y": -87.66,
+        "w": 1720.5,
+        "h": 1075.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -323.77,
+        "y": -87.2,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -585, 54)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 306.02,
+        "y": 47.88,
+        "w": 755.76,
+        "h": 746.43,
+        "matrix": "matrix(1.03671, 0, 0, 1.03671, -443.786, -28.9065)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -80.28,
+        "y": -65.68,
+        "w": 1627.14,
+        "h": 1016.97,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -181.82,
+        "y": -86.09,
+        "w": 1715.44,
+        "h": 1072.16,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -426.5,
+        "y": -8.85,
+        "w": 1747.54,
+        "h": 1092.22,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -197.85,
+        "y": -87.66,
+        "w": 1720.5,
+        "h": 1075.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -323.77,
+        "y": -87.2,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -585, 54)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -1161,
+        "y": -153,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 398.69,
+        "y": 90,
+        "w": 729,
+        "h": 720,
+        "matrix": "matrix(1, 0, 0, 1, -364.5, 0)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 1.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -139.52,
+        "y": -70.38,
+        "w": 1665.2,
+        "h": 1040.76,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -196.22,
+        "y": -70.91,
+        "w": 1706.8,
+        "h": 1066.76,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -849.44,
+        "y": -181.76,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, -273.436, 25.2402)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -849.44,
+        "y": -181.76,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 494.12,
+        "y": 160.94,
+        "w": 798.89,
+        "h": 789.02,
+        "matrix": "matrix(1.09587, 0, 0, 1.09587, -234.122, 105.452)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -345.3,
+        "y": -157.5,
+        "w": 1881.78,
+        "h": 1176.12,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "matrix(0.743145, 0.669131, -0.669131, 0.743145, 257.178, -558.131)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1181.19,
+        "y": -661.93,
+        "w": 772.78,
+        "h": 772.78,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, -328.314, -185.951)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -423.34,
+        "y": 297.06,
+        "w": 370.07,
+        "h": 494.23,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -88.34,
+        "y": -55.22,
+        "w": 1616.67,
+        "h": 1010.43,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -88.34,
+        "y": -55.22,
+        "w": 1616.67,
+        "h": 1010.43,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -576,
+        "y": -207,
+        "w": 999,
+        "h": 1305,
+        "matrix": "matrix(1, 0, 0, 1, 0, 0)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -576,
+        "y": -207,
+        "w": 999,
+        "h": 1305,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.75,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -298.8,
+        "y": -137.86,
+        "w": 1828.99,
+        "h": 1143.13,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1148.09,
+        "y": -563.27,
+        "w": 755.86,
+        "h": 755.86,
+        "matrix": "matrix(0.842206, 0.539156, -0.539156, 0.842206, 215.614, -467.928)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1148.09,
+        "y": -563.27,
+        "w": 755.86,
+        "h": 755.86,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -379.35,
+        "y": 324.63,
+        "w": 395.31,
+        "h": 511.5,
+        "matrix": "matrix(0.99409, 0.108561, -0.108561, 0.99409, -275.253, -155.898)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -379.35,
+        "y": 324.63,
+        "w": 395.31,
+        "h": 511.5,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -92.64,
+        "y": -61.21,
+        "w": 1635.85,
+        "h": 1022.42,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -79.95,
+        "y": -58.3,
+        "w": 1647.84,
+        "h": 1029.91,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": -187.28,
+        "y": -211.56,
+        "w": 1010.01,
+        "h": 1313.41,
+        "matrix": "matrix(0.999964, 0.00846216, -0.00846216, 0.999964, 389.821, -2.90911)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": -187.28,
+        "y": -211.56,
+        "w": 1010.01,
+        "h": 1313.41,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.5,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -207.94,
+        "y": -99.49,
+        "w": 1725.85,
+        "h": 1078.66,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1112.07,
+        "y": -341.78,
+        "w": 665.45,
+        "h": 665.45,
+        "matrix": "matrix(0.96898, 0.24714, -0.24714, 0.96898, 134.39, -291.656)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1112.07,
+        "y": -341.78,
+        "w": 665.45,
+        "h": 665.45,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -292.56,
+        "y": 381.42,
+        "w": 440.93,
+        "h": 540.49,
+        "matrix": "matrix(0.976111, 0.217272, -0.217272, 0.976111, -171.563, -97.1701)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -292.56,
+        "y": 381.42,
+        "w": 440.93,
+        "h": 540.49,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -100.68,
+        "y": -72.92,
+        "w": 1673.33,
+        "h": 1045.84,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -60.94,
+        "y": -63.59,
+        "w": 1708.73,
+        "h": 1067.97,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 572.39,
+        "y": -220.22,
+        "w": 1031.31,
+        "h": 1329.56,
+        "matrix": "matrix(0.999688, 0.0249962, -0.0249962, 0.999688, 1151.59, -8.59396)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 572.39,
+        "y": -220.22,
+        "w": 1031.31,
+        "h": 1329.56,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0.25,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -115.22,
+        "y": -60.34,
+        "w": 1620.6,
+        "h": 1012.88,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 1068.21,
+        "y": -122.9,
+        "w": 587.41,
+        "h": 587.41,
+        "matrix": "matrix(0.997075, -0.0764266, 0.0764266, 0.997075, 51.5101, -111.788)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 1068.21,
+        "y": -122.9,
+        "w": 587.41,
+        "h": 587.41,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -202.7,
+        "y": 443.34,
+        "w": 481.96,
+        "h": 563.32,
+        "matrix": "matrix(0.945551, 0.325473, -0.325473, 0.945551, -65.7579, -37.244)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -202.7,
+        "y": 443.34,
+        "w": 481.96,
+        "h": 563.32,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -108.41,
+        "y": -84.87,
+        "w": 1711.56,
+        "h": 1069.74,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -37.98,
+        "y": -68,
+        "w": 1770.87,
+        "h": 1106.8,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 1347.61,
+        "y": -228.73,
+        "w": 1052.75,
+        "h": 1345.67,
+        "matrix": "matrix(0.999123, 0.0418605, -0.0418605, 0.999123, 1928.9, -14.3948)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 1347.61,
+        "y": -228.73,
+        "w": 1052.75,
+        "h": 1345.67,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  },
+  {
+    "v": 0,
+    "layers": [
+      {
+        "name": "atlas.webp:atlas-scan",
+        "x": -57.59,
+        "y": -36,
+        "w": 1555.19,
+        "h": 972,
+        "matrix": "none"
+      },
+      {
+        "name": "compass",
+        "x": 972,
+        "y": -55.81,
+        "w": 676.82,
+        "h": 676.82,
+        "matrix": "matrix(0.961262, -0.275637, 0.275637, 0.961262, 0, 0)"
+      },
+      {
+        "name": "svg:rose",
+        "x": 972,
+        "y": -55.81,
+        "w": 676.82,
+        "h": 676.82,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 1219.48,
+        "y": 712.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "botanical",
+        "x": -146.1,
+        "y": 483.83,
+        "w": 504.42,
+        "h": 573.93,
+        "matrix": "matrix(0.920505, 0.390731, -0.390731, 0.920505, 0, 0)"
+      },
+      {
+        "name": "pine-study.webp:",
+        "x": -146.1,
+        "y": 483.83,
+        "w": 504.42,
+        "h": 573.93,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-base.webp:artboard lake-base",
+        "x": -112.96,
+        "y": -92.29,
+        "w": 1735.33,
+        "h": 1084.59,
+        "matrix": "none"
+      },
+      {
+        "name": "lake-bank.webp:artboard lake-bank",
+        "x": -21.89,
+        "y": -70.23,
+        "w": 1809.49,
+        "h": 1130.94,
+        "matrix": "none"
+      },
+      {
+        "name": "painted-pine",
+        "x": 1829.44,
+        "y": -233.85,
+        "w": 1065.93,
+        "h": 1355.5,
+        "matrix": "matrix(0.99863, 0.052336, -0.052336, 0.99863, 2412, -18)"
+      },
+      {
+        "name": "pine.webp:",
+        "x": 1829.44,
+        "y": -233.85,
+        "w": 1065.93,
+        "h": 1355.5,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:registration",
+        "x": 57.59,
+        "y": 136.5,
+        "w": 24,
+        "h": 24,
+        "matrix": "none"
+      },
+      {
+        "name": "svg:regions",
+        "x": 577.88,
+        "y": 223.2,
+        "w": 860.22,
+        "h": 849.6,
+        "matrix": "matrix(1.18, 0, 0, 1.18, -119.7, 198)"
+      },
+      {
+        "name": "night-base.webp:artboard night-base",
+        "x": -82.7,
+        "y": -78.02,
+        "w": 1661.17,
+        "h": 1038.24,
+        "matrix": "none"
+      },
+      {
+        "name": "night-trees.webp:artboard night-trees",
+        "x": -275.37,
+        "y": -114.36,
+        "w": 1824.32,
+        "h": 1140.21,
+        "matrix": "none"
+      },
+      {
+        "name": "night-rail.webp:artboard night-rail",
+        "x": -761.26,
+        "y": 41.47,
+        "w": 1883.65,
+        "h": 1177.29,
+        "matrix": "none"
+      }
+    ]
+  }
+]

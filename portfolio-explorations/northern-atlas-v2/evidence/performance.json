@@ -1,0 +1,332 @@
+[
+  {
+    "vp": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 1,
+    "progress": "2.97500",
+    "median": 16.7,
+    "p95": 33.3,
+    "worst": 33.4,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/print/atlas.webp",
+        805368
+      ],
+      [
+        "/northern-atlas-v2/paint/pine.webp",
+        157652
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study.webp",
+        613510
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank.webp",
+        141842
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base.webp",
+        133132
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base.webp",
+        571228
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees.webp",
+        245036
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail.webp",
+        220874
+      ]
+    ],
+    "resourceBytes": 3175870,
+    "decodedImages": 8
+  },
+  {
+    "vp": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 2,
+    "progress": "2.97500",
+    "median": 16.7,
+    "p95": 33.3,
+    "worst": 33.4,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base.webp",
+        133132
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study.webp",
+        613510
+      ],
+      [
+        "/northern-atlas-v2/print/atlas.webp",
+        805368
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank.webp",
+        141842
+      ],
+      [
+        "/northern-atlas-v2/paint/pine.webp",
+        157652
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base.webp",
+        571228
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees.webp",
+        245036
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail.webp",
+        220874
+      ]
+    ],
+    "resourceBytes": 3175870,
+    "decodedImages": 8
+  },
+  {
+    "vp": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 3,
+    "progress": "2.97500",
+    "median": 16.7,
+    "p95": 33.3,
+    "worst": 33.4,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/print/atlas.webp",
+        805368
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base.webp",
+        133132
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank.webp",
+        141842
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study.webp",
+        613510
+      ],
+      [
+        "/northern-atlas-v2/paint/pine.webp",
+        157652
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base.webp",
+        571228
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail.webp",
+        220874
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees.webp",
+        245036
+      ]
+    ],
+    "resourceBytes": 3175870,
+    "decodedImages": 8
+  },
+  {
+    "vp": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 1,
+    "progress": "2.97482",
+    "median": 16.7,
+    "p95": 16.7,
+    "worst": 16.8,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study-mobile.webp",
+        130344
+      ],
+      [
+        "/northern-atlas-v2/print/atlas-mobile.webp",
+        429878
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base-mobile.webp",
+        86976
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank-mobile.webp",
+        99460
+      ],
+      [
+        "/northern-atlas-v2/paint/pine-mobile.webp",
+        105734
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base-mobile.webp",
+        72260
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees-mobile.webp",
+        42096
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail-mobile.webp",
+        40184
+      ]
+    ],
+    "resourceBytes": 1294160,
+    "decodedImages": 8
+  },
+  {
+    "vp": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 2,
+    "progress": "2.97482",
+    "median": 16.7,
+    "p95": 16.7,
+    "worst": 16.8,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study-mobile.webp",
+        130344
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base-mobile.webp",
+        86976
+      ],
+      [
+        "/northern-atlas-v2/print/atlas-mobile.webp",
+        429878
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank-mobile.webp",
+        99460
+      ],
+      [
+        "/northern-atlas-v2/paint/pine-mobile.webp",
+        105734
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base-mobile.webp",
+        72260
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees-mobile.webp",
+        42096
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail-mobile.webp",
+        40184
+      ]
+    ],
+    "resourceBytes": 1294160,
+    "decodedImages": 8
+  },
+  {
+    "vp": {
+      "width": 390,
+      "height": 844
+    },
+    "trial": 3,
+    "progress": "2.97482",
+    "median": 16.7,
+    "p95": 16.8,
+    "worst": 16.8,
+    "assets": [
+      [
+        "/northern-atlas-v2/fonts/inter-latin.woff2",
+        48432
+      ],
+      [
+        "/northern-atlas-v2/fonts/instrument-serif-latin-400-italic.woff2",
+        22128
+      ],
+      [
+        "/northern-atlas-v2/print/atlas-mobile.webp",
+        429878
+      ],
+      [
+        "/northern-atlas-v2/print/pine-study-mobile.webp",
+        130344
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-base-mobile.webp",
+        86976
+      ],
+      [
+        "/northern-atlas-v2/paint/lake-bank-mobile.webp",
+        99460
+      ],
+      [
+        "/northern-atlas-v2/paint/pine-mobile.webp",
+        105734
+      ],
+      [
+        "/northern-atlas-v2/paint/night-base-mobile.webp",
+        72260
+      ],
+      [
+        "/northern-atlas-v2/paint/night-trees-mobile.webp",
+        42096
+      ],
+      [
+        "/northern-atlas-v2/paint/night-rail-mobile.webp",
+        40184
+      ]
+    ],
+    "resourceBytes": 1294160,
+    "decodedImages": 8
+  }
+]
