@@ -1,0 +1,177 @@
+{
+  "rows": {
+    "FI-01": {
+      "2000": 1394199,
+      "2024": 1782300,
+      "density2025": 197.5,
+      "swedishName": "Nyland"
+    },
+    "FI-02": {
+      "2000": 447103,
+      "2024": 494819,
+      "density2025": 46.6,
+      "swedishName": "Egentliga Finland"
+    },
+    "FI-04": {
+      "2000": 232569,
+      "2024": 211261,
+      "density2025": 26.9,
+      "swedishName": "Satakunta"
+    },
+    "FI-05": {
+      "2000": 165307,
+      "2024": 169455,
+      "density2025": 32.5,
+      "swedishName": "Egentliga Tavastland"
+    },
+    "FI-06": {
+      "2000": 453319,
+      "2024": 545406,
+      "density2025": 41.4,
+      "swedishName": "Birkaland"
+    },
+    "FI-07": {
+      "2000": 204912,
+      "2024": 204635,
+      "density2025": 35.8,
+      "swedishName": "Päijänne-Tavastland"
+    },
+    "FI-08": {
+      "2000": 179940,
+      "2024": 157442,
+      "density2025": 34.2,
+      "swedishName": "Kymmenedalen"
+    },
+    "FI-09": {
+      "2000": 136299,
+      "2024": 125083,
+      "density2025": 23.3,
+      "swedishName": "Södra Karelen"
+    },
+    "FI-10": {
+      "2000": 156117,
+      "2024": 129376,
+      "density2025": 10.1,
+      "swedishName": "Södra Savolax"
+    },
+    "FI-11": {
+      "2000": 259639,
+      "2024": 248815,
+      "density2025": 14.3,
+      "swedishName": "Norra Savolax"
+    },
+    "FI-12": {
+      "2000": 176187,
+      "2024": 162091,
+      "density2025": 8.6,
+      "swedishName": "Norra Karelen"
+    },
+    "FI-13": {
+      "2000": 262710,
+      "2024": 274112,
+      "density2025": 17.1,
+      "swedishName": "Mellersta Finland"
+    },
+    "FI-14": {
+      "2000": 200766,
+      "2024": 189929,
+      "density2025": 13.7,
+      "swedishName": "Södra Österbotten"
+    },
+    "FI-15": {
+      "2000": 168077,
+      "2024": 178749,
+      "density2025": 24.3,
+      "swedishName": "Österbotten"
+    },
+    "FI-16": {
+      "2000": 68052,
+      "2024": 67723,
+      "density2025": 13.4,
+      "swedishName": "Mellersta Österbotten"
+    },
+    "FI-17": {
+      "2000": 372639,
+      "2024": 418331,
+      "density2025": 11.3,
+      "swedishName": "Norra Österbotten"
+    },
+    "FI-18": {
+      "2000": 85736,
+      "2024": 69639,
+      "density2025": 3.4,
+      "swedishName": "Kajanaland"
+    },
+    "FI-19": {
+      "2000": 191768,
+      "2024": 176151,
+      "density2025": 1.9,
+      "swedishName": "Lappland"
+    },
+    "FI-21": {
+      "2000": 25776,
+      "2024": 30654,
+      "density2025": 19.8,
+      "swedishName": "Åland"
+    }
+  },
+  "source": {
+    "query": {
+      "query": [
+        {
+          "code": "alue_23_20260101",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "MK01",
+              "MK02",
+              "MK04",
+              "MK05",
+              "MK06",
+              "MK07",
+              "MK08",
+              "MK09",
+              "MK10",
+              "MK11",
+              "MK12",
+              "MK13",
+              "MK14",
+              "MK15",
+              "MK16",
+              "MK17",
+              "MK18",
+              "MK19",
+              "MK21"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "vaerak-vaesto",
+              "vaerak-vaesto_maa_pa"
+            ]
+          }
+        },
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2000",
+              "2024",
+              "2025"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "sha256": "5375dacf11f51781214ce67f905fea049634ceec38f3f0cc0f99900e74f241ac",
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/sv/StatFin/vaerak/11ra.px"
+  }
+}
