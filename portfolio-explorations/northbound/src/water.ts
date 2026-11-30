@@ -48,7 +48,7 @@ export async function animatePrint(
   signal: AbortSignal,
 ) {
   const mask = new Image()
-  mask.src = "/art/depth.webp"
+  mask.src = `${import.meta.env.BASE_URL}art/depth.webp`
   await Promise.all([mask.decode(), plate.decode()])
   if (signal.aborted) return
   const gl = canvas.getContext("webgl", {

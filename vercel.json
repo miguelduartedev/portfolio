@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build && node scripts/build-northbound-preview.mjs",
+  "rewrites": [
+    {
+      "source": "/portfolio-explorations/northbound",
+      "destination": "/portfolio-explorations/northbound/index.html"
+    }
+  ]
+}

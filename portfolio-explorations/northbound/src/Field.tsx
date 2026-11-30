@@ -11,10 +11,10 @@ function Plate({ drawing = false }: { drawing?: boolean }) {
   const base = drawing ? "drawing" : "northern-water"
   return (
     <picture>
-      <source media="(max-width: 680px)" srcSet={`/art/${base}-small.webp`} />
+      <source media="(max-width: 680px)" srcSet={`${import.meta.env.BASE_URL}art/${base}-small.webp`} />
       <img
         className="print"
-        src={`/art/${base}.webp`}
+        src={`${import.meta.env.BASE_URL}art/${base}.webp`}
         alt=""
         fetchPriority={drawing ? "low" : "high"}
       />

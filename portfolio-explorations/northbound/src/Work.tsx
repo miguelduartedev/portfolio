@@ -184,7 +184,7 @@ export function Work() {
           </button>
         </div>
         <img
-          src="/art/finland-export.webp"
+          src={`${import.meta.env.BASE_URL}art/finland-export.webp`}
           loading="lazy"
           alt="MapSculpt’s published map of Finland’s 2025 population density, with regional labels and a colour legend."
         />
