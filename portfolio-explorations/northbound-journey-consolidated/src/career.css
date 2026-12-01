@@ -1,5 +1,6 @@
 .career-layout {
   --career-rule: #29443875;
+  --career-column-gap: 18px;
   position: absolute;
   top: clamp(87px, 13svh, 150px);
   inset-inline: max(var(--pad), 7.5vw);
@@ -64,11 +65,20 @@
   font: normal clamp(26px, 2.45vw, 42px)/1.06 Passage, Georgia, serif;
 }
 
+.career-figures,
+.career-expertise {
+  position: relative;
+  inset-inline-start: clamp(-104px, -5.5vw, -24px);
+  max-width: 430px;
+}
+.career-figures,
+.career-expertise dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--career-column-gap);
+}
 .career-figures {
   grid-area: figures;
-  display: grid;
-  grid-template-columns: max-content max-content;
-  gap: clamp(24px, 4vw, 84px);
   align-self: center;
   padding-bottom: 5px;
   font-size: clamp(12px, 1vw, 16px);
@@ -91,18 +101,13 @@
 
 .career-expertise {
   grid-area: expertise;
-  position: relative;
-  inset-inline-start: clamp(-104px, -5.5vw, -24px);
   border-top: 1px solid var(--career-rule);
   padding-top: 12px;
   margin-top: clamp(-64px, -6.4svh, -32px);
-  max-width: 430px;
 }
 .career-expertise dl {
   margin: 12px 0 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px 18px;
+  row-gap: 12px;
 }
 .career-expertise dt {
   font-size: clamp(13px, 1.05vw, 17px);
@@ -143,6 +148,7 @@
 
 @media (max-width: 740px) and (orientation: portrait) {
   .career-layout {
+    --career-column-gap: 12px;
     top: clamp(73px, 10.4svh, 105px);
     left: max(var(--pad), 6.5vw);
     right: max(45px, 11vw);
@@ -155,6 +161,8 @@
     margin-top: 9px;
   }
   .career-figures {
+    inset-inline-start: 0;
+    grid-template-columns: max-content max-content;
     gap: clamp(20px, 7vw, 45px);
     padding: 0;
   }
@@ -182,7 +190,7 @@
   }
   .career-expertise dl {
     margin-top: 7px;
-    gap: 8px 12px;
+    row-gap: 8px;
   }
 }
 @media (max-height: 700px) and (max-width: 740px) and (orientation: portrait) {
@@ -202,6 +210,7 @@
 }
 @media (max-height: 580px) and (min-aspect-ratio: 4/3) {
   .career-layout {
+    --career-column-gap: 10px;
     top: max(70px, 16svh);
     inset-inline: 8vw;
     column-gap: 7vw;
@@ -230,6 +239,6 @@
   }
   .career-expertise dl {
     margin-top: 6px;
-    gap: 6px 10px;
+    row-gap: 6px;
   }
 }
