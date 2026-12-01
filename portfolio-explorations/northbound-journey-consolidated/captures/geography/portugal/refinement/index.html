@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lisboa · Map and foreground refinement</title>
+  <style>
+    * { box-sizing: border-box }
+    html { background: #f2edde; color: #23392f; font: 16px/1.5 system-ui, sans-serif }
+    body { max-width: 77rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem }
+    h1, h2 { font: normal 2rem/1.1 Georgia, serif }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.7rem); margin: .55em 0 .22em }
+    h2 { margin: 2rem 0 1rem }
+    a { color: inherit; text-underline-offset: .2em }
+    p { max-width: 68ch }
+    .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.15rem }
+    .settled { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 1rem }
+    figure { margin: 0 }
+    img, video { display: block; width: 100%; height: auto }
+    figcaption { padding: .35rem 0 .8rem }
+    @media (max-width: 650px) {
+      .settled { grid-template-columns: 1fr }
+      .portrait { max-width: 22rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../../#portugal">← Open Lisboa</a>
+    <h1>Lisboa.</h1>
+    <p>The live map shows mainland Portugal above the terrace. The foreground cutout preserves pixels from Børre Høstland’s 4,000 × 3,030 photograph of Johan Fredrik Eckersberg’s <cite>View of Funchal, Madeira</cite>, Nasjonalmuseet, CC BY 4.0. <a href="../../../../credits.html">Artwork credits</a></p>
+    <h2>Desktop and mobile</h2>
+    <div class="settled">
+      <figure><a href="desktop.jpg"><img src="desktop.jpg" alt="The focused mainland Portugal map and Lisboa marker above the painted Madeira terrace"></a><figcaption>Desktop · 1440 × 900</figcaption></figure>
+      <figure class="portrait"><a href="mobile.jpg"><img src="mobile.jpg" alt="Portrait composition with the entire Portugal outline above the Lisboa text and flowers"></a><figcaption>Mobile · 390 × 844</figcaption></figure>
+    </div>
+    <h2>Before and after</h2>
+    <figure><a href="before-after.jpg"><img loading="lazy" src="before-after.jpg" alt="The sprawling earlier Iberia map alongside the smaller focused map above the terrace"></a></figure>
+    <h2>Foreground contours</h2>
+    <figure><a href="alpha-comparison.jpg"><img loading="lazy" src="alpha-comparison.jpg" alt="Previous and revised cutouts of the agave, roses, geraniums, stonework and musician at source resolution"></a><figcaption>Open the full-size 100% comparison</figcaption></figure>
+    <figure><a href="alpha-inspection.jpg"><img loading="lazy" src="alpha-inspection.jpg" alt="Refined petals, stems, gaps, musician and leaf tips at 200% on ivory, dark green and blue-green backgrounds"></a><figcaption>Open the full-size 200% inspection</figcaption></figure>
+    <h2>Scroll walkthroughs</h2>
+    <div class="plates">
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="forward.webm"></video><figcaption><a href="forward.webm">Globe → Lisboa → European route</a></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="reverse.webm"></video><figcaption><a href="reverse.webm">European route → Lisboa → globe</a></figcaption></figure>
+    </div>
+    <p><a href="verification.json">Map fit, pixel separation and chapter comparisons</a></p>
+  </main>
+</body>
+</html>

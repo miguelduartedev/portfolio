@@ -26,10 +26,14 @@ The transparent editing masters in `artwork/funchal/masters/` share the original
 
 The sky sits furthest back. The hills move a little faster, the cultivated slopes faster still, and the balustrade passes closest to the viewer. The cartographic surface sits between the villa and garden planes. The upper portion of the image remains visible behind the feathered map edges.
 
+The foreground refinement retraces the balustrade, pots, leaf tips, petals, stems, gaps between branches, and the musician’s hat and instrument in `scripts/funchal_garden.py`. The fitted contours use a feather radius below one source pixel. The foreground keeps the reproduction’s RGB pixels, and the existing hillside underlap extends only behind recovered edges to avoid duplicate foliage or instrument detail during motion.
+
 Regenerate the derivatives and contact sheet from the verified original with Python, Pillow and NumPy.
 
 ```sh
 python3 scripts/prepare-funchal.py /path/to/commons-original.jpg
 ```
+
+Pass `--foreground-only` to refresh the garden and its underlying villa plane while retaining the other outputs.
 
 [Source, assembled view and transparent layers on light and dark backgrounds](../captures/funchal-layers.jpg)

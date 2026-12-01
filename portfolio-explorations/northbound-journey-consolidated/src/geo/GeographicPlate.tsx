@@ -172,6 +172,7 @@ export default function GeographicPlate(props: Props) {
       vars.setProperty('--geo-r', c.globeRadius + 'px')
       vars.setProperty('--geo-mx', c.maskX + 'px')
       vars.setProperty('--geo-my', c.maskY + 'px')
+      vars.setProperty('--geo-focus', String(c.focus))
       host.dataset.longitude = (c.lon / radians).toFixed(4)
       host.dataset.latitude = (c.lat / radians).toFixed(4)
       host.dataset.route = routeReveal(p).toFixed(4)

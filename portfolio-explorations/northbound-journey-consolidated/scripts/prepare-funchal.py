@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+from funchal_garden import garden_alpha
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/geography/funchal"
 MASTERS = ROOT / "artwork/funchal/masters"
@@ -198,18 +200,26 @@ def apply_alpha(canvas, matte):
     return result
 
 
-def make_study(original):
-    garden = contour_mask(original.size, WALL)
+def foreground_planes(original):
+    garden = garden_alpha(original.size, SCALE)
+    # Keep the existing hillside underlap and extend it only behind recovered edges.
+    repair = ImageChops.lighter(garden, contour_mask(original.size, WALL))
     for outline in [AGAVE, ROSES, LEFT_BLOOMS, RIGHT_BLOOMS, MUSICIAN]:
-        garden = ImageChops.lighter(garden, contour_mask(original.size, outline, 0.48))
-    middle = clear_garden(original, garden)
+        repair = ImageChops.lighter(repair, contour_mask(original.size, outline, 0.48))
+    middle = clear_garden(original, repair)
+    return {
+        "villas": apply_alpha(middle, bottom_mask(original.size, VILLAGES)),
+        "garden": apply_alpha(original, garden),
+    }
+
+
+def make_study(original):
     distant = beneath_ridge(original, VILLAGES)
     sky = beneath_ridge(original, RIDGE, sky=True)
     return {
         "sky": sky,
         "hills": apply_alpha(distant, distant_matte(original.size)),
-        "villas": apply_alpha(middle, bottom_mask(original.size, VILLAGES)),
-        "garden": apply_alpha(original, garden),
+        **foreground_planes(original),
         "still": original,
     }
 
@@ -264,6 +274,8 @@ def save_sheet(planes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
+    parser.add_argument("--foreground-only", action="store_true",
+                        help="Refresh the garden cutout and the hillside directly beneath it.")
     args = parser.parse_args()
     digest = hashlib.sha256(args.source.read_bytes()).hexdigest()
     if digest != SOURCE_HASH:
@@ -271,6 +283,9 @@ def main():
     for directory in [OUT, MASTERS, CAPTURES]:
         directory.mkdir(parents=True, exist_ok=True)
     portrait = Image.open(args.source).convert("RGB")
+    if args.foreground_only:
+        save_runtime(foreground_planes(portrait))
+        return
     planes = make_study(portrait)
     save_runtime(planes)
     save_sheet(planes)
