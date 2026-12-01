@@ -8,20 +8,26 @@ const rise = (p: number, from: number, to: number) => {
   return t * t * (3 - 2 * t)
 }
 function Painting({
-  city,
+  place,
   name,
 }: {
-  city: 'lisboa' | 'haminalahti'
+  place: 'funchal' | 'haminalahti'
   name: string
 }) {
-  const path = base + 'geography/' + city + '/' + name
+  const path = base + 'geography/' + place + '/' + name
+  const responsiveMadeira = place === 'funchal'
   return (
     <picture className={'painting paint-' + name} aria-hidden="true">
       <source
         media="(max-width: 640px) and (orientation: portrait)"
         srcSet={path + '-mobile.webp'}
       />
-      <img alt="" draggable="false" src={path + '.webp'} />
+      {responsiveMadeira && <source srcSet={path + '.webp'} />}
+      <img
+        alt=""
+        draggable="false"
+        src={responsiveMadeira ? undefined : path + '.webp'}
+      />
     </picture>
   )
 }
@@ -105,12 +111,18 @@ export default function PersonalGeography({
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
     depart = rise(p, 4.01, 4.83)
+  const madeiraVisible = p > 2.65 && p < 4.91
   const paper = rise(p, 4.11, 4.91),
     finn = rise(p, 5.04, 5.99)
   const vars = {
     '--world-in': enter,
     '--city': city,
     '--city-out': depart,
+    '--madeira-hills': rise(p, 3.15, 3.78),
+    '--madeira-villas': rise(p, 3.24, 3.97),
+    '--madeira-garden': rise(p, 3.34, 4),
+    '--madeira-depart': rise(p, 4.02, 4.78),
+    '--madeira-map': rise(p, 3.58, 4) * (1 - rise(p, 4, 4.65)),
     '--paper': paper,
     '--fin': finn,
     '--coast': rise(p, 5.07, 5.81),
@@ -127,17 +139,18 @@ export default function PersonalGeography({
       data-region={Math.round(p)}
       aria-hidden={p <= 2}
     >
-      {p > 2.65 && p < 5.2 && (
-        <div className="lisboa-environment">
-          <Painting city="lisboa" name="panorama" />
-          <Painting city="lisboa" name="rooftops" />
+      {madeiraVisible && (
+        <div className="madeira-environment">
+          <Painting place="funchal" name="sky" />
+          <Painting place="funchal" name="hills" />
+          <Painting place="funchal" name="villas" />
         </div>
       )}
       <div className="atlas-paper" />
       {p >= 4.75 && (
         <div className="finnish-environment">
           {['distance', 'woodland', 'terrace'].map((name) => (
-            <Painting key={name} city="haminalahti" name={name} />
+            <Painting key={name} place="haminalahti" name={name} />
           ))}
         </div>
       )}
@@ -154,13 +167,12 @@ export default function PersonalGeography({
         </picture>
       )}
       <Compass />
-      {p > 2.65 && p < 5.2 && (
-        <div className="lisboa-street">
-          <Painting city="lisboa" name="stairs" />
-          <Painting city="lisboa" name="colonnade" />
+      {madeiraVisible && (
+        <div className="madeira-foreground">
+          <Painting place="funchal" name="garden" />
         </div>
       )}
-      {p >= 4.75 && <Painting city="haminalahti" name="pine" />}
+      {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p}>
         <p className="geo-kicker">A personal geography</p>
         <h2 id="geo-title-3">

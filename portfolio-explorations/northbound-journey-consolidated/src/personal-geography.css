@@ -2,8 +2,8 @@
 .personal-geography .painting,
 .geographic-surface,
 .geographic-rock,
-.lisboa-environment,
-.lisboa-street,
+.madeira-environment,
+.madeira-foreground,
 .atlas-paper,
 .finnish-environment {
   position: absolute;
@@ -53,17 +53,45 @@
     rotate(calc(-16deg + 90deg * var(--dial-drift)));
   filter: drop-shadow(0 1px 1px #38443277);
 }
-.lisboa-environment {
+.madeira-environment {
   opacity: calc(var(--city) * (1 - var(--paper)));
+  mask-image: linear-gradient(
+    202deg,
+    transparent calc(70% - 105% * var(--city)),
+    #000 calc(100% - 100% * var(--city))
+  );
 }
-.paint-panorama {
-  transform: scale(calc(1.02 + 0.08 * (1 - var(--city))));
+.madeira-environment img,
+.madeira-foreground img {
+  object-position: 50% 62%;
 }
-.paint-rooftops {
-  transform: translateY(
-      calc((1 - var(--city)) * 40svh + var(--city-out) * 13svh)
+.madeira-environment .paint-sky {
+  transform: scale(calc(1 + 0.048 * (1 - var(--city))));
+}
+.madeira-environment .paint-hills {
+  transform: translate(
+      calc((1 - var(--madeira-hills)) * 2.5vw - var(--city-out) * 2vw),
+      calc((1 - var(--madeira-hills)) * 10svh + var(--city-out) * 3svh)
     )
-    scale(1.02);
+    scale(calc(1 + 0.06 * (1 - var(--madeira-hills)) + 0.05 * var(--city-out)));
+}
+.madeira-environment .paint-villas {
+  transform: translate(
+      calc((1 - var(--madeira-villas)) * 6vw + var(--city-out) * 9vw),
+      calc((1 - var(--madeira-villas)) * 19svh + var(--city-out) * 12svh)
+    )
+    scale(calc(1 + 0.14 * (1 - var(--madeira-villas)) + 0.2 * var(--city-out)));
+}
+.madeira-foreground .paint-garden {
+  opacity: calc(var(--madeira-garden) * (1 - var(--paper)));
+  transform: translate(
+      calc((1 - var(--madeira-garden)) * 21vw + var(--madeira-depart) * 43vw),
+      calc((1 - var(--madeira-garden)) * 29svh + var(--madeira-depart) * 22svh)
+    )
+    scale(calc(1 + 0.12 * var(--madeira-depart)));
+}
+.geographic-surface .geo-print canvas:first-child {
+  opacity: calc(1 - 0.18 * var(--madeira-map));
 }
 .atlas-paper {
   opacity: calc(var(--paper) * (1 - var(--coast)));
@@ -73,35 +101,6 @@
     #e1d7b9 64%,
     #cabd9c
   );
-}
-.lisboa-street {
-  opacity: var(--city);
-}
-.lisboa-street .painting {
-  inset: auto;
-}
-.lisboa-street .paint-colonnade {
-  top: -7%;
-  right: -9svh;
-  width: auto;
-  height: 142%;
-  transform: translateX(
-    calc((1 - var(--city)) * 110% + var(--city-out) * 135%)
-  );
-}
-.lisboa-street .paint-stairs {
-  right: -1%;
-  bottom: -6%;
-  width: auto;
-  height: 48%;
-  transform: translate(
-    calc((1 - var(--city)) * 65vw + var(--city-out) * 55vw),
-    calc(var(--city-out) * 12svh)
-  );
-}
-.lisboa-street img {
-  width: auto;
-  object-fit: contain;
 }
 .finnish-environment .painting img,
 .paint-pine img {
@@ -256,14 +255,9 @@
   .geo-entry::before {
     inset: -22% -15% -22% -45%;
   }
-  .lisboa-street .paint-colonnade {
-    right: -30svh;
-    height: 130%;
-  }
-  .lisboa-street .paint-stairs {
-    right: -28%;
-    bottom: -3%;
-    height: 43%;
+  .madeira-environment img,
+  .madeira-foreground img {
+    object-position: 50% 56%;
   }
   .finnish-environment .painting img,
   .paint-pine img {

@@ -30,9 +30,9 @@ Consolidation uses the exact V1 runtime plates for the forest and lake. The pass
 
 ## A Personal Geography
 
-Alfredo Roque Gameiro’s three published Lisbon watercolours and Ferdinand von Wright’s *View from Haminalahti* supply the architecture and environmental layers. The terrestrial globe uses geographic data. The highlands behind it reuse the credited Gude composition. The divided compass circle is original vector linework.
+Johan Fredrik Eckersberg’s *View of Funchal, Madeira* (1854) and Ferdinand von Wright’s *View from Haminalahti* supply the architecture and environmental layers. The terrestrial globe uses geographic data. The highlands behind it reuse the credited Gude composition. The divided compass circle is original vector linework.
 
-- [Lisbon sources, exact files, rights and masks](docs/lisboa.md)
+- [Funchal source, rights and layer preparation](docs/funchal.md)
 - [Finnish National Gallery reproduction and layer preparation](docs/haminalahti.md)
 - [Geographic datasets, texture preparation and projections](docs/geography.md)
 - [Career source](https://flowcv.com/resume/ufj2gfikvl). The move date comes from Miguel’s brief.

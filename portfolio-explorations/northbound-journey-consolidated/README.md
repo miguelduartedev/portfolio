@@ -20,11 +20,12 @@ The sticky stage reads the absolute offsets of seven native chapter anchors. The
 
 The geographic bundle loads as the visitor approaches the fells. A single projected surface carries the orthographic globe into a flat regional map. The globe captures its actual orientation when scroll takes over, including after a drag. Labels, boundaries, Helsinki, Lisboa and the great-circle route use the same camera. The two relief textures come from Living Atlas. Terrain shading has its own raster budget, while lettering is rendered independently. [Projection, interaction and sources](docs/geography.md)
 
-The fells’ registered foreground rock passes in front of the sphere. The Lisbon sky, roofs, stairway and portico move on separate planes. The European view opens between these architectural elements and the Finnish woodland. The final environment uses four registered layers of the Haminalahti painting. The Finland camera keeps the Helsinki marker clear of its foreground pine. Static illustrated chapters provide the same professional narrative with JavaScript disabled.
+The fells’ registered foreground rock passes in front of the sphere. Eckersberg’s Funchal sky, hillside, villas and foreground garden move on separate planes. The map and career entry are anchored to Lisboa. The European view opens between the Madeira garden and the Finnish woodland. The final environment uses four registered layers of the Haminalahti painting. The Finland camera keeps the Helsinki marker clear of its foreground pine. Static illustrated chapters provide the same professional narrative with JavaScript disabled.
 
 ## Review
 
 - [Review gallery including recordings](captures/geography/index.html)
+- [Portugal artwork review](captures/geography/portugal/index.html)
 - [Forest, lake, passing pine and highlands regression](captures/geography/regression/README.md)
 - [Rendering performance](captures/geography/performance.md)
 - [Sources and licences](ASSET_CREDITS.md)

@@ -1,0 +1,54 @@
+{
+  "desktop": {
+    "mapAndRouteStateUnchanged": true,
+    "differentPixelsOutsidePortugal": {
+      "pine": 0,
+      "world": 0,
+      "europe": 0,
+      "finland": 0
+    },
+    "p95Milliseconds": {
+      "previous": [
+        18,
+        18,
+        18
+      ],
+      "madeira": [
+        18,
+        18,
+        18
+      ]
+    },
+    "renderer": "Apple GPU",
+    "assetBodyBytes": {
+      "previous": 392948,
+      "madeira": 874804
+    }
+  },
+  "mobile": {
+    "mapAndRouteStateUnchanged": true,
+    "differentPixelsOutsidePortugal": {
+      "pine": 0,
+      "world": 0,
+      "europe": 0,
+      "finland": 0
+    },
+    "p95Milliseconds": {
+      "previous": [
+        17,
+        17,
+        17
+      ],
+      "madeira": [
+        17,
+        18,
+        18
+      ]
+    },
+    "renderer": "Apple GPU",
+    "assetBodyBytes": {
+      "previous": 587064,
+      "madeira": 252820
+    }
+  }
+}

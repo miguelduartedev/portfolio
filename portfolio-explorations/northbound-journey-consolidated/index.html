@@ -113,15 +113,20 @@
           background-image: url(/stills/fells.webp);
         }
         #portugal {
-          background-image:
-            url(/geography/lisboa/rooftops.webp),
-            url(/geography/lisboa/panorama.webp);
+          background-image: url(/geography/funchal/still.webp);
+          background-position: 50% 62%;
         }
         #northward {
           background-color: #e4dcc0;
         }
         #finland {
           background-image: url(/geography/haminalahti/still.webp);
+        }
+        @media (max-width: 640px) and (orientation: portrait) {
+          #portugal {
+            background-image: url(/geography/funchal/still-mobile.webp);
+            background-position: 50% 56%;
+          }
         }
         @media (orientation: portrait) {
           #finland {

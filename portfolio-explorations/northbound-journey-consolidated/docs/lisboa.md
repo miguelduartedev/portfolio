@@ -1,5 +1,7 @@
 # Lisbon watercolours
 
+This record documents the original Portugal chapter used in the before-and-after review. The Gameiro runtime files were retired when the chapter switched to Eckersberg’s *View of Funchal, Madeira*. The original derivatives are available in the branch history at commit `4b443cd`.
+
 Chapter V brings three historical views of Lisbon into a single scroll composition. The distant city looks across Baixa from São Pedro de Alcântara. The two nearer studies come from the Largo do Chafariz de Dentro and the steps at São Cristóvão. The montage joins these separate viewpoints.
 
 ## Sources and rights
