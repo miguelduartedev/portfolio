@@ -1,0 +1,691 @@
+{
+  "1440x900": {
+    "v1": {
+      "opening": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reveal": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest25": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest50": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest75": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "lake": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "selected": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake50": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "v2": {
+      "fells25": {
+        "differentPixels": 1295628,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 72.5802,
+        "maximumChannelDelta": 229
+      },
+      "fells37": {
+        "differentPixels": 984754,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 45.8884,
+        "maximumChannelDelta": 230
+      },
+      "fells50": {
+        "differentPixels": 330361,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 7.6078,
+        "maximumChannelDelta": 236
+      },
+      "fells62": {
+        "differentPixels": 129728,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.3785,
+        "maximumChannelDelta": 231
+      },
+      "fells75": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "fells": {
+        "differentPixels": 0,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-fells50": {
+        "differentPixels": 330361,
+        "totalPixels": 1296000,
+        "meanMaxChannelDelta": 7.6078,
+        "maximumChannelDelta": 236
+      }
+    },
+    "v2LayerChecks": {
+      "fells25": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells37": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells62": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells75": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "reverse-fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      }
+    }
+  },
+  "1280x800": {
+    "v1": {
+      "forest": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest25": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest50": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest75": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "lake": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "selected": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake50": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "v2": {
+      "fells25": {
+        "differentPixels": 1023634,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 71.9612,
+        "maximumChannelDelta": 228
+      },
+      "fells37": {
+        "differentPixels": 785748,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 45.7649,
+        "maximumChannelDelta": 230
+      },
+      "fells50": {
+        "differentPixels": 278923,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 7.8219,
+        "maximumChannelDelta": 236
+      },
+      "fells62": {
+        "differentPixels": 117970,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.4735,
+        "maximumChannelDelta": 232
+      },
+      "fells75": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "fells": {
+        "differentPixels": 0,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-fells50": {
+        "differentPixels": 278923,
+        "totalPixels": 1024000,
+        "meanMaxChannelDelta": 7.8219,
+        "maximumChannelDelta": 236
+      }
+    },
+    "v2LayerChecks": {
+      "fells25": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells37": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells62": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells75": {
+        "maximumRectangleDifferenceCssPx": 0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells": {
+        "maximumRectangleDifferenceCssPx": 0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "reverse-fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      }
+    }
+  },
+  "390x844": {
+    "v1": {
+      "opening": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reveal": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest25": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest50": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest75": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "lake": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "selected": {
+        "differentPixels": 3920,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0119,
+        "maximumChannelDelta": 1
+      },
+      "reverse-lake50": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "v2": {
+      "fells25": {
+        "differentPixels": 329029,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 75.1609,
+        "maximumChannelDelta": 225
+      },
+      "fells37": {
+        "differentPixels": 278220,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 49.1171,
+        "maximumChannelDelta": 225
+      },
+      "fells50": {
+        "differentPixels": 60051,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 2.9872,
+        "maximumChannelDelta": 226
+      },
+      "fells62": {
+        "differentPixels": 50945,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 1.4574,
+        "maximumChannelDelta": 223
+      },
+      "fells75": {
+        "differentPixels": 5195,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0567,
+        "maximumChannelDelta": 39
+      },
+      "fells": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-fells50": {
+        "differentPixels": 59859,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 2.9594,
+        "maximumChannelDelta": 227
+      }
+    },
+    "v2LayerChecks": {
+      "fells25": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells37": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells62": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells75": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "reverse-fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      }
+    }
+  },
+  "320x740": {
+    "v1": {
+      "forest": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest25": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest50": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest75": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "lake": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "selected": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake50": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "v2": {
+      "fells25": {
+        "differentPixels": 236669,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 73.1966,
+        "maximumChannelDelta": 220
+      },
+      "fells37": {
+        "differentPixels": 203049,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 48.5438,
+        "maximumChannelDelta": 226
+      },
+      "fells50": {
+        "differentPixels": 50728,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 3.9263,
+        "maximumChannelDelta": 227
+      },
+      "fells62": {
+        "differentPixels": 43772,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 1.9273,
+        "maximumChannelDelta": 224
+      },
+      "fells75": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "fells": {
+        "differentPixels": 0,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-fells50": {
+        "differentPixels": 50728,
+        "totalPixels": 236800,
+        "meanMaxChannelDelta": 3.9263,
+        "maximumChannelDelta": 227
+      }
+    },
+    "v2LayerChecks": {
+      "fells25": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells37": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells62": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells75": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "reverse-fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      }
+    }
+  },
+  "844x390": {
+    "v1": {
+      "forest": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest25": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest50": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "forest75": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "lake": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "selected": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake50": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-lake": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      }
+    },
+    "v2": {
+      "fells25": {
+        "differentPixels": 329131,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 64.2968,
+        "maximumChannelDelta": 232
+      },
+      "fells37": {
+        "differentPixels": 274858,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 42.3828,
+        "maximumChannelDelta": 232
+      },
+      "fells50": {
+        "differentPixels": 162397,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 13.5483,
+        "maximumChannelDelta": 232
+      },
+      "fells62": {
+        "differentPixels": 116327,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 2.5462,
+        "maximumChannelDelta": 230
+      },
+      "fells75": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "fells": {
+        "differentPixels": 0,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 0.0,
+        "maximumChannelDelta": 0
+      },
+      "reverse-fells50": {
+        "differentPixels": 162397,
+        "totalPixels": 329160,
+        "meanMaxChannelDelta": 13.5483,
+        "maximumChannelDelta": 232
+      }
+    },
+    "v2LayerChecks": {
+      "fells25": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells37": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells62": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells75": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "fells": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      },
+      "reverse-fells50": {
+        "maximumRectangleDifferenceCssPx": 0.0,
+        "sameBoundary": true,
+        "sameTreeTransform": true
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Sources and permissions
+
+All scene imagery comes from five historical oil paintings. The living page links its [art and data credits](public/credits.html) from every chapter. The mask sheets show real extracted pixels on contrasting backgrounds. No generative AI imagery, textures, fill or outpainting was used.
+
+| Source | Reproduction and licence | Runtime use and changes |
+| --- | --- | --- |
+| Eero Järnefelt, *Landscape from Koli*, 1928 | Finnish National Gallery / Yehia Eweis, CC0. [Individual rights record](https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb) | Two separate pines and a granite foreground. Colour conversion, contour and colour masking, responsive resizing. [Forest source notes](../northbound-journey/docs/forest.md) |
+| Ferdinand von Wright, *Forest Landscape from Haminalahti*, 1880 | Finnish National Gallery, CC0. [Individual rights record](https://commons.wikimedia.org/wiki/File:Ferdinand_von_Wright_-_Forest_Landscape_from_Haminalahti_-_A_IV_3987_-_Finnish_National_Gallery.jpg) | Near whole pine with roots, masked, mirrored and graded. [Matte inspection](../northbound-journey/docs/near-pine-alpha.jpg) |
+| Eero Järnefelt, *Autumn Landscape of Lake Pielisjärvi*, 1899 | Finnish National Gallery / Hannu Aaltonen, CC0. [Individual rights record](https://www.finna.fi/Record/kansallisgalleria.8CC6648B4672B45688F67F347CC68582?lng=en-gb) | Wooded bank. Hand-traced silhouette and reduced saturation from the archived sRGB derivative. Recreate with `python scripts/bank.py source-assets/forest/pielisjarvi-1600.webp`. [Source metadata](../northbound-journey/docs/source-records/koli.json) |
+| Akseli Gallen-Kallela, *Lake View*, 1901 | Finnish National Gallery / Hannu Pakarinen, CC0. [Individual rights record](https://www.finna.fi/Record/muusa.urn%3Auuid%3AA982296F-ACEE-461F-8C60-DF7B246185E4?lng=en-gb) | Opaque atmosphere and water, three transparent land and reflection planes. Hand-traced masks, local pixel sampling and overscan. [Lake source notes](../northbound-journey/docs/lake.md) |
+| Hans Gude, *Norwegian Highlands*, 1858 | Photograph by Jacques Lathion / Nasjonalmuseet, CC BY 4.0. [Individual rights record](https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Norwegian_Highlands_-_NG.M.03063_-_National_Museum_of_Art,_Architecture_and_Design.jpg) | Sky, summits, slope and foreground rocks. Cropped, masked, extended using source pixels and recomposed. [Highlands source notes](../northbound-journey/docs/fells.md) |
+
+The [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/) and [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) permit modification and public web use. Retain credit for Lathion and Nasjonalmuseet and identify adaptations when sharing the composite, screenshots and recordings.
+
+## MapSculpt and official statistics
+
+The first-party product image is Miguel Duarte’s original [MapSculpt Finland export](https://mapsculpt.net/maps/finland-regions), served as the product’s 1320-pixel WebP with its original legend and attribution. This owner portfolio reuses the exhibit under the commission. The product artwork has no identified general-purpose open licence.
+
+The geometry uses all 19 paths in [MapSculpt’s projected regional vector](https://mapsculpt.net/used_assets/finland-regions-preview.svg). Boundaries are adapted from the [Statistics Finland regional division](https://stat.fi/en/luokitukset/maakunta/maakunta_1_20260101). The atlas preserves the projected coastline and region IDs and adds interactive selection and new colours.
+
+Density is the 2025 population per square kilometre of land, joined by region from [Statistics Finland, StatFin table 11ra](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__vaerak/11ra.px/). The source vector and query subset are archived in [source-assets/maps](../northbound-journey/source-assets/maps). The geography and observations permit reuse with attribution under [Statistics Finland’s terms](https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Typography and professional copy
+
+DM Sans and Instrument Serif are self-hosted, with unmodified Latin WOFF2 subsets. The [DM Sans licence](public/fonts/DM-Sans-OFL.txt) and [Instrument Serif licence](public/fonts/Instrument-Serif-OFL.txt) accompany the files.
+
+The descriptions of Miguel’s work draw on his [portfolio](https://miguelduartedev.github.io/portfolio/) and [CV](https://flowcv.com/resume/ufj2gfikvl).
+
+Consolidation uses the exact V1 runtime plates for the forest and lake. The passing pine and V2 highland plates are byte-identical across the reviewed commits. The static fells images come from V2.
