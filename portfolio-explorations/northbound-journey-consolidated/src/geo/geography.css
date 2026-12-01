@@ -17,9 +17,9 @@
 .geo-print {
   --geo-aperture: radial-gradient(
     ellipse var(--geo-mx, 90vw) var(--geo-my, 90vh) at var(--geo-x) var(--geo-y),
-    #000 calc(62% + var(--geo-focus, 0) * 13%),
-    rgba(0, 0, 0, 0.96) calc(68% + var(--geo-focus, 0) * 13%),
-    rgba(0, 0, 0, 0.6) calc(81% + var(--geo-focus, 0) * 9%),
+    #000 calc(62% + var(--geo-focus, 0) * 7%),
+    rgba(0, 0, 0, 0.96) calc(68% + var(--geo-focus, 0) * 8%),
+    rgba(0, 0, 0, 0.6) calc(81% + var(--geo-focus, 0) * 7%),
     transparent 100%
   );
   -webkit-mask-image: var(--geo-aperture);

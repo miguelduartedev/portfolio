@@ -196,7 +196,10 @@ export class GeographicInk {
         !['Spain', 'France', 'Germany', 'Sweden'].includes(label)
       )
         continue
-      const pt = this.point(lon, lat)
+      // Bring the existing regional labels into the Lisboa aperture as it settles.
+      const regionalOffset =
+        label === 'Spain' ? -1.8 : label === 'Atlantic Ocean' ? 0.9 : 0
+      const pt = this.point(lon + regionalOffset * c.focus, lat)
       if (
         !pt.visible ||
         pt.x < -30 ||

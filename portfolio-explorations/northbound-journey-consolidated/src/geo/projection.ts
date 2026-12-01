@@ -22,14 +22,16 @@ export function camera(
     w * (portrait ? 0.43 : 0.31),
     h * (portrait ? 0.25 : 0.36),
   )
-  const portugal = Math.min(h * 4.4, w * 9.0)
+  const portugal = Math.min(h * 4.68, w * 9.7)
   const europe = Math.min(h * 1.28, w * (portrait ? 1.48 : 1.82))
   const finland = Math.min(h * 2.45, w * (portrait ? 2.75 : 2.5))
   const target = -8.1
   // Choose the shortest arc for a globe released at any longitude.
   const start = target + ((longitude - target + 540) % 360) - 180
-  const regionalX = portrait ? 0.635 : 0.745
-  const regionalY = portrait ? Math.max(0.27, Math.min(0.292, (0.63 * w) / h)) : 0.31
+  const regionalX = portrait ? 0.56 : 0.725
+  const regionalY = portrait
+    ? Math.max(0.27, Math.min(0.292, (0.63 * w) / h))
+    : 0.293
   return {
     x:
       w *
@@ -57,13 +59,13 @@ export function camera(
     ),
     maskX: regional(
       globeRadius * 1.7 + 20,
-      Math.min(w * 0.33, h * 0.17),
+      Math.min(w * (portrait ? 0.435 : 0.42), h * 0.28),
       w * 0.96,
       w * (portrait ? 0.46 : 0.23),
     ),
     maskY: regional(
       globeRadius * 1.7 + 20,
-      Math.min(h * 0.265, portugal * 0.065),
+      Math.min(h * 0.279, portugal * 0.06),
       h * 0.9,
       h * (portrait ? 0.25 : 0.34),
     ),
