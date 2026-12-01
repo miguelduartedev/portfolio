@@ -7,8 +7,6 @@ import './geography.css'
 
 type Props = {
   progress: number
-  paused: boolean
-  reduced: boolean
   active: boolean
 }
 const base = import.meta.env.BASE_URL + 'geography/'
@@ -35,7 +33,7 @@ export default function GeographicPlate(props: Props) {
   useLayoutEffect(() => {
     state.current = props
     invalidate.current()
-  }, [props.progress, props.paused, props.reduced, props.active])
+  }, [props.progress, props.active])
 
   useEffect(() => {
     const host = root.current!,
@@ -43,12 +41,9 @@ export default function GeographicPlate(props: Props) {
       hit = grip.current!
     let alive = true,
       frame = 0,
-      lastTime = 0,
-      wakeAt = 0,
       isVisible = true
     let longitude = 8,
       latitude = 26,
-      dirty = true,
       ready = false
     let renderer: ReturnType<typeof createCpuPlate> | null = null
     let kind: 'webgl' | 'cpu' | 'static' = 'static'
@@ -57,10 +52,6 @@ export default function GeographicPlate(props: Props) {
     const marks = document.createElement('canvas')
     const images: HTMLImageElement[] = []
     let attempted = false
-    let yawSpeed = 0,
-      pitchSpeed = 0,
-      sampleTime = 0,
-      hasMomentum = false
     let drag: {
       id: number
       x: number
@@ -71,7 +62,6 @@ export default function GeographicPlate(props: Props) {
     } | null = null
 
     function wake() {
-      dirty = true
       if (
         alive &&
         state.current.active &&
@@ -163,49 +153,15 @@ export default function GeographicPlate(props: Props) {
       img.src = base + name + '.webp'
     }
 
-    function paint(time: number) {
+    function paint() {
       frame = 0
-      const { progress: p, paused, reduced, active } = state.current
-      if (!alive || !active || !isVisible || document.hidden) {
-        lastTime = 0
-        return
-      }
+      const { progress: p, active } = state.current
+      if (!alive || !active || !isVisible || document.hidden) return
       if (!attempted) init()
       if (renderer && !images[1] && p >= 2.92) loadTexture(1)
       const width = host.clientWidth,
         height = host.clientHeight
       if (!width || !height) return
-      if (p > 3 || reduced || paused) {
-        hasMomentum = false
-        yawSpeed = pitchSpeed = 0
-      }
-      const spin =
-        !hasMomentum &&
-        ready &&
-        kind !== 'static' &&
-        !paused &&
-        !reduced &&
-        !drag &&
-        p > 2.55 &&
-        p <= 3 &&
-        time > wakeAt
-      const dt = lastTime ? time - lastTime : 0
-      if (!dirty && (spin || hasMomentum) && dt < (kind === 'cpu' ? 100 : 32)) {
-        frame = requestAnimationFrame(paint)
-        return
-      }
-      if (hasMomentum) {
-        const elapsed = Math.min(dt, 100)
-        longitude = wrap(longitude + yawSpeed * elapsed)
-        latitude = Math.max(-82, Math.min(82, latitude + pitchSpeed * elapsed))
-        const damp = Math.exp(-elapsed / 155)
-        yawSpeed *= damp
-        pitchSpeed *= damp
-        hasMomentum = Math.hypot(yawSpeed, pitchSpeed) > 0.001
-      }
-      if (spin) longitude = wrap(longitude - Math.min(dt, 120) * 0.0026)
-      lastTime = time
-      dirty = false
       const c = camera(width, height, p, longitude, latitude)
       const vars = host.style
       vars.setProperty('--geo-x', c.x + 'px')
@@ -247,27 +203,11 @@ export default function GeographicPlate(props: Props) {
         )
         ink.draw(c, ratio, kind === 'cpu')
       }
-      if (
-        (hasMomentum ||
-          spin ||
-          (ready &&
-            !drag &&
-            !paused &&
-            !reduced &&
-            p > 2.55 &&
-            p <= 3 &&
-            time <= wakeAt)) &&
-        !frame
-      )
-        frame = requestAnimationFrame(paint)
     }
 
     function down(e: PointerEvent) {
       if (e.button !== 0 || state.current.progress > 3.005 || kind === 'static')
         return
-      hasMomentum = false
-      yawSpeed = pitchSpeed = 0
-      sampleTime = performance.now()
       drag = {
         id: e.pointerId,
         x: e.clientX,
@@ -298,43 +238,20 @@ export default function GeographicPlate(props: Props) {
         72 /
         camera(host.clientWidth, host.clientHeight, 3, longitude, latitude)
           .globeRadius
-      const newLon = wrap(drag.lon - dx * degreesPerPixel)
-      const newLat = Math.max(
-        -82,
-        Math.min(82, drag.lat + dy * degreesPerPixel),
-      )
-      const now = performance.now(),
-        dt = Math.max(12, now - sampleTime)
-      yawSpeed = Math.max(
-        -0.075,
-        Math.min(0.075, wrap(newLon - longitude) / dt),
-      )
-      pitchSpeed = Math.max(-0.045, Math.min(0.045, (newLat - latitude) / dt))
-      longitude = newLon
-      latitude = newLat
-      sampleTime = now
+      longitude = wrap(drag.lon - dx * degreesPerPixel)
+      latitude = Math.max(-82, Math.min(82, drag.lat + dy * degreesPerPixel))
       wake()
     }
     function end(e: PointerEvent) {
       if (!drag || drag.id !== e.pointerId) return
-      hasMomentum =
-        drag.claimed &&
-        e.type === 'pointerup' &&
-        performance.now() - sampleTime < 130 &&
-        !state.current.paused &&
-        !state.current.reduced &&
-        state.current.progress <= 3 &&
-        Math.hypot(yawSpeed, pitchSpeed) > 0.002
       drag = null
       delete hit.dataset.dragging
       if (hit.hasPointerCapture(e.pointerId))
         hit.releasePointerCapture(e.pointerId)
-      wakeAt = performance.now() + 800
       wake()
     }
     function key(e: KeyboardEvent) {
       if (kind === 'static') return
-      hasMomentum = false
       switch (e.key) {
         case 'ArrowLeft':
           longitude = wrap(longitude - 12)
@@ -356,14 +273,12 @@ export default function GeographicPlate(props: Props) {
           return
       }
       e.preventDefault()
-      wakeAt = performance.now() + 1200
       wake()
     }
     function visibility() {
       if (document.hidden || !isVisible) {
         cancelAnimationFrame(frame)
         frame = 0
-        lastTime = 0
       } else wake()
     }
     hit.addEventListener('pointerdown', down)

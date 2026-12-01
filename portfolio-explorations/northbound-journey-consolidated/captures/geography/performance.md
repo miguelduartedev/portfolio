@@ -1,3 +1,5 @@
+> These measurements describe the initial seven-chapter preview, before the globe’s automatic rotation and release momentum were removed.
+
 # Final optimized preview
 
 The final production build caps the WebGL terrain pass at 600,000 samples while keeping the geographic labels on a separate high-resolution canvas. The timing run served `PersonalGeography-BdgCoClO.js`. The shipped bundle also includes formatting and static-poster fit adjustments. It ran in fresh Chromium contexts on loopback. Other portfolio browser checks were paused during this run. Both viewports used the SwiftShader software GPU and completed the traversal with zero browser errors.

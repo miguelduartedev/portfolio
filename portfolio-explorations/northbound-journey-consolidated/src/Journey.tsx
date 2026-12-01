@@ -195,11 +195,7 @@ export default function Journey() {
         <div className="edges fell-edges" />
         {geoProgress !== null && (
           <Suspense fallback={null}>
-            <PersonalGeography
-              progress={geoProgress}
-              paused={paused}
-              reduced={reduced}
-            />
+            <PersonalGeography progress={geoProgress} />
           </Suspense>
         )}
         <header>

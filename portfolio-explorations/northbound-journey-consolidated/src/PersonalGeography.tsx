@@ -99,12 +99,8 @@ function Entry({
 
 export default function PersonalGeography({
   progress: p,
-  paused,
-  reduced,
 }: {
   progress: number
-  paused: boolean
-  reduced: boolean
 }) {
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
@@ -146,12 +142,7 @@ export default function PersonalGeography({
         </div>
       )}
       <div className="geographic-surface">
-        <GeographicPlate
-          progress={p}
-          paused={paused}
-          reduced={reduced}
-          active={p > 2}
-        />
+        <GeographicPlate progress={p} active={p > 2} />
       </div>
       {p < 3.96 && (
         <picture className="geographic-rock" aria-hidden="true">
