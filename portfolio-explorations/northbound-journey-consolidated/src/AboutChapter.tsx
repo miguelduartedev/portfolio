@@ -9,7 +9,6 @@ export default function AboutChapter({ active }: { active: boolean }) {
         <p className="eyebrow">
           <i />
           About me
-          <i />
         </p>
         <h2 id="about-title">
           A little <em>about me.</em>

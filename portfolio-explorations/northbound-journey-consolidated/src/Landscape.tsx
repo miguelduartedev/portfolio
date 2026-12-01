@@ -33,17 +33,12 @@ export function Lake({ memoryVisible }: { memoryVisible: boolean }) {
         <Plane key={name} name={name} small />
       ))}
       {memoryVisible && (
-        <svg
-          className="plane lake-west-island edelfelt-boys"
-          viewBox="0 0 1768 1105"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <image
-            href={import.meta.env.BASE_URL + 'scene/edelfelt-boys.webp'}
-            preserveAspectRatio="xMinYMax meet"
-          />
-        </svg>
+        <img
+          className="edelfelt-shore"
+          src={import.meta.env.BASE_URL + 'scene/edelfelt-shore.webp'}
+          alt=""
+          draggable="false"
+        />
       )}
       <div className="highlands">
         {['fells-sky', 'fells-summits', 'fells-slope', 'fells-rock'].map(

@@ -1,9 +1,10 @@
 {
   "approvedBaseline": "PR #28, 4cd17a4",
-  "visualComparisonBase": "PR #29, d1e17df",
+  "visualComparisonBase": "Earlier PR #30, 6922c76",
+  "desktopFigureWidthApproxPercent": 35,
   "desktop": {
     "matchedEnvironmentGeometryAndStylesAtAllRecordedPhases": 13,
-    "differentPixelsOutsideNavigationBand": {
+    "differentPixelsOutsideLakeComposition": {
       "forest": 0,
       "forest-25": 0,
       "forest-50": 0,
@@ -13,11 +14,11 @@
       "fells": 0,
       "pine-reverse": 0
     },
-    "lakeVignetteDeterministicOnReverse": true
+    "shorelinePlaneDeterministicOnReverse": true
   },
   "mobile": {
     "matchedEnvironmentGeometryAndStylesAtAllRecordedPhases": 13,
-    "differentPixelsOutsideNavigationBand": {
+    "differentPixelsOutsideLakeComposition": {
       "forest": 0,
       "forest-25": 0,
       "forest-50": 0,
@@ -27,7 +28,7 @@
       "fells": 0,
       "pine-reverse": 0
     },
-    "lakeVignetteDeterministicOnReverse": true
+    "shorelinePlaneDeterministicOnReverse": true
   },
   "functionalChecks": {
     "browsers": {
@@ -36,6 +37,7 @@
         "1280 \u00d7 800",
         "390 \u00d7 844",
         "320 \u00d7 740",
+        "360 \u00d7 640",
         "844 \u00d7 390"
       ],
       "webkit": [
@@ -43,6 +45,7 @@
         "1280 \u00d7 800",
         "390 \u00d7 844",
         "320 \u00d7 740",
+        "360 \u00d7 640",
         "844 \u00d7 390"
       ]
     },

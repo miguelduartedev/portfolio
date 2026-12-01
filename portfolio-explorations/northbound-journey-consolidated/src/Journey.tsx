@@ -55,6 +55,8 @@ export function position(el: HTMLElement, p: number, still = false) {
     ascent,
     intro: 1 - ease((p - 0.12) / 0.47),
     lake: ease((p - 0.65) / 0.28) * (1 - ease((p - 1.12) / 0.23)),
+    'memory-in': ease((p - 0.58) / 0.40),
+    'memory-out': ease((p - 1.08) / 0.3),
     end: ease((p - 1.57) / 0.28),
     veil: 1 - leave,
   }

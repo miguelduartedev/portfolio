@@ -30,7 +30,7 @@ Consolidation uses the exact V1 runtime plates for the forest and lake. The pass
 
 ## Across the Water · Childhood vignette
 
-Albert Edelfelt, *Boys Playing on the Shore* (*Leikkiviä poikia rannalla*), 1884. Finnish National Gallery / Ateneum Art Museum, A III 1755. Photograph by Finnish National Gallery / Hannu Aaltonen, 3,543 × 2,960, CC0. The figures, toys and small areas of supporting shore were extracted with conventional alpha masks. The Finnish painting evokes the author’s memories of playing in the Douro. [Source and extraction record](docs/edelfelt.md) · [Finna reproduction and rights](https://www.finna.fi/Record/muusa.urn%3Auuid%3A9B508885-8B64-488B-BB0E-4DAB0E834ADA)
+Albert Edelfelt, *Boys Playing on the Shore* (*Leikkiviä poikia rannalla*), 1884. Finnish National Gallery / Ateneum Art Museum, A III 1755. Photograph by Finnish National Gallery / Hannu Aaltonen, 3,543 × 2,960, CC0. The figures, boats, supporting rocks, and adjoining shallow water were extracted with conventional alpha masks. The 1,536 × 1,094 foreground derivative uses the same source photograph and the original figure master. The Finnish painting evokes the author’s memories of playing in the Douro. [Source and extraction record](docs/edelfelt.md) · [Finna reproduction and rights](https://www.finna.fi/Record/muusa.urn%3Auuid%3A9B508885-8B64-488B-BB0E-4DAB0E834ADA)
 
 ## A Personal Geography
 

@@ -24,7 +24,7 @@ The fells’ registered foreground rock passes in front of the sphere. Eckersber
 
 ## Across the Water · Personal background
 
-Chapter II introduces Miguel’s life in Lisbon and Helsinki, education and childhood memories. A small group from Albert Edelfelt’s *Boys Playing on the Shore* is registered to the existing west-island artboard. It follows the island’s transform through the approved scroll sequence. [Visual review](captures/geography/background/index.html) · [Artwork provenance](docs/edelfelt.md)
+Chapter II introduces Miguel’s life in Lisbon and Helsinki, education and childhood memories. The left-aligned text faces a separate foreground plane from Albert Edelfelt’s *Boys Playing on the Shore*. The figures, boats, and original rock and water contact move together in front of the existing islands. [Visual review](captures/geography/background/index.html) · [Artwork provenance](docs/edelfelt.md)
 
 The MapSculpt exhibit remains available in the source as `src/MapChapter.tsx`, with its existing artwork and geography, for a later project chapter.
 
