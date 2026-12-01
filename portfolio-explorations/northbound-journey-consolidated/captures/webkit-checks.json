@@ -1,0 +1,23 @@
+{
+  "engine": "27.2",
+  "failedResponses": [],
+  "pageErrors": [],
+  "keyboardSelection": "1.9 people/km²",
+  "pointerSelection": "Päijät-Häme · 35.8 residents/km²",
+  "wheelScroll": 410,
+  "staticArt": [
+    "linear-gradient(rgba(25, 45, 48, 0.333), rgba(25, 45, 48, 0.533)), url(\"http://127.0.0.1:4343/journey-consolidated/stills/forest-mobile.webp\")",
+    "linear-gradient(rgba(25, 45, 48, 0.333), rgba(25, 45, 48, 0.533)), url(\"http://127.0.0.1:4343/journey-consolidated/stills/lake-mobile.webp\")",
+    "linear-gradient(rgba(25, 45, 48, 0.333), rgba(25, 45, 48, 0.533)), url(\"http://127.0.0.1:4343/journey-consolidated/stills/fells-mobile.webp\")"
+  ],
+  "passed": [
+    "Keyboard skip and region selection",
+    "Pointer selection",
+    "Native wheel and fast return",
+    "Chapter anchors and reload",
+    "Viewport resizing",
+    "Pause control and reduced motion",
+    "No-JavaScript content and assets",
+    "CV, MapSculpt export and artwork credits"
+  ]
+}

@@ -1,0 +1,428 @@
+/* V2's trunk and highland cut share the same horizontal camera coordinate. */
+.stage {
+  --shore: 0;
+  --ascent: 0;
+  --gate: calc(100vw + 48svh - var(--ascent) * (100vw + 125svh));
+  --incoming: polygon(
+    var(--gate) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--gate) - 1.1svh) 100%
+  );
+  --outgoing: polygon(
+    0 0,
+    var(--gate) 0,
+    calc(var(--gate) - 1.1svh) 100%,
+    0 100%
+  );
+}
+
+.water-world .passing-tree {
+  z-index: 5;
+  left: 0;
+  right: auto;
+  top: -55svh;
+  bottom: auto;
+  height: 190svh;
+  width: 112.5svh;
+  aspect-ratio: auto;
+  transform: translateX(calc(var(--gate) - 37%));
+  filter: brightness(0.88) saturate(0.9);
+  mask-image: linear-gradient(to right, #000 58%, transparent 99%);
+}
+.water-world .passing-tree img {
+  object-fit: fill;
+}
+
+.highlands {
+  z-index: 4;
+  clip-path: var(--incoming);
+}
+.highlands .plane {
+  transform-origin: 54% 55%;
+}
+.highlands .fells-sky {
+  mask: none;
+  transform: scale(1.04);
+}
+.highlands .fells-summits {
+  mask: none;
+  transform: translate(
+      calc((1 - var(--climb)) * 2vw),
+      calc((1 - var(--climb)) * 3svh)
+    )
+    scale(1.055);
+}
+.highlands .fells-slope {
+  transform: translate(
+      calc((1 - var(--climb)) * 10vw),
+      calc((1 - var(--climb)) * 12svh)
+    )
+    scale(1.04);
+}
+.highlands .fells-rock {
+  transform: translate(
+      calc((1 - var(--climb)) * 35vw),
+      calc((1 - var(--climb)) * 26svh)
+    )
+    scale(1.035);
+}
+
+.stage[data-crossing='lake'] :is(.highlands, .fell-wash, .fell-edges),
+.stage:not([data-crossing='passing']) .passing-tree,
+.stage[data-crossing='fells']
+  :is(.wash:not(.fell-wash), .edges:not(.fell-edges)) {
+  visibility: hidden;
+}
+.stage[data-crossing='fells'] .highlands {
+  clip-path: none;
+}
+
+/* Keep V1's settled lake transform and add V2's shore displacement to it. */
+.lake-atmosphere {
+  transform: scale(calc(1.02 + var(--out) * 0.035));
+}
+.lake-ridge {
+  transform: scale(calc(1.02 + var(--out) * 0.09))
+    translateX(calc(var(--out) * -0.8%));
+}
+.lake-east-island {
+  transform: translate(calc(var(--shore) * -7vw), calc(var(--shore) * 4svh))
+    scale(calc(1.02 + var(--out) * 0.14 + var(--shore) * 0.06))
+    translateX(calc(var(--out) * 1.7%));
+}
+.lake-west-island {
+  transform: translate(calc(var(--shore) * -18vw), calc(var(--shore) * 9svh))
+    scale(calc(1.02 + var(--out) * 0.18 + var(--shore) * 0.12))
+    translateX(calc(var(--out) * -2.7%));
+}
+
+/* The spatial cut also separates the original dark wash from V2's lighting. */
+.stage[data-crossing='passing']
+  :is(.wash:not(.fell-wash), .edges:not(.fell-edges)) {
+  clip-path: var(--outgoing);
+}
+.stage[data-crossing='passing'] :is(.fell-wash, .fell-edges) {
+  clip-path: var(--incoming);
+}
+.fell-wash {
+  background: radial-gradient(
+    ellipse at 51% 29%,
+    rgb(255 242 210 / 15%),
+    transparent 49%
+  );
+}
+.fell-edges {
+  background: linear-gradient(
+    180deg,
+    #0b22285e,
+    transparent 13%,
+    transparent 77%,
+    #1425209e
+  );
+}
+
+/* Interpolate the persistent controls as the highlands enter. */
+.stage:not([data-crossing='lake']) header {
+  top: calc(
+    22px + (max(21px, env(safe-area-inset-top)) - 22px) * var(--ascent)
+  );
+  text-shadow: 0 1px 5px
+    color-mix(in srgb, transparent, #132921 calc(var(--ascent) * 100%));
+}
+.stage:not([data-crossing='lake']) header nav {
+  background: color-mix(
+    in srgb,
+    transparent,
+    #19342ce8 calc(var(--ascent) * 100%)
+  );
+  padding: calc(3px * var(--ascent)) calc(7px * var(--ascent))
+    calc(3px * var(--ascent)) calc(17px * var(--ascent));
+  border-radius: 30px;
+  gap: calc(29px - 8px * var(--ascent));
+  text-shadow: none;
+}
+.stage:not([data-crossing='lake']) header nav .cv {
+  background: color-mix(
+    in srgb,
+    transparent,
+    #efe8ce calc(var(--ascent) * 100%)
+  );
+  color: color-mix(in srgb, #fff7e5, #233d32 calc(var(--ascent) * 100%));
+  border-color: color-mix(
+    in srgb,
+    #fff8,
+    transparent calc(var(--ascent) * 100%)
+  );
+  padding: calc(7px - 2px * var(--ascent)) calc(15px - 2px * var(--ascent)) !important;
+}
+.stage[data-crossing='fells'] header nav .cv {
+  border: 0;
+}
+footer::before,
+footer::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: var(--ascent);
+}
+footer::before {
+  height: 2px;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  background: #e1ba76;
+  transform-origin: left;
+  transform: scaleX(calc(var(--p) * 0.5));
+}
+footer::after {
+  z-index: -1;
+  bottom: calc(-1 * max(24px, env(safe-area-inset-bottom)));
+  left: calc(-1 * var(--pad));
+  right: calc(-1 * var(--pad));
+  height: 140px;
+  background: linear-gradient(transparent, #162d28aa);
+}
+.stage:not([data-crossing='lake']) footer {
+  bottom: calc(
+    27px + (max(20px, env(safe-area-inset-bottom)) - 27px) * var(--ascent)
+  );
+}
+@media (max-width: 680px) {
+  .stage:not([data-crossing='lake']) header {
+    top: calc(
+      18px + (max(21px, env(safe-area-inset-top)) - 18px) * var(--ascent)
+    );
+  }
+  .stage:not([data-crossing='lake']) header nav {
+    gap: calc(16px - 2px * var(--ascent));
+    padding: calc(2px * var(--ascent)) calc(4px * var(--ascent))
+      calc(2px * var(--ascent)) calc(13px * var(--ascent));
+  }
+  .stage:not([data-crossing='lake']) footer {
+    bottom: calc(
+      17px + (max(20px, env(safe-area-inset-bottom)) - 17px) * var(--ascent)
+    );
+  }
+  .tools {
+    background: color-mix(
+      in srgb,
+      transparent,
+      #1c342de8 calc(var(--ascent) * 100%)
+    );
+    border-radius: 20px;
+    padding: 0 calc(10px * var(--ascent));
+  }
+}
+@media (max-height: 580px) and (min-aspect-ratio: 4/3) {
+  .stage:not([data-crossing='lake']) header {
+    top: calc(
+      10px + (max(21px, env(safe-area-inset-top)) - 10px) * var(--ascent)
+    );
+  }
+  .stage:not([data-crossing='lake']) footer {
+    bottom: calc(
+      8px + (max(20px, env(safe-area-inset-bottom)) - 8px) * var(--ascent)
+    );
+  }
+}
+
+/* V2 highland lettering and timeline, including the original breakpoints. */
+.fell-content {
+  color: #fff5dd;
+  text-shadow: none;
+}
+.fell-title {
+  text-align: left;
+  top: 13%;
+  left: 7.5%;
+  right: auto;
+  color: #1e352e;
+  max-width: 50%;
+}
+.fell-title::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -30% -23%;
+  background: radial-gradient(
+    ellipse,
+    #f8edc9df 4%,
+    #f4e8c880 43%,
+    transparent 73%
+  );
+}
+.fell-title .eyebrow {
+  justify-content: flex-start;
+  color: #203d32;
+  font-weight: 700;
+}
+.fell-title .eyebrow i {
+  background: #476053;
+}
+.fell-title .eyebrow i:last-child {
+  display: none;
+}
+.fell-title h2 {
+  margin-top: 17px;
+  font:
+    500 clamp(38px, 5.6vw, 103px)/0.96 DM,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.fell-title h2 span {
+  font-size: 0.46em;
+  vertical-align: top;
+  position: relative;
+  top: 0.18em;
+  letter-spacing: 0;
+}
+.fell-title h2 em {
+  display: block;
+  margin-left: 0.7em;
+  font:
+    italic 1.38em/0.94 Passage,
+    Georgia,
+    serif;
+}
+.fell-title > p:last-child {
+  font-size: clamp(12px, 1vw, 16px);
+  line-height: 1.45;
+  margin: 14px 0 0;
+  max-width: 31ch;
+}
+.work-stops {
+  left: auto;
+  right: 7.5%;
+  bottom: 16%;
+  gap: 0;
+  display: flex;
+  background: #18342de8;
+  padding: 16px 22px 18px;
+}
+.work-stops article {
+  position: relative;
+  padding: 14px 14px 0 0;
+  max-width: 26ch;
+  border-top: 1px solid #d1c59e;
+}
+.work-stops article::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #edc389;
+}
+.work-stops article:last-child {
+  padding-right: 0;
+}
+.work-stops h3 {
+  font:
+    500 clamp(22px, 2vw, 38px)/1.2 DM,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.work-stops article > p:last-child {
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (max-width: 680px) {
+  .fell-title {
+    top: 15%;
+    left: 8%;
+    max-width: 80%;
+  }
+  .fell-title h2 {
+    font-size: clamp(44px, 13vw, 68px);
+    margin-top: 8px;
+  }
+  .fell-title > p:last-child {
+    font-size: 13px;
+    max-width: 25ch;
+  }
+  .work-stops {
+    left: 6%;
+    right: 6%;
+    bottom: 20%;
+    padding: 12px 13px;
+    gap: 4px;
+  }
+  .work-stops article {
+    flex: 1;
+    min-width: 0;
+    padding-top: 7px;
+  }
+  .work-stops h3 {
+    font-size: 22px;
+  }
+  .work-stops article > p:last-child {
+    font-size: 11px;
+  }
+}
+@media (max-height: 510px) and (min-aspect-ratio: 4/3) {
+  .fell-title {
+    top: 18%;
+    left: 5%;
+    max-width: 38%;
+  }
+  .fell-title h2 {
+    font-size: 32px;
+  }
+  .fell-title > p:last-child {
+    font-size: 11px;
+  }
+  .work-stops {
+    right: 4%;
+    max-width: 48%;
+    bottom: 17%;
+    padding: 8px 11px;
+  }
+  .work-stops h3 {
+    font-size: 19px;
+  }
+  .work-stops article > p:last-child {
+    font-size: 10px;
+  }
+}
+
+/* V2 leaves the tip of its eastern pine visible in the portrait highlands. */
+.forest-east,
+.fell-foreground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.forest-east {
+  z-index: 4;
+}
+.fell-foreground {
+  display: none;
+  z-index: 2;
+}
+.stage[data-crossing='passing'] .forest-east {
+  clip-path: var(--outgoing);
+}
+.stage[data-crossing='fells'] .forest-east {
+  visibility: hidden;
+}
+@media (max-width: 680px) {
+  .stage:not([data-crossing='lake']) .fell-foreground {
+    display: block;
+  }
+  .stage[data-crossing='passing'] .fell-foreground {
+    clip-path: var(--incoming);
+  }
+  .fell-foreground .pine-east {
+    z-index: 2;
+    left: 6%;
+    right: auto;
+    bottom: 2%;
+    height: 28%;
+    filter: brightness(0.89) saturate(0.86);
+    transform-origin: 50% 65%;
+    transform: translate(37vw, 23svh) scale(1.34);
+  }
+}
