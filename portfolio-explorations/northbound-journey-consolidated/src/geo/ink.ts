@@ -8,7 +8,7 @@ import {
 import outlines from './outlines.json'
 
 const locations = [
-  { lon: -9.1498, lat: 38.72509, name: 'Lisboa' },
+  { lon: -9.1498, lat: 38.72509, name: 'Lisbon' },
   { lon: 24.93545, lat: 60.16952, name: 'Helsinki' },
 ]
 const globeNames: [number, number, string, number, boolean][] = [
@@ -197,7 +197,7 @@ export class GeographicInk {
         !['Spain', 'France', 'Germany', 'Sweden'].includes(label)
       )
         continue
-      // Bring the existing regional labels into the Lisboa aperture as it settles.
+      // Bring the existing regional labels into the Lisbon aperture as it settles.
       const regionalOffset =
         label === 'Spain' ? -1.8 : label === 'Atlantic Ocean' ? 0.9 : 0
       const pt = this.point(lon + regionalOffset * c.focus, lat)
@@ -290,27 +290,8 @@ export class GeographicInk {
       const gap = mix(7, 9, regional)
       const tx = pt.x + (alignLeft ? gap : -gap),
         ty = pt.y - mix(4, 6, regional)
-      const globeName = name === 'Lisboa' && c.p < 3.52
-      if (name === 'Lisboa') {
-        // Keep the dot in place while the globe name hands off to the local spelling.
-        g.globalAlpha *= globeName
-          ? 1 - ease(3.36, 3.52, c.p)
-          : ease(3.52, 3.76, c.p)
-      }
-      const label = globeName ? 'Lisbon' : name
-      g.strokeText(label, tx, ty)
-      g.fillText(label, tx, ty)
-      if (c.w >= 600 && regional > 0) {
-        g.globalAlpha *= regional * 0.85
-        g.font = '9px Inter, sans-serif'
-        const coords =
-          Math.abs(lat).toFixed(2) +
-          '° N  ' +
-          Math.abs(lon).toFixed(2) +
-          (lon < 0 ? '° W' : '° E')
-        g.strokeText(coords, tx, ty + 15)
-        g.fillText(coords, tx, ty + 15)
-      }
+      g.strokeText(name, tx, ty)
+      g.fillText(name, tx, ty)
     }
     g.restore()
   }

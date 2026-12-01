@@ -196,7 +196,7 @@ export default function PersonalGeography({
       <Entry id={4} progress={p}>
         <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
         <h2 id="geo-title-4">
-          Lisboa<em>.</em>
+          Lisbon<em>.</em>
         </h2>
         <p className="geo-dateline">
           Talkdesk <span>Oct 2019 – Mar 2023</span>
@@ -207,7 +207,7 @@ export default function PersonalGeography({
         </p>
       </Entry>
       <Entry id={5} progress={p}>
-        <p className="geo-kicker">Lisboa &nbsp;→&nbsp; Helsinki</p>
+        <p className="geo-kicker">Lisbon &nbsp;→&nbsp; Helsinki</p>
         <h2 id="geo-title-5">
           <em>Northward.</em>
         </h2>

@@ -24,7 +24,7 @@ const names = [
   'Across the Water',
   'Beyond the Fells',
   'Two Places. One Journey.',
-  'Lisboa',
+  'Lisbon',
   'Northward',
   'A New Home',
 ]
@@ -32,7 +32,7 @@ const onwards = [
   'Scroll to travel',
   'On to the fells',
   'Discover the globe',
-  'Towards Lisboa',
+  'Towards Lisbon',
   'Follow the route',
   'Arrive in Finland',
   'Return to forest',
