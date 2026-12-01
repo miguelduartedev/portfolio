@@ -11,9 +11,8 @@ type Props = {
 }
 const base = import.meta.env.BASE_URL + 'geography/'
 const endOfGlobe = 3.005
-const projectionPixelBudget = 600_000
 const dragGlobePixelBudget = 3_000_000
-const stillGlobePixelBudget = 6_000_000
+const fullTerrainPixelBudget = 6_000_000
 const wrap = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180
 
 export default function GeographicPlate(props: Props) {
@@ -179,26 +178,26 @@ export default function GeographicPlate(props: Props) {
       host.dataset.flatten = c.flatten.toFixed(4)
       host.dataset.ready = String(ready)
       if (ready && renderer && textureCanvas && ink && kind !== 'static') {
-        const onGlobe = p <= endOfGlobe
-        const ratio = Math.min(
-          window.devicePixelRatio || 1,
-          kind === 'cpu' ? 1 : onGlobe ? 2 : 1.35,
-        )
-        // Match Living Atlas density during a drag and use up to 2× at rest.
-        // The wider projection has its own smaller budget.
-        const draggingGlobe = onGlobe && drag?.claimed
-        const terrainPixelBudget = onGlobe
-          ? draggingGlobe
-            ? dragGlobePixelBudget
-            : stillGlobePixelBudget
-          : projectionPixelBudget
-        const terrainRatio =
-          kind === 'webgl'
-            ? Math.min(
-                draggingGlobe ? Math.min(1.5, ratio) : ratio,
-                Math.sqrt(terrainPixelBudget / (width * height)),
+        const deviceRatio = window.devicePixelRatio || 1
+        const ratio =
+          kind === 'cpu'
+            ? Math.min(deviceRatio, 1)
+            : Math.min(
+                deviceRatio,
+                2,
+                Math.sqrt(fullTerrainPixelBudget / (width * height)),
               )
-            : ratio
+        // Keep scroll-driven projection on the same backing store from globe to map.
+        // Direct dragging is the only interaction that uses a smaller terrain buffer.
+        const draggingGlobe =
+          kind === 'webgl' && p <= endOfGlobe && drag?.claimed
+        const terrainRatio = draggingGlobe
+          ? Math.min(
+              ratio,
+              1.5,
+              Math.sqrt(dragGlobePixelBudget / (width * height)),
+            )
+          : ratio
         const bw = Math.round(width * terrainRatio)
         const bh = Math.round(height * terrainRatio)
         if (textureCanvas.width !== bw || textureCanvas.height !== bh) {
@@ -221,7 +220,11 @@ export default function GeographicPlate(props: Props) {
     }
 
     function down(e: PointerEvent) {
-      if (e.button !== 0 || state.current.progress > endOfGlobe || kind === 'static')
+      if (
+        e.button !== 0 ||
+        state.current.progress > endOfGlobe ||
+        kind === 'static'
+      )
         return
       drag = {
         id: e.pointerId,
@@ -235,7 +238,11 @@ export default function GeographicPlate(props: Props) {
       hit.dataset.dragging = 'true'
     }
     function move(e: PointerEvent) {
-      if (!drag || drag.id !== e.pointerId || state.current.progress > endOfGlobe)
+      if (
+        !drag ||
+        drag.id !== e.pointerId ||
+        state.current.progress > endOfGlobe
+      )
         return
       const dx = e.clientX - drag.x,
         dy = e.clientY - drag.y

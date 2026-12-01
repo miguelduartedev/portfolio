@@ -1,35 +1,73 @@
 import type { Camera } from './projection'
 
+const radialSamples = 1024
+
+function sampleRadialProjection(samples: Uint8Array, flatten: number) {
+  const rim = 1 + (Math.SQRT2 - 1) * flatten
+  // Space samples more closely near the limb, where the inverse is steepest.
+  let previousAngle = Math.PI / 2
+  for (let i = 0; i < radialSamples; i++) {
+    const t = i / (radialSamples - 1)
+    const radius = rim * (1 - t * t)
+    let low = 0
+    let high = previousAngle
+    for (let step = 0; step < 21; step++) {
+      const angle = (low + high) / 2
+      const projected =
+        Math.sin(angle) * (1 - flatten) + 2 * Math.sin(angle / 2) * flatten
+      if (projected < radius) low = angle
+      else high = angle
+    }
+    const angle = (low + high) / 2
+    previousAngle = high
+    // Store sine and cosine as two 16-bit values. Linear texture filtering
+    // also interpolates the decoded values because both channels are linear.
+    const sine = Math.round(Math.sin(angle) * 65535)
+    const cosine = Math.round(Math.cos(angle) * 65535)
+    samples[i * 4] = sine >> 8
+    samples[i * 4 + 1] = sine & 255
+    samples[i * 4 + 2] = cosine >> 8
+    samples[i * 4 + 3] = cosine & 255
+  }
+}
+
 const vertex = `
 attribute vec2 aPosition;
 void main(){ gl_Position=vec4(aPosition,0.,1.); }
 `
 const fragment = `
 precision highp float;
-uniform vec2 uViewport, uCenter, uOrigin;
+uniform vec2 uViewport, uCenter, uOrigin, uMaskRadius;
 uniform float uScale,uFlat,uDpr,uPlate;
-uniform sampler2D uWorld,uEurope;
+uniform sampler2D uWorld,uEurope,uRadial;
 const float PI=3.141592653589793;
 void main() {
   vec2 pixel=gl_FragCoord.xy / uDpr;
-  vec2 q=(vec2(pixel.x,uViewport.y-pixel.y)-uCenter)/uScale;
+  vec2 offset=vec2(pixel.x,uViewport.y-pixel.y)-uCenter;
+  // The CSS mask is transparent outside this ellipse, including its feather.
+  vec2 mask=offset/uMaskRadius;
+  if(dot(mask,mask)>1.) discard;
+  vec2 q=offset/uScale;
   q.y=-q.y;
   float r=length(q);
   float limit=mix(1.,sqrt(2.),uFlat);
   if(r>=limit) discard;
-  float angle;
-  if(uFlat<.001) angle=asin(min(1.,r));
-  else if(uFlat>.999) angle=2.*asin(r*.5);
-  else {
-    angle=1.5707963*r/limit;
-    for(int i=0;i<5;i++){
-      float radial=mix(sin(angle),2.*sin(angle*.5),uFlat);
-      float slope=mix(cos(angle),cos(angle*.5),uFlat);
-      angle=clamp(angle-(radial-r)/max(.0001,slope),0.,1.5707963);
-    }
+  float sine;
+  float z;
+  if(uFlat<.001) {
+    sine=r;
+    z=sqrt(max(0.,1.-r*r));
+  } else if(uFlat>.999) {
+    z=1.-r*r*.5;
+    sine=r*sqrt(max(0.,1.-r*r*.25));
+  } else {
+    float t=sqrt(max(0.,1.-r/limit));
+    vec4 curve=texture2D(uRadial,vec2((t*${radialSamples - 1}.+.5)/${radialSamples}.,.5));
+    const vec2 unpack=vec2(65280.,255.)/65535.;
+    sine=dot(curve.rg,unpack);
+    z=dot(curve.ba,unpack);
   }
-  float z=cos(angle);
-  vec2 v=q*sin(angle)/max(r,.0000001);
+  vec2 v=q*sine/max(r,.0000001);
   vec2 cs=vec2(cos(uOrigin.y),sin(uOrigin.y));
   float lat=asin(clamp(z*cs.y+v.y*cs.x,-1.,1.));
   float lon=uOrigin.x+atan(v.x,z*cs.x-v.y*cs.y);
@@ -39,7 +77,7 @@ void main() {
   vec2 tile=vec2((deg.x+28.)/89.,(78.-deg.y)/48.);
   vec2 border=min(tile,1.-tile);
   float detail=smoothstep(0.,.05,min(border.x,border.y))*uPlate;
-  base=mix(base,texture2D(uEurope,clamp(tile,0.,1.)).rgb,detail);
+  if(detail>0.) base=mix(base,texture2D(uEurope,tile).rgb,detail);
   // The meridians use the same recovered longitude and latitude as each texture.
 
   float lineWorld=min(abs(fract(deg.x/15.+.5)-.5)*15.*max(.15,cos(lat)),abs(fract(deg.y/15.+.5)-.5)*15.);
@@ -101,12 +139,14 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       'uViewport',
       'uCenter',
       'uOrigin',
+      'uMaskRadius',
       'uScale',
       'uFlat',
       'uDpr',
       'uPlate',
       'uWorld',
       'uEurope',
+      'uRadial',
     ].map((key) => [key, gl.getUniformLocation(program, key)]),
   )
   const textures = [0, 1].map((i) => {
@@ -131,6 +171,26 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
     gl.uniform1i(i ? uniforms.uEurope : uniforms.uWorld, i)
     return t
   })
+  const radialTexture = gl.createTexture()!
+  const radialBytes = new Uint8Array(radialSamples * 4)
+  gl.activeTexture(gl.TEXTURE2)
+  gl.bindTexture(gl.TEXTURE_2D, radialTexture)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    radialSamples,
+    1,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    radialBytes,
+  )
+  gl.uniform1i(uniforms.uRadial, 2)
+  let radialFlatten = -1
   return {
     load(i: number, img: HTMLImageElement) {
       gl.activeTexture(gl.TEXTURE0 + i)
@@ -138,12 +198,33 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
     },
     draw(c: Camera, dpr: number, detail: number) {
+      if (
+        c.flatten >= 0.001 &&
+        c.flatten <= 0.999 &&
+        c.flatten !== radialFlatten
+      ) {
+        sampleRadialProjection(radialBytes, c.flatten)
+        gl.activeTexture(gl.TEXTURE2)
+        gl.texSubImage2D(
+          gl.TEXTURE_2D,
+          0,
+          0,
+          0,
+          radialSamples,
+          1,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          radialBytes,
+        )
+        radialFlatten = c.flatten
+      }
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform2f(uniforms.uViewport, c.w, c.h)
       gl.uniform2f(uniforms.uCenter, c.x, c.y)
       gl.uniform2f(uniforms.uOrigin, c.lon, c.lat)
+      gl.uniform2f(uniforms.uMaskRadius, c.maskX + 1, c.maskY + 1)
       gl.uniform1f(uniforms.uScale, c.scale)
       gl.uniform1f(uniforms.uFlat, c.flatten)
       gl.uniform1f(uniforms.uDpr, dpr)
@@ -168,6 +249,7 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
     },
     destroy() {
       textures.forEach((t) => gl.deleteTexture(t))
+      gl.deleteTexture(radialTexture)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(program)
       gl.deleteShader(vs)

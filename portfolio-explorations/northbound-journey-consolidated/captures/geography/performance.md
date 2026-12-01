@@ -1,3 +1,18 @@
+## Full-resolution geographic zoom
+
+At 1510 × 822 and DPR 2, the old terrain buffer dropped from 3020 × 1644 to 1050 × 572 after leaving the globe. The new buffer stays at 3020 × 1644 from globe to Lisboa and through the later geographic chapters. The portrait check at 390 × 844 and DPR 3 holds both buffers at the 2× limit of 780 × 1688. The direct-drag raster budget still applies only while a pointer actively controls the globe.
+
+The table reports the range of p95 animation-frame intervals across three warm 2.4-second native-scroll sweeps from the globe to Lisboa. These are local browser measurements and include compositing and frame scheduling.
+
+| Renderer | Viewport | Before | Full-resolution zoom |
+| --- | --- | ---: | ---: |
+| WebKit, Apple GPU | Desktop | 18–22 ms | 19–22 ms |
+| WebKit, Apple GPU | Emulated mobile | 20–22 ms | 18–23 ms |
+| Chromium, SwiftShader | Desktop | 33–50 ms | 100–117 ms |
+| Chromium, SwiftShader | Emulated mobile | 17–33 ms | 33–50 ms |
+
+The shader skips samples outside the visible mask and uses a small radial lookup during the unfold. That reduced software-rendered desktop frame intervals relative to running the original shader at the higher resolution, which reached 117–150 ms p95 across the same runs. Physical phone performance was not measured.
+
 > These measurements describe the initial seven-chapter preview, before the globe’s automatic rotation and release momentum were removed.
 
 # Final optimized preview
