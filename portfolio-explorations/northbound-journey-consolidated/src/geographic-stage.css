@@ -1,0 +1,31 @@
+.road {
+  height: 1180svh;
+}
+.stop-3 {
+  top: 480svh;
+}
+.stop-4 {
+  top: 680svh;
+}
+.stop-5 {
+  top: 900svh;
+}
+.stop-6 {
+  top: 1080svh;
+}
+.stage[data-geography='true'] .fell-content {
+  opacity: calc(1 - var(--depart));
+  translate: 0 calc(-12svh * var(--depart));
+}
+.stage footer::before {
+  transform: scaleX(var(--journey-progress, 0));
+}
+@media (max-height: 530px) {
+  .stage .route {
+    top: 30%;
+    gap: 1px;
+  }
+  .stage .route a {
+    height: 19px;
+  }
+}

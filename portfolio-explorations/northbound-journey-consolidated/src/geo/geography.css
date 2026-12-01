@@ -1,0 +1,71 @@
+.geographic-plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --geo-x: 57%;
+  --geo-y: 46%;
+  --geo-r: min(31vw, 36vh);
+}
+.geographic-plate .geo-print,
+.geographic-plate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.geo-print {
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--geo-mx, 90vw) var(--geo-my, 90vh) at var(--geo-x) var(--geo-y),
+    #000 62%,
+    rgba(0, 0, 0, 0.96) 68%,
+    rgba(0, 0, 0, 0.6) 81%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--geo-mx, 90vw) var(--geo-my, 90vh) at var(--geo-x) var(--geo-y),
+    #000 62%,
+    rgba(0, 0, 0, 0.96) 68%,
+    rgba(0, 0, 0, 0.6) 81%,
+    transparent 100%
+  );
+}
+.geographic-plate canvas {
+  display: block;
+}
+.geo-grip {
+  position: absolute;
+  left: var(--geo-x);
+  top: var(--geo-y);
+  transform: translate(-50%, -50%);
+  width: calc(2 * var(--geo-r));
+  height: calc(2 * var(--geo-r));
+  border-radius: 50%;
+  pointer-events: none;
+}
+.geo-grip[data-interactive='true'] {
+  pointer-events: auto;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.geo-grip[data-dragging] {
+  cursor: grabbing;
+}
+.geo-grip:focus-visible {
+  outline: 2px solid #fff4d8;
+  outline-offset: 12px;
+}
+.geo-static-plate,
+.geo-static-plate img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.geographic-plate[data-ready='true']:not([data-renderer='static'])
+  .geo-static-plate,
+.geographic-plate[data-renderer='static'] .geo-print,
+.geographic-plate[data-renderer='static'] .geo-grip {
+  display: none;
+}

@@ -1,0 +1,20 @@
+{
+  "test": "Integrated geographic interaction, local development server on port 4352",
+  "browser": "Chromium headless, Playwright, WebGL via SwiftShader",
+  "desktopViewport": [1440, 900],
+  "portraitViewport": [390, 844],
+  "visibleIdleRotation": "passed",
+  "pauseStopsIdleRotation": "passed",
+  "arrowKeyRotation": "passed",
+  "releaseMomentumDeltaDegreesOver180ms": -8.408,
+  "manuallyCapturedLongitudeDegrees": 148.8283,
+  "longitudeAtProgress3_56Degrees": 52.3088,
+  "longitudeAtPortugalDegrees": -8.1,
+  "reverseAtProgress3_56": "identical to four decimal places",
+  "reverseAtGlobe": "within 0.005 degrees of captured orientation with motion paused",
+  "routeAtProgress4_62": "partially drawn, reverse value equals forward value",
+  "routeAtEurope": 1,
+  "settledFinland": { "longitudeDegrees": 26.1, "latitudeDegrees": 64.5, "projectionFlatten": 1 },
+  "loseWebglContext": "passed, switched to Canvas 2D",
+  "finlandPortraitReview": "Both Finland and Helsinki labels visible to the left of the foreground pine"
+}
