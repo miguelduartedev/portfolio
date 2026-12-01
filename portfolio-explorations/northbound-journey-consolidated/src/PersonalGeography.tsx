@@ -260,14 +260,14 @@ export default function PersonalGeography({
                 </p>
                 <div className="geo-contributions">
                   <p>
-                    I designed and developed a Finnish telecom comparison web
-                    application, working directly with the client to turn
-                    their requirements into a functional product.
+                    I designed and developed a Finnish telecom comparison
+                    application, working directly with the client throughout
+                    its development.
                   </p>
                 </div>
               </article>
               <article>
-                <h3 className="geo-company">Savantiq <span>(formerly kicker.cloud)</span></h3>
+                <h3 className="geo-company">Savantiq</h3>
                 <p className="geo-employment">
                   <span>Frontend / Full-Stack Developer</span>{' '}
                   <span>
@@ -283,18 +283,16 @@ export default function PersonalGeography({
                     deal-making, workflow automation and business insights.
                   </p>
                   <p>
-                    I worked extensively with React, TypeScript and Next.js,
-                    improving frontend architecture, maintaining independently
-                    deployable micro-frontends and leading UI/UX development.
-                    I was also responsible for developing the product's mobile
-                    Progressive Web App.
+                    Working with React, TypeScript and Next.js, I improved
+                    frontend architecture, maintained independently
+                    deployable micro-frontends, led UI/UX development and
+                    built the product's mobile Progressive Web App.
                   </p>
                   <p>
-                    My responsibilities gradually expanded into full-stack
-                    development, contributing to the Python and Django REST
-                    backend, API integrations, automated testing,
-                    containerised development with Docker and CI/CD pipeline
-                    optimisation.
+                    My role expanded into full-stack development,
+                    contributing to the Python and Django REST backend, API
+                    integrations, automated testing, Docker-based development
+                    and CI/CD optimisation.
                   </p>
                 </div>
               </article>

@@ -188,6 +188,10 @@ export class GeographicInk {
       const pt = this.point(lon, lat)
       return [pt.x - 82, pt.y - 25, pt.x + 90, pt.y + 15]
     })
+    const finlandFocus = ease(5.42, 5.94, c.p)
+    const finlandNames = c.w < c.h
+      ? ['F I N L A N D', 'BALTIC SEA']
+      : ['F I N L A N D', 'Karelia', 'Estonia']
     for (const [lon, lat, label, ocean] of names) {
       if (
         c.w < 580 &&
@@ -200,7 +204,10 @@ export class GeographicInk {
       // Bring the existing regional labels into the Lisbon aperture as it settles.
       const regionalOffset =
         label === 'Spain' ? -1.8 : label === 'Atlantic Ocean' ? 0.9 : 0
-      const pt = this.point(lon + regionalOffset * c.focus, lat)
+      const finlandOffset = c.w < c.h && label === 'F I N L A N D'
+        ? -2.35 * finlandFocus
+        : 0
+      const pt = this.point(lon + regionalOffset * c.focus + finlandOffset, lat)
       if (
         !pt.visible ||
         pt.x < -30 ||
@@ -210,9 +217,19 @@ export class GeographicInk {
       )
         continue
       if (label === 'NORTH ATLANTIC' && c.p < 4.55) continue
-      g.globalAlpha = alpha * (ocean ? 0.65 : 0.78)
       g.font = ocean ? 'italic 11px Georgia,serif' : 'italic 14px Georgia,serif'
       const width = g.measureText(label).width / 2 + 10
+      const edge = Math.hypot(
+        (Math.abs(pt.x - c.x) + width) / c.maskX,
+        (Math.abs(pt.y - c.y) + 9) / c.maskY,
+      )
+      const margin = Math.min(pt.x - width, c.w - pt.x - width)
+      const finlandVisibility = finlandNames.includes(label)
+        ? (1 - ease(0.73, 0.9, edge)) * ease(0, 14, margin)
+        : 0
+      const visibility = mix(1, finlandVisibility, finlandFocus)
+      if (visibility <= 0) continue
+      g.globalAlpha = alpha * (ocean ? 0.65 : 0.78) * visibility
       if (
         occupied.some(
           ([l, t, r, b]) =>
@@ -278,13 +295,16 @@ export class GeographicInk {
       g.arc(pt.x, pt.y, dotSize, 0, 2 * Math.PI)
       g.fill()
       g.stroke()
-      g.font = `italic ${labelSize}px Georgia,serif`
+      const north = name === 'Helsinki' ? ease(5.45, 5.94, c.p) : 0
+      const compact = c.w >= c.h && c.w <= 1079
+      g.font = `italic ${mix(labelSize, compact ? 18 : labelSize, north)}px Georgia,serif`
       g.fillStyle = '#283e35'
       g.lineWidth = 3
       g.strokeStyle = 'rgba(237,232,207,.88)'
       const finlandPortrait = c.w < c.h && c.p > 5.55
+      const rightRoom = north > 0 ? g.measureText(name).width + 12 : 88
       const alignLeft =
-        (name === 'Helsinki' && !finlandPortrait && pt.x < c.w - 88) ||
+        (name === 'Helsinki' && !finlandPortrait && pt.x < c.w - rightRoom) ||
         pt.x < 80
       g.textAlign = alignLeft ? 'left' : 'right'
       const gap = mix(7, 9, regional)
