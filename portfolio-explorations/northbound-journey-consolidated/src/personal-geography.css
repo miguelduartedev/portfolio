@@ -2,6 +2,7 @@
 .personal-geography .painting,
 .geographic-surface,
 .geographic-rock,
+.geographic-rock picture,
 .madeira-environment,
 .madeira-foreground,
 .atlas-paper,
@@ -27,7 +28,12 @@
 }
 .geographic-surface {
   opacity: var(--world-in);
-  transform: translateY(calc((1 - var(--world-in)) * 35svh))
+  transform: translateY(
+      calc(
+        (1 - var(--world-in)) * 35svh + var(--globe-drop) *
+          var(--globe-drop-distance, 0px)
+      )
+    )
     scale(calc(0.83 + var(--world-in) * 0.17));
 }
 .geographic-rock {
@@ -219,6 +225,15 @@
 }
 .entry-6 h2 {
   font-size: clamp(54px, 5.8vw, 100px);
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .geographic-surface {
+    /* Bring the lower limb down to the painted hand on narrow screens. */
+    --globe-drop-distance: clamp(0.5svh, 25.5svh - 43vw, 7.5svh);
+  }
+  .geo-entry.entry-3 {
+    bottom: 12%;
+  }
 }
 @media (orientation: portrait) {
   .geographic-rock img {

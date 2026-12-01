@@ -116,6 +116,7 @@ export default function PersonalGeography({
     finn = rise(p, 5.04, 5.99)
   const vars = {
     '--world-in': enter,
+    '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
     '--city': city,
     '--city-out': depart,
     '--madeira-hills': rise(p, 3.15, 3.78),
@@ -158,13 +159,20 @@ export default function PersonalGeography({
         <GeographicPlate progress={p} active={p > 2} />
       </div>
       {p < 3.96 && (
-        <picture className="geographic-rock" aria-hidden="true">
-          <source
-            media="(max-width:640px)"
-            srcSet={base + 'scene/fells-rock-small.webp'}
-          />
-          <img alt="" src={base + 'scene/fells-rock.webp'} />
-        </picture>
+        <div className="geographic-rock" aria-hidden="true">
+          {['fells-rock', 'fells-pointing-hand'].map((name) => {
+            const path = base + 'scene/' + name
+            return (
+              <picture key={name}>
+                <source
+                  media="(max-width:640px)"
+                  srcSet={path + '-small.webp'}
+                />
+                <img alt="" src={path + '.webp'} />
+              </picture>
+            )
+          })}
+        </div>
       )}
       <Compass />
       {madeiraVisible && (

@@ -30,6 +30,8 @@ Consolidation uses the exact V1 runtime plates for the forest and lake. The pass
 
 ## A Personal Geography
 
+The globe foreground includes a small transparent repair traced from the same Nasjonalmuseet photograph of Gude’s *Norwegian Highlands*. The original brushwork restores the pointing hand. [Preparation script](scripts/prepare-pointing-hand.py)
+
 Johan Fredrik Eckersberg’s *View of Funchal, Madeira* (1854) and Ferdinand von Wright’s *View from Haminalahti* supply the architecture and environmental layers. The terrestrial globe uses geographic data. The highlands behind it reuse the credited Gude composition. The divided compass circle is original vector linework.
 
 - [Funchal source, rights and layer preparation](docs/funchal.md)
