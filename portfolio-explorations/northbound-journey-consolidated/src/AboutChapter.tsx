@@ -20,33 +20,28 @@ export default function AboutChapter({ active }: { active: boolean }) {
           tabIndex={0}
         >
           <p>
-            I was ten when my sister got a laptop and an internet connection
-            at home for her university studies. For me, it opened up an
-            entirely new world. I remember spending hours reading about
-            different countries, discovering the landscapes of Northern
-            Europe and developing a fascination with the Nordics that has
-            stayed with me ever since.
+            I was ten when my sister got a laptop for university,
+            introducing me to computers and the internet. I spent hours
+            reading about different countries, developing a fascination with
+            Nordic landscapes that has stayed with me ever since.
           </p>
           <p>
-            Much of my childhood was spent between Lisbon and my
-            grandparents' village in the Douro region. Summers with my
-            cousins, surrounded by lush green hills, remain some of my
-            favourite memories of Portugal and helped shape my love for
-            nature and colder climates.
+            Although I grew up in Lisbon, some of my favourite childhood
+            memories are of summers spent with my cousins in my
+            grandparents' village in the Douro. Its lush hills and
+            occasional winter snow helped shape my love for nature and
+            colder climates.
           </p>
           <p>
-            Around that time, I also became interested in creating things
-            digitally. By twelve or thirteen, I was winning pixel art and
-            video competitions on the Habbo Hotel PT/BR server, by fifteen I
-            was designing custom Tumblr themes and creating GIFs, and by
-            seventeen I was experimenting with music production in FL
-            Studio.
+            Throughout my teens, I explored different forms of digital
+            creativity, from winning pixel art and video competitions on
+            Habbo Hotel to designing custom Tumblr themes, editing images in
+            Photoshop, creating animations in After Effects and
+            experimenting with music production in FL Studio.
           </p>
           <p>
-            Looking back, many of the things I enjoy today, from creating
-            visually engaging digital experiences to exploring new places
-            and spending time in nature, can be traced back to those early
-            years.
+            In many ways, my love for nature and technology grew alongside
+            each other.
           </p>
         </div>
       </div>
