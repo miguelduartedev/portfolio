@@ -194,17 +194,43 @@ export default function PersonalGeography({
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
       <Entry id={4} progress={p}>
-        <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
-        <h2 id="geo-title-4">
-          Lisbon<em>.</em>
-        </h2>
-        <p className="geo-dateline">
-          Talkdesk <span>Oct 2019 – Mar 2023</span>
-        </p>
-        <p>
-          My career began here. I helped build our shared Storybook design
-          system and modernised React interfaces during the rebrand.
-        </p>
+        <div className="lisbon-window">
+          <div className="lisbon-profile">
+            <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
+            <h2 id="geo-title-4">
+              Lisbon<em>.</em>
+            </h2>
+            <h3 className="lisbon-company">Talkdesk</h3>
+            <p className="lisbon-employment">
+              <span>Frontend Engineer</span>{' '}
+              <span>
+                <time dateTime="2019-10">October 2019</time> –{' '}
+                <time dateTime="2023-03">March 2023</time>
+              </span>
+            </p>
+            <div className="lisbon-contributions">
+              <p>
+                I began my professional career at Talkdesk, building and
+                maintaining web applications and reusable components for our
+                shared Storybook design system, using Docker for containerised
+                development and Kubernetes for deployments.
+              </p>
+              <p>
+                During Talkdesk's 2021 rebrand, I helped refactor monolithic
+                frontend infrastructure, modernising legacy components and
+                reducing technical debt through modern React practices. I also
+                contributed to the adoption of Next.js and Redux Toolkit, with
+                an emphasis on clean code, automated testing and scalable
+                frontend architecture.
+              </p>
+              <p>
+                I led frontend improvements in resource filtering, UI/UX and
+                SEO, with a focus on usability, maintainability and
+                performance.
+              </p>
+            </div>
+          </div>
+        </div>
       </Entry>
       <Entry id={5} progress={p}>
         <p className="geo-kicker">Lisbon &nbsp;→&nbsp; Helsinki</p>

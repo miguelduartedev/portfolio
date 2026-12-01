@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lisbon · Talkdesk profile review</title>
+  <style>
+    * { box-sizing: border-box }
+    html { background: #f2edde; color: #23392f; font: 16px/1.5 system-ui, sans-serif }
+    body { max-width: 77rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem }
+    h1, h2 { font: normal 2rem/1.1 Georgia, serif }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.7rem); margin: .55em 0 .22em }
+    h2 { margin: 2rem 0 1rem }
+    a { color: inherit; text-underline-offset: .2em }
+    p { max-width: 68ch }
+    .settled { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 1rem }
+    figure { margin: 0 }
+    img, video { display: block; width: 100%; height: auto }
+    .walkthrough { max-width: 25rem }
+    figcaption { padding: .35rem 0 .8rem }
+    @media (max-width: 650px) {
+      .settled { grid-template-columns: 1fr }
+      .portrait { max-width: 22rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../../#portugal">← Open Lisbon</a>
+    <h1>Talkdesk</h1>
+    <p>The expanded Lisbon profile covers frontend architecture, modernisation, design systems and product improvements. On portrait and short screens, page scrolling reveals the full story while the landscape and map hold their settled positions.</p>
+    <h2>Desktop and mobile</h2>
+    <div class="settled">
+      <figure><a href="desktop.jpg"><img src="desktop.jpg" alt="The three Talkdesk paragraphs in an editorial column at left, with the Portugal map and Madeira terrace at right"></a><figcaption>Desktop · 1440 × 900</figcaption></figure>
+      <figure class="portrait"><a href="mobile.jpg"><img src="mobile.jpg" alt="The portrait Lisbon composition at arrival, with the company and first paragraph beneath the map"></a><figcaption>Mobile · 390 × 844</figcaption></figure>
+    </div>
+    <h2>Reading on mobile</h2>
+    <figure><a href="mobile-reading.jpg"><img loading="lazy" src="mobile-reading.jpg" alt="Three positions showing how page scrolling reveals the beginning, middle and end of the Talkdesk profile"></a></figure>
+    <h2>Walkthrough</h2>
+    <figure class="walkthrough"><video controls playsinline preload="none" poster="mobile.jpg" src="walkthrough.webm"></video><figcaption><a href="walkthrough.webm">Lisbon arrival, reading and departure</a></figcaption></figure>
+  </main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 .road {
-  height: 1180svh;
+  --lisbon-reading-distance: 0px;
+  height: calc(1180svh + var(--lisbon-reading-distance));
 }
 .stop-3 {
   top: 480svh;
@@ -8,10 +9,24 @@
   top: 680svh;
 }
 .stop-5 {
-  top: 900svh;
+  top: calc(900svh + var(--lisbon-reading-distance));
 }
 .stop-6 {
-  top: 1080svh;
+  top: calc(1080svh + var(--lisbon-reading-distance));
+}
+.lisbon-reading-end {
+  position: absolute;
+  top: calc(680svh + var(--lisbon-reading-distance));
+}
+@media (max-height: 640px) {
+  .road {
+    --lisbon-reading-distance: 320px;
+  }
+}
+@media (orientation: portrait) {
+  .road {
+    --lisbon-reading-distance: 540px;
+  }
 }
 .stage[data-geography='true'] .fell-content {
   opacity: calc(1 - var(--depart));

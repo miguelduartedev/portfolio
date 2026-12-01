@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
+import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
 
@@ -68,6 +69,7 @@ export function position(el: HTMLElement, p: number, still = false) {
 export default function Journey() {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const lisbonReadingEnd = useRef<HTMLSpanElement>(null)
   const [current, setCurrent] = useState(0)
   const [geoProgress, setGeoProgress] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
@@ -108,8 +110,13 @@ export default function Journey() {
       track.current!.querySelectorAll<HTMLElement>('.destination'),
     )
     let offsets: number[] = []
+    let readingEnd = 0
     const measure = () => {
       offsets = anchors.map((anchor) => anchor.offsetTop)
+      readingEnd = lisbonReadingEnd.current!.offsetTop
+      const shell = stage.current!
+      const lisbon = camera(shell.clientWidth, shell.clientHeight, 4, 0, 0)
+      shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
     }
     measure()
     const update = () => {
@@ -120,6 +127,13 @@ export default function Journey() {
       let segment = 2
       while (segment < stops.length - 2 && offset > offsets[segment + 1])
         segment++
+      const segmentStart = segment === 4 ? readingEnd : offsets[segment]
+      const readingDistance = readingEnd - offsets[4]
+      const reading =
+        readingDistance > 0
+          ? Math.min(1, Math.max(0, (offset - offsets[4]) / readingDistance))
+          : 0
+      // The compact Lisbon reading interval holds the settled camera at p = 4.
       // Preserve the approved 320svh timeline before entering the unequal atlas legs.
       const p =
         offset <= offsets[2]
@@ -127,8 +141,8 @@ export default function Journey() {
           : Math.min(
               6,
               segment +
-                (offset - offsets[segment]) /
-                  (offsets[segment + 1] - offsets[segment]),
+                Math.max(0, offset - segmentStart) /
+                  (offsets[segment + 1] - segmentStart),
             )
       const index = Math.round(p)
       const shown = reduced ? index : p
@@ -136,6 +150,7 @@ export default function Journey() {
       shell.dataset.geography = String(shown > 2)
       shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
       shell.style.setProperty('--journey-progress', String(p / 6))
+      shell.style.setProperty('--lisbon-reading', String(reading))
       setGeoProgress((previous) =>
         p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
       )
@@ -175,6 +190,11 @@ export default function Journey() {
           className={'destination stop-' + i}
         />
       ))}
+      <span
+        className="lisbon-reading-end"
+        ref={lisbonReadingEnd}
+        aria-hidden="true"
+      />
       <div className="stage" ref={stage} data-entry={opening.phase}>
         <Lake memoryVisible={current === 1} />
         <div className="wash" />

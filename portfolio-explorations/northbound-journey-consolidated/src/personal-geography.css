@@ -324,3 +324,93 @@
     font-size: 13px;
   }
 }
+
+.entry-4 {
+  width: min(42.5vw, 550px);
+  bottom: max(15svh, 100px);
+}
+.entry-4::before {
+  inset: -18% -23% -24% -37%;
+}
+.entry-4 h2 {
+  margin: 0.12em 0 0.22em;
+}
+.lisbon-company {
+  margin: 0 0 0.18em;
+  font: normal clamp(30px, 3.2vw, 52px)/1 Passage, Georgia, serif;
+}
+.geo-entry .lisbon-employment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font: 650 clamp(10px, 0.8vw, 12px)/1.4 DM, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.lisbon-employment > span + span {
+  color: #ead9b9;
+}
+.lisbon-contributions {
+  margin-top: clamp(14px, 2svh, 21px);
+}
+.lisbon-contributions p {
+  margin: 0;
+  line-height: 1.48;
+}
+.lisbon-contributions p + p {
+  margin-top: 0.65em;
+}
+
+@media (orientation: portrait), (max-height: 640px) {
+  .entry-4 {
+    --lisbon-reading-top: max(65px, 13svh);
+    --lisbon-reading-bottom: max(88px, 15svh);
+    top: var(--lisbon-reading-top);
+    bottom: var(--lisbon-reading-bottom);
+  }
+  .lisbon-window {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+  }
+  .lisbon-profile {
+    padding-bottom: 5px;
+    transform: translateY(calc(
+      min(0px, 100svh - var(--lisbon-reading-top) - var(--lisbon-reading-bottom) - 100%)
+      * var(--lisbon-reading, 0)
+    ));
+  }
+  .entry-4 h2 {
+    margin-bottom: 0.18em;
+  }
+}
+@media (orientation: portrait) {
+  .entry-4 {
+    /* Leave a margin below the settled map at both narrow and tall ratios. */
+    --lisbon-reading-top: calc(var(--lisbon-map-bottom) + 10px);
+    --lisbon-reading-bottom: 128px;
+    width: min(calc(100% - 14% - 20px), 480px);
+  }
+  .entry-4 h2 {
+    font-size: clamp(42px, 12vw, 76px);
+  }
+  .entry-4 .lisbon-contributions {
+    margin-top: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .entry-4 {
+    --lisbon-reading-top: 65px;
+    --lisbon-reading-bottom: 68px;
+  }
+  .entry-4 h2 {
+    font-size: clamp(34px, 6.4vw, 55px);
+  }
+  .lisbon-company {
+    font-size: 30px;
+  }
+  .lisbon-contributions p {
+    font-size: 14px;
+  }
+}
