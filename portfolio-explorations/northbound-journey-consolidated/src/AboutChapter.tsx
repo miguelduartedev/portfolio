@@ -8,26 +8,45 @@ export default function AboutChapter({ active }: { active: boolean }) {
       <div className="about-copy">
         <p className="eyebrow">
           <i />
-          About me
+          My background
         </p>
         <h2 id="about-title">
-          A little <em>about me.</em>
+          The things that <em>shaped me.</em>
         </h2>
-        <div className="about-body">
+        <div
+          className="about-body"
+          role="region"
+          aria-labelledby="about-title"
+          tabIndex={0}
+        >
           <p>
-            I’m Portuguese and grew up in Lisbon. I earned a BSc in Information
-            Technology at the University of Lisbon, with a minor in Biology and
-            Bioinformatics. I moved to Finland on 23 April 2023 and now live in
-            Helsinki.
+            I was ten when my sister got a laptop and an internet connection
+            at home for her university studies. For me, it opened up an
+            entirely new world. I remember spending hours reading about
+            different countries, discovering the landscapes of Northern
+            Europe and developing a fascination with the Nordics that has
+            stayed with me ever since.
           </p>
           <p>
-            Some of my favourite childhood memories are of playing with my
-            cousins in the Douro countryside in northern Portugal.
+            Much of my childhood was spent between Lisbon and my
+            grandparents' village in the Douro region. Summers with my
+            cousins, surrounded by lush green hills, remain some of my
+            favourite memories of Portugal and helped shape my love for
+            nature and colder climates.
           </p>
           <p>
-            I’m learning Finnish and Swedish. I’m interested in geography,
-            nature and the Nordic countries, and I explore those interests
-            through design and software.
+            Around that time, I also became interested in creating things
+            digitally. By twelve or thirteen, I was winning pixel art and
+            video competitions on the Habbo Hotel PT/BR server, by fifteen I
+            was designing custom Tumblr themes and creating GIFs, and by
+            seventeen I was experimenting with music production in FL
+            Studio.
+          </p>
+          <p>
+            Looking back, many of the things I enjoy today, from creating
+            visually engaging digital experiences to exploring new places
+            and spending time in nature, can be traced back to those early
+            years.
           </p>
         </div>
       </div>
