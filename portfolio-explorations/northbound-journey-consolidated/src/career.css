@@ -91,6 +91,8 @@
 
 .career-expertise {
   grid-area: expertise;
+  position: relative;
+  inset-inline-start: clamp(-104px, -5.5vw, -24px);
   border-top: 1px solid var(--career-rule);
   padding-top: 12px;
   margin-top: clamp(-64px, -6.4svh, -32px);
@@ -169,7 +171,7 @@
     margin-top: 4px;
   }
   .career-expertise {
-    position: relative;
+    inset-inline-start: 0;
     isolation: isolate;
     padding-top: 8px;
     margin-top: 0;
@@ -216,7 +218,6 @@
     margin-top: 5px;
   }
   .career-expertise {
-    position: relative;
     isolation: isolate;
     padding-top: 7px;
     margin-top: -6px;
