@@ -1,0 +1,100 @@
+.about-chapter {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  opacity: var(--lake);
+  transform: translateY(calc((1 - var(--lake)) * 7svh));
+  pointer-events: none;
+  text-shadow: 0 2px 12px #102932bf;
+}
+.about-chapter[inert] {
+  visibility: hidden;
+}
+.about-copy {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: min(660px, calc(100% - 2 * var(--pad)));
+  transform: translateX(-50%);
+  text-align: center;
+}
+.about-copy h2 {
+  font:
+    400 clamp(58px, 6.2vw, 106px)/0.99 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 8px 0 18px;
+}
+.about-body {
+  max-width: 46ch;
+  margin: 0 auto;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.47;
+  text-shadow:
+    0 1px 5px #0e2429,
+    0 2px 15px #102932bf;
+}
+.about-body p {
+  margin: 0 0 0.7em;
+  text-wrap: pretty;
+}
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Same artboard and crop as the west island. The boys travel with its bank. */
+.water-world .edelfelt-boys {
+  width: 112%;
+  height: 112%;
+  opacity: var(--lake);
+  filter: brightness(0.82) saturate(0.78);
+}
+.edelfelt-boys image {
+  transform: translate(1036px, 618px);
+  width: 49px;
+  height: 44px;
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .about-copy {
+    top: 13%;
+    width: calc(100% - 64px);
+  }
+  .about-copy h2 {
+    font-size: clamp(46px, 13.2vw, 78px);
+    margin-bottom: 15px;
+  }
+  .about-body {
+    font-size: 15px;
+    line-height: 1.42;
+  }
+  .edelfelt-boys image {
+    transform: translate(1024px, 622px);
+    width: 44px;
+    height: 40px;
+  }
+}
+@media (max-width: 350px) and (orientation: portrait) {
+  .about-copy {
+    top: 11%;
+    left: calc(50% - 7px);
+    width: calc(100% - 72px);
+  }
+  .about-body {
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .about-copy {
+    top: 12%;
+  }
+  .about-copy h2 {
+    font-size: clamp(34px, 11svh, 58px);
+    margin-bottom: 9px;
+  }
+  .about-body {
+    font-size: 12.5px;
+    max-width: 73ch;
+    line-height: 1.3;
+  }
+}

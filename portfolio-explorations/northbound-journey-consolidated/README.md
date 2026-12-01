@@ -22,6 +22,12 @@ The geographic bundle loads as the visitor approaches the fells. A single projec
 
 The fells’ registered foreground rock passes in front of the sphere. Eckersberg’s Funchal sky, hillside, villas and foreground garden move on separate planes. The map and career entry are anchored to Lisboa. The European view opens between the Madeira garden and the Finnish woodland. The final environment uses four registered layers of the Haminalahti painting. The Finland camera keeps the Helsinki marker clear of its foreground pine. Static illustrated chapters provide the same professional narrative with JavaScript disabled.
 
+## Across the Water · Personal background
+
+Chapter II introduces Miguel’s life in Lisbon and Helsinki, education and childhood memories. A small group from Albert Edelfelt’s *Boys Playing on the Shore* is registered to the existing west-island artboard. It follows the island’s transform through the approved scroll sequence. [Visual review](captures/geography/background/index.html) · [Artwork provenance](docs/edelfelt.md)
+
+The MapSculpt exhibit remains available in the source as `src/MapChapter.tsx`, with its existing artwork and geography, for a later project chapter.
+
 ## Review
 
 - [Review gallery including recordings](captures/geography/index.html)

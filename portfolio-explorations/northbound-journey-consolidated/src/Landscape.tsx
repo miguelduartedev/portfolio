@@ -21,7 +21,7 @@ export function Plane({ name, small, className = '' }: PlaneProps) {
   )
 }
 
-export function Lake() {
+export function Lake({ memoryVisible }: { memoryVisible: boolean }) {
   return (
     <div className="water-world" aria-hidden="true">
       {[
@@ -32,6 +32,19 @@ export function Lake() {
       ].map((name) => (
         <Plane key={name} name={name} small />
       ))}
+      {memoryVisible && (
+        <svg
+          className="plane lake-west-island edelfelt-boys"
+          viewBox="0 0 1768 1105"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <image
+            href={import.meta.env.BASE_URL + 'scene/edelfelt-boys.webp'}
+            preserveAspectRatio="xMinYMax meet"
+          />
+        </svg>
+      )}
       <div className="highlands">
         {['fells-sky', 'fells-summits', 'fells-slope', 'fells-rock'].map(
           (name) => (

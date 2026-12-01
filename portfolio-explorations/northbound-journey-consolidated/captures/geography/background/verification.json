@@ -1,0 +1,59 @@
+{
+  "approvedBaseline": "PR #28, 4cd17a4",
+  "visualComparisonBase": "PR #29, d1e17df",
+  "desktop": {
+    "matchedEnvironmentGeometryAndStylesAtAllRecordedPhases": 13,
+    "differentPixelsOutsideNavigationBand": {
+      "forest": 0,
+      "forest-25": 0,
+      "forest-50": 0,
+      "pine-43": 0,
+      "pine-50": 0,
+      "pine-75": 0,
+      "fells": 0,
+      "pine-reverse": 0
+    },
+    "lakeVignetteDeterministicOnReverse": true
+  },
+  "mobile": {
+    "matchedEnvironmentGeometryAndStylesAtAllRecordedPhases": 13,
+    "differentPixelsOutsideNavigationBand": {
+      "forest": 0,
+      "forest-25": 0,
+      "forest-50": 0,
+      "pine-43": 0,
+      "pine-50": 0,
+      "pine-75": 0,
+      "fells": 0,
+      "pine-reverse": 0
+    },
+    "lakeVignetteDeterministicOnReverse": true
+  },
+  "functionalChecks": {
+    "browsers": {
+      "chromium": [
+        "1510 \u00d7 822",
+        "1280 \u00d7 800",
+        "390 \u00d7 844",
+        "320 \u00d7 740",
+        "844 \u00d7 390"
+      ],
+      "webkit": [
+        "1510 \u00d7 822",
+        "1280 \u00d7 800",
+        "390 \u00d7 844",
+        "320 \u00d7 740",
+        "844 \u00d7 390"
+      ]
+    },
+    "automatedAccessibilityFindings": [],
+    "checks": [
+      "About and Experience navigation",
+      "keyboard and skip link",
+      "reduced motion",
+      "no-JavaScript copy",
+      "later globe available",
+      "no browser or HTTP errors"
+    ]
+  }
+}

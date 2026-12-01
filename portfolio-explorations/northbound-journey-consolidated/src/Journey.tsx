@@ -1,11 +1,12 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Experience } from './Fells'
 import './crossing.css'
-import MapChapter from './MapChapter'
+import AboutChapter from './AboutChapter'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
 
 import './geographic-stage.css'
+import './background-chapter.css'
 
 const PersonalGeography = lazy(() => import('./PersonalGeography'))
 export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
@@ -42,7 +43,7 @@ const ease = (v: number) => {
 }
 export function position(el: HTMLElement, p: number, still = false) {
   const leave = ease((p - 0.06) / 0.84)
-  // The atlas reaches its V1 resting position before the V2 crossing begins.
+  // The lake reaches its V1 resting position before the V2 crossing begins.
   const climb = ease((p - 1.12) / 0.74)
   const shore = ease((p - 1.07) / 0.52)
   const ascent = ease((p - 1.16) / 0.56)
@@ -162,7 +163,7 @@ export default function Journey() {
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
       <a className="skip" href="#lake">
-        Skip to selected work
+        Skip to about me
       </a>
       {stops.map((id, i) => (
         <span
@@ -173,7 +174,7 @@ export default function Journey() {
         />
       ))}
       <div className="stage" ref={stage} data-entry={opening.phase}>
-        <Lake />
+        <Lake memoryVisible={current === 1} />
         <div className="wash" />
         <div className="wash fell-wash" />
         <section className="intro" aria-hidden={current !== 0}>
@@ -188,7 +189,7 @@ export default function Journey() {
           <p className="origin">From Lisbon. Based in Helsinki.</p>
         </section>
         <Plane name="pine-near" className="passing-tree" small />
-        <MapChapter active={current === 1} />
+        <AboutChapter active={current === 1} />
         <Experience active={current === 2} />
         <Forest />
         <div className="edges" />
@@ -207,7 +208,7 @@ export default function Journey() {
             m<span>/</span>d<span>.</span>
           </a>
           <nav aria-label="Portfolio">
-            <a href="#lake">Work</a>
+            <a href="#lake">About</a>
             <a href="#fells">Experience</a>
             <a className="cv" href={cv} target="_blank" rel="noreferrer">
               CV ↗

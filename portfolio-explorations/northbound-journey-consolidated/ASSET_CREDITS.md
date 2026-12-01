@@ -28,6 +28,10 @@ The descriptions of Miguel’s work draw on his [portfolio](https://miguelduarte
 
 Consolidation uses the exact V1 runtime plates for the forest and lake. The passing pine and V2 highland plates are byte-identical across the reviewed commits. The static fells images come from V2.
 
+## Across the Water · Childhood vignette
+
+Albert Edelfelt, *Boys Playing on the Shore* (*Leikkiviä poikia rannalla*), 1884. Finnish National Gallery / Ateneum Art Museum, A III 1755. Photograph by Finnish National Gallery / Hannu Aaltonen, 3,543 × 2,960, CC0. The figures, toys and small areas of supporting shore were extracted with conventional alpha masks. The Finnish painting evokes the author’s memories of playing in the Douro. [Source and extraction record](docs/edelfelt.md) · [Finna reproduction and rights](https://www.finna.fi/Record/muusa.urn%3Auuid%3A9B508885-8B64-488B-BB0E-4DAB0E834ADA)
+
 ## A Personal Geography
 
 The globe foreground includes a small transparent repair traced from the same Nasjonalmuseet photograph of Gude’s *Norwegian Highlands*. The original brushwork restores the pointing hand. [Preparation script](scripts/prepare-pointing-hand.py)
