@@ -39,7 +39,6 @@ export function Lake() {
           ),
         )}
       </div>
-      <Plane name="pine-near" className="passing-tree" small />
       <div className="air">
         <div />
       </div>

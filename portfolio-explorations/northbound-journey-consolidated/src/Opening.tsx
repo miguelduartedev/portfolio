@@ -16,7 +16,7 @@ export function useOpening(
     if (phase !== 'loading') return
 
     const images = stage.current!.querySelectorAll<HTMLImageElement>(
-      '.water-world > [data-plane]:not(.passing-tree) img, :scope > [data-plane] img, .forest-east img',
+      '.water-world > [data-plane] img, :scope > [data-plane]:not(.passing-tree) img, .forest-east img',
     )
     const startedAt = performance.now()
     let remaining = images.length

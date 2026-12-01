@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Experience } from './Fells'
 import './crossing.css'
 import MapChapter from './MapChapter'
-import { Forest, Lake } from './Landscape'
+import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
 
 export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
@@ -133,6 +133,7 @@ export default function Journey() {
           <p className="identity">Software engineer</p>
           <p className="origin">From Lisbon. Based in Helsinki.</p>
         </section>
+        <Plane name="pine-near" className="passing-tree" small />
         <MapChapter active={current === 1} />
         <Experience active={current === 2} />
         <Forest />
