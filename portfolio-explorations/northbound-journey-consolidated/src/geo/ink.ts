@@ -1,5 +1,6 @@
 import {
   ease,
+  mix,
   project,
   radians as degrees,
   type Camera,
@@ -251,10 +252,13 @@ export class GeographicInk {
       g.stroke()
       g.restore()
     }
-    const alpha = ease(3.32, 3.82, c.p)
+    const alpha = ease(2.43, 2.90, c.p)
     if (alpha <= 0) return
+    const regional = ease(3.32, 3.82, c.p)
+    const globeSize = c.w < 600 ? 12 : 14
+    const labelSize = mix(globeSize, c.w < 600 ? 17 : 22, regional)
+    const dotSize = mix(c.w < 600 ? 2.7 : 3.2, 4.2, regional)
     g.save()
-    g.globalAlpha = alpha
     g.textBaseline = 'middle'
     for (const { lon, lat, name } of locations) {
       const pt = this.point(lon, lat)
@@ -266,15 +270,15 @@ export class GeographicInk {
         pt.y > c.h + 15
       )
         continue
+      g.globalAlpha = alpha
       g.beginPath()
       g.fillStyle = '#975234'
       g.strokeStyle = '#fff5d7'
       g.lineWidth = 1.5
-      g.arc(pt.x, pt.y, 4.2, 0, 2 * Math.PI)
+      g.arc(pt.x, pt.y, dotSize, 0, 2 * Math.PI)
       g.fill()
       g.stroke()
-      g.font =
-        c.w < 600 ? 'italic 17px Georgia,serif' : 'italic 22px Georgia,serif'
+      g.font = `italic ${labelSize}px Georgia,serif`
       g.fillStyle = '#283e35'
       g.lineWidth = 3
       g.strokeStyle = 'rgba(237,232,207,.88)'
@@ -283,12 +287,21 @@ export class GeographicInk {
         (name === 'Helsinki' && !finlandPortrait && pt.x < c.w - 88) ||
         pt.x < 80
       g.textAlign = alignLeft ? 'left' : 'right'
-      const tx = pt.x + (alignLeft ? 9 : -9),
-        ty = pt.y - 6
-      g.strokeText(name, tx, ty)
-      g.fillText(name, tx, ty)
-      if (c.w >= 600) {
-        g.globalAlpha = alpha * 0.85
+      const gap = mix(7, 9, regional)
+      const tx = pt.x + (alignLeft ? gap : -gap),
+        ty = pt.y - mix(4, 6, regional)
+      const globeName = name === 'Lisboa' && c.p < 3.52
+      if (name === 'Lisboa') {
+        // Keep the dot in place while the globe name hands off to the local spelling.
+        g.globalAlpha *= globeName
+          ? 1 - ease(3.36, 3.52, c.p)
+          : ease(3.52, 3.76, c.p)
+      }
+      const label = globeName ? 'Lisbon' : name
+      g.strokeText(label, tx, ty)
+      g.fillText(label, tx, ty)
+      if (c.w >= 600 && regional > 0) {
+        g.globalAlpha *= regional * 0.85
         g.font = '9px Inter, sans-serif'
         const coords =
           Math.abs(lat).toFixed(2) +
@@ -297,7 +310,6 @@ export class GeographicInk {
           (lon < 0 ? '° W' : '° E')
         g.strokeText(coords, tx, ty + 15)
         g.fillText(coords, tx, ty + 15)
-        g.globalAlpha = alpha
       }
     }
     g.restore()
