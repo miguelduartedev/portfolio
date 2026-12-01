@@ -312,20 +312,8 @@
   }
 }
 
-@media (max-width: 350px) and (orientation: portrait) {
-  .entry-6 {
-    bottom: 128px;
-    width: 81%;
-  }
-  .entry-6 .geo-dateline {
-    font-size: 20px;
-  }
-  .entry-6 p {
-    font-size: 13px;
-  }
-}
-
 .entry-4 {
+  --profile-progress: var(--lisbon-reading, 0);
   width: min(42.5vw, 550px);
   bottom: max(15svh, 100px);
 }
@@ -335,11 +323,23 @@
 .entry-4 h2 {
   margin: 0.12em 0 0.22em;
 }
-.lisbon-company {
+.geo-profile-window {
+  --profile-height: calc(100svh - var(--profile-top, 0px) - var(--profile-bottom, 0px));
+  position: var(--profile-position, static);
+  inset: 0;
+  overflow: var(--profile-overflow, visible);
+}
+.geo-profile {
+  padding-bottom: var(--profile-padding, 0px);
+  transform: translateY(calc(
+    min(0px, var(--profile-height) - 100%) * var(--profile-progress, 0)
+  ));
+}
+.geo-company {
   margin: 0 0 0.18em;
   font: normal clamp(30px, 3.2vw, 52px)/1 Passage, Georgia, serif;
 }
-.geo-entry .lisbon-employment {
+.geo-entry .geo-employment {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
@@ -348,38 +348,29 @@
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
-.lisbon-employment > span + span {
+.geo-employment > span + span {
   color: #ead9b9;
 }
-.lisbon-contributions {
+.geo-contributions {
   margin-top: clamp(14px, 2svh, 21px);
 }
-.lisbon-contributions p {
+.geo-contributions p {
   margin: 0;
   line-height: 1.48;
 }
-.lisbon-contributions p + p {
+.geo-contributions p + p {
   margin-top: 0.65em;
 }
 
 @media (orientation: portrait), (max-height: 640px) {
   .entry-4 {
-    --lisbon-reading-top: max(65px, 13svh);
-    --lisbon-reading-bottom: max(88px, 15svh);
-    top: var(--lisbon-reading-top);
-    bottom: var(--lisbon-reading-bottom);
-  }
-  .lisbon-window {
-    position: absolute;
-    inset: 0;
-    overflow: clip;
-  }
-  .lisbon-profile {
-    padding-bottom: 5px;
-    transform: translateY(calc(
-      min(0px, 100svh - var(--lisbon-reading-top) - var(--lisbon-reading-bottom) - 100%)
-      * var(--lisbon-reading, 0)
-    ));
+    --profile-top: max(65px, 13svh);
+    --profile-bottom: max(88px, 15svh);
+    --profile-padding: 5px;
+    --profile-position: absolute;
+    --profile-overflow: clip;
+    top: var(--profile-top);
+    bottom: var(--profile-bottom);
   }
   .entry-4 h2 {
     margin-bottom: 0.18em;
@@ -388,29 +379,94 @@
 @media (orientation: portrait) {
   .entry-4 {
     /* Leave a margin below the settled map at both narrow and tall ratios. */
-    --lisbon-reading-top: calc(var(--lisbon-map-bottom) + 10px);
-    --lisbon-reading-bottom: 128px;
+    --profile-top: calc(var(--lisbon-map-bottom) + 10px);
+    --profile-bottom: 128px;
     width: min(calc(100% - 14% - 20px), 480px);
   }
   .entry-4 h2 {
     font-size: clamp(42px, 12vw, 76px);
   }
-  .entry-4 .lisbon-contributions {
+  .entry-4 .geo-contributions {
     margin-top: 12px;
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .entry-4 {
-    --lisbon-reading-top: 65px;
-    --lisbon-reading-bottom: 68px;
+    --profile-top: 65px;
+    --profile-bottom: 68px;
   }
   .entry-4 h2 {
     font-size: clamp(34px, 6.4vw, 55px);
   }
-  .lisbon-company {
+  .geo-company {
     font-size: 30px;
   }
-  .lisbon-contributions p {
+  .geo-contributions p {
     font-size: 14px;
+  }
+}
+
+.entry-6 .geo-company > span {
+  display: inline-block;
+  color: #ead9b9;
+  font: 400 0.41em/1.35 DM, sans-serif;
+  vertical-align: 0.15em;
+}
+.finland-roles {
+  display: grid;
+  gap: clamp(20px, 3.2vw, 54px);
+}
+@media (min-width: 1080px) and (min-height: 740px) and (orientation: landscape) {
+  .entry-6 {
+    width: min(80vw, 1050px);
+    bottom: max(12svh, 105px);
+  }
+  .entry-6::before {
+    inset: -18% -16% -21% -28%;
+    background:
+      radial-gradient(ellipse at 38% 89%, #1d2825d9 18%, #1d282578 47%, transparent 66%),
+      radial-gradient(ellipse at 16% 39%, #1d2825e8 0%, #1d282598 20%, transparent 47%);
+  }
+  .entry-6 h2 {
+    margin: 0.12em 0 0.24em;
+  }
+  .finland-roles {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+  }
+}
+@media (orientation: portrait), (max-width: 1079px), (max-height: 739px) {
+  .entry-6 {
+    --profile-progress: var(--finland-reading, 0);
+    --profile-top: max(65px, 12svh);
+    --profile-bottom: max(84px, 13svh);
+    --profile-padding: 5px;
+    --profile-position: absolute;
+    --profile-overflow: clip;
+    top: var(--profile-top);
+    bottom: var(--profile-bottom);
+    width: min(44vw, 510px);
+  }
+  .entry-6 h2 {
+    font-size: clamp(38px, 7vw, 62px);
+    margin: 0.12em 0 0.20em;
+  }
+  .entry-6 .geo-company {
+    font-size: clamp(27px, 4vw, 38px);
+  }
+  .entry-6 .geo-contributions {
+    margin-top: 12px;
+  }
+  .entry-6 .geo-contributions p {
+    font-size: clamp(14px, 1vw, 16px);
+  }
+}
+@media (orientation: portrait) {
+  .entry-6 {
+    --profile-top: calc(var(--finland-map-bottom) + 10px);
+    --profile-bottom: 128px;
+    width: min(calc(100% - 14% - 20px), 480px);
+  }
+  .entry-6 h2 {
+    font-size: clamp(40px, 12vw, 66px);
   }
 }

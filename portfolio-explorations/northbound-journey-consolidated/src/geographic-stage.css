@@ -1,6 +1,7 @@
 .road {
   --lisbon-reading-distance: 0px;
-  height: calc(1180svh + var(--lisbon-reading-distance));
+  --finland-reading-distance: 0px;
+  height: calc(1180svh + var(--lisbon-reading-distance) + var(--finland-reading-distance));
 }
 .stop-3 {
   top: 480svh;
@@ -26,6 +27,11 @@
 @media (orientation: portrait) {
   .road {
     --lisbon-reading-distance: 540px;
+  }
+}
+@media (orientation: portrait), (max-width: 1079px), (max-height: 739px) {
+  .road {
+    --finland-reading-distance: 660px;
   }
 }
 .stage[data-geography='true'] .fell-content {

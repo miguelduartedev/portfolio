@@ -42,6 +42,8 @@ const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
   return t * t * (3 - 2 * t)
 }
+const readingProgress = (offset: number, start: number, distance: number) =>
+  distance > 0 ? Math.min(1, Math.max(0, (offset - start) / distance)) : 0
 export function position(el: HTMLElement, p: number, still = false) {
   const leave = ease((p - 0.06) / 0.84)
   // The lake reaches its V1 resting position before the V2 crossing begins.
@@ -111,12 +113,17 @@ export default function Journey() {
     )
     let offsets: number[] = []
     let readingEnd = 0
+    let finlandReadingDistance = 0
     const measure = () => {
       offsets = anchors.map((anchor) => anchor.offsetTop)
       readingEnd = lisbonReadingEnd.current!.offsetTop
       const shell = stage.current!
+      finlandReadingDistance =
+        track.current!.clientHeight - shell.clientHeight - offsets[6]
       const lisbon = camera(shell.clientWidth, shell.clientHeight, 4, 0, 0)
+      const finland = camera(shell.clientWidth, shell.clientHeight, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
+      shell.style.setProperty('--finland-map-bottom', finland.y + finland.maskY + 'px')
     }
     measure()
     const update = () => {
@@ -128,11 +135,6 @@ export default function Journey() {
       while (segment < stops.length - 2 && offset > offsets[segment + 1])
         segment++
       const segmentStart = segment === 4 ? readingEnd : offsets[segment]
-      const readingDistance = readingEnd - offsets[4]
-      const reading =
-        readingDistance > 0
-          ? Math.min(1, Math.max(0, (offset - offsets[4]) / readingDistance))
-          : 0
       // The compact Lisbon reading interval holds the settled camera at p = 4.
       // Preserve the approved 320svh timeline before entering the unequal atlas legs.
       const p =
@@ -150,7 +152,14 @@ export default function Journey() {
       shell.dataset.geography = String(shown > 2)
       shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
       shell.style.setProperty('--journey-progress', String(p / 6))
-      shell.style.setProperty('--lisbon-reading', String(reading))
+      shell.style.setProperty(
+        '--lisbon-reading',
+        String(readingProgress(offset, offsets[4], readingEnd - offsets[4])),
+      )
+      shell.style.setProperty(
+        '--finland-reading',
+        String(readingProgress(offset, offsets[6], finlandReadingDistance)),
+      )
       setGeoProgress((previous) =>
         p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
       )

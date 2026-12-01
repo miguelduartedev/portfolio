@@ -194,21 +194,21 @@ export default function PersonalGeography({
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
       <Entry id={4} progress={p}>
-        <div className="lisbon-window">
-          <div className="lisbon-profile">
+        <div className="geo-profile-window">
+          <div className="geo-profile">
             <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
             <h2 id="geo-title-4">
               Lisbon<em>.</em>
             </h2>
-            <h3 className="lisbon-company">Talkdesk</h3>
-            <p className="lisbon-employment">
+            <h3 className="geo-company">Talkdesk</h3>
+            <p className="geo-employment">
               <span>Frontend Engineer</span>{' '}
               <span>
                 <time dateTime="2019-10">October 2019</time> –{' '}
                 <time dateTime="2023-03">March 2023</time>
               </span>
             </p>
-            <div className="lisbon-contributions">
+            <div className="geo-contributions">
               <p>
                 I began my professional career at Talkdesk, building and
                 maintaining web applications and reusable components for our
@@ -242,24 +242,65 @@ export default function PersonalGeography({
         <small>Great-circle connection</small>
       </Entry>
       <Entry id={6} progress={p}>
-        <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
-        <h2 id="geo-title-6">
-          A new <em>home.</em>
-        </h2>
-        <p className="geo-dateline">
-          Digipool <span>Jul – Aug 2023</span>
-        </p>
-        <p>
-          I built a Finnish telecom comparison tool in collaboration with the
-          client.
-        </p>
-        <p className="geo-dateline">
-          Savantiq <span>Sep 2023 – May 2026</span>
-        </p>
-        <p>
-          I led frontend development on a B2B product and worked on its Python
-          and Django backend.
-        </p>
+        <div className="geo-profile-window">
+          <div className="geo-profile">
+            <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
+            <h2 id="geo-title-6">
+              A new <em>home.</em>
+            </h2>
+            <div className="finland-roles">
+              <article>
+                <h3 className="geo-company">Digipool</h3>
+                <p className="geo-employment">
+                  <span>Web Developer &amp; Designer</span>{' '}
+                  <span>
+                    <time dateTime="2023-07">July</time> –{' '}
+                    <time dateTime="2023-08">August 2023</time>
+                  </span>
+                </p>
+                <div className="geo-contributions">
+                  <p>
+                    I designed and developed a Finnish telecom comparison web
+                    application, working directly with the client to turn
+                    their requirements into a functional product.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <h3 className="geo-company">Savantiq <span>(formerly kicker.cloud)</span></h3>
+                <p className="geo-employment">
+                  <span>Frontend / Full-Stack Developer</span>{' '}
+                  <span>
+                    <time dateTime="2023-09">September 2023</time> –{' '}
+                    <time dateTime="2026-06">June 2026</time>
+                  </span>
+                </p>
+                <div className="geo-contributions">
+                  <p>
+                    I joined Savantiq as its fourth employee and first
+                    frontend developer, taking ownership of frontend
+                    development for a data-driven B2B platform focused on
+                    deal-making, workflow automation and business insights.
+                  </p>
+                  <p>
+                    I worked extensively with React, TypeScript and Next.js,
+                    improving frontend architecture, maintaining independently
+                    deployable micro-frontends and leading UI/UX development.
+                    I was also responsible for developing the product's mobile
+                    Progressive Web App.
+                  </p>
+                  <p>
+                    My responsibilities gradually expanded into full-stack
+                    development, contributing to the Python and Django REST
+                    backend, API integrations, automated testing,
+                    containerised development with Docker and CI/CD pipeline
+                    optimisation.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
       </Entry>
     </div>
   )
