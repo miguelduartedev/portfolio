@@ -1,5 +1,6 @@
 .personal-geography,
 .personal-geography .painting,
+.geographic-depth,
 .geographic-surface,
 .geographic-rock,
 .geographic-rock picture,
@@ -26,8 +27,12 @@
   object-fit: cover;
   user-select: none;
 }
-.geographic-surface {
+/* Fade the composite after the foreground has occluded the rising globe. */
+.geographic-depth {
   opacity: var(--world-in);
+  isolation: isolate;
+}
+.geographic-surface {
   transform: translateY(
       calc(
         (1 - var(--world-in)) * 35svh + var(--globe-drop) *
@@ -39,7 +44,7 @@
 .geographic-rock {
   inset: -6%;
   transform-origin: 54% 55%;
-  opacity: calc(var(--world-in) * (1 - var(--city)));
+  opacity: calc(1 - var(--city));
   transform: translateY(calc(10svh * var(--city))) scale(1.035);
 }
 .geographic-rock img {

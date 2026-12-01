@@ -155,25 +155,27 @@ export default function PersonalGeography({
           ))}
         </div>
       )}
-      <div className="geographic-surface">
-        <GeographicPlate progress={p} active={p > 2} />
-      </div>
-      {p < 3.96 && (
-        <div className="geographic-rock" aria-hidden="true">
-          {['fells-rock', 'fells-pointing-hand'].map((name) => {
-            const path = base + 'scene/' + name
-            return (
-              <picture key={name}>
-                <source
-                  media="(max-width:640px)"
-                  srcSet={path + '-small.webp'}
-                />
-                <img alt="" src={path + '.webp'} />
-              </picture>
-            )
-          })}
+      <div className="geographic-depth">
+        <div className="geographic-surface">
+          <GeographicPlate progress={p} active={p > 2} />
         </div>
-      )}
+        {p < 3.96 && (
+          <div className="geographic-rock" aria-hidden="true">
+            {['fells-rock', 'fells-pointing-hand'].map((name) => {
+              const path = base + 'scene/' + name
+              return (
+                <picture key={name}>
+                  <source
+                    media="(max-width:640px)"
+                    srcSet={path + '-small.webp'}
+                  />
+                  <img alt="" src={path + '.webp'} />
+                </picture>
+              )
+            })}
+          </div>
+        )}
+      </div>
       <Compass />
       {madeiraVisible && (
         <div className="madeira-foreground">
@@ -182,13 +184,13 @@ export default function PersonalGeography({
       )}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p}>
-        <p className="geo-kicker">A personal geography</p>
+        <p className="geo-kicker">A professional journey</p>
         <h2 id="geo-title-3">
           Two places.
           <br />
           <em>One journey.</em>
         </h2>
-        <p>Born in Lisbon. Based in Helsinki.</p>
+        <p>My career began in Lisbon and continued in Helsinki.</p>
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
       <Entry id={4} progress={p}>
