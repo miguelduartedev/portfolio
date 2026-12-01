@@ -1,0 +1,118 @@
+{
+  "base": "42d2b3c",
+  "browser": "WebKit, 1440 \u00d7 900 and 390 \u00d7 844, fixed CSS animation state",
+  "newPanelContentHiddenForEnvironmentalComparison": true,
+  "frames": {
+    "desktop": {
+      "forest": {
+        "differentPixels": 0
+      },
+      "forest-lake": {
+        "differentPixels": 0
+      },
+      "lake": {
+        "differentPixels": 0
+      },
+      "pine": {
+        "differentPixels": 0
+      },
+      "world": {
+        "differentPixels": 0
+      },
+      "portugal": {
+        "differentPixels": 0
+      },
+      "finland": {
+        "differentPixels": 0
+      },
+      "pine-environment": {
+        "differentPixels": 0
+      },
+      "entrance-environment": {
+        "differentPixels": 0
+      },
+      "arrival-environment": {
+        "differentPixels": 0
+      },
+      "settled-environment": {
+        "differentPixels": 0
+      },
+      "departure-early-environment": {
+        "differentPixels": 0
+      },
+      "departure-late-environment": {
+        "differentPixels": 0
+      }
+    },
+    "mobile": {
+      "forest": {
+        "differentPixels": 0
+      },
+      "forest-lake": {
+        "differentPixels": 0
+      },
+      "lake": {
+        "differentPixels": 16620,
+        "maxChannelDeltaOutOf255": 14,
+        "differenceBounds": [
+          69,
+          530,
+          390,
+          763
+        ],
+        "note": "Small rendering differences are confined to the Edelfelt layer. Source, styling and timing for that layer are unchanged."
+      },
+      "pine": {
+        "differentPixels": 0
+      },
+      "world": {
+        "differentPixels": 0
+      },
+      "portugal": {
+        "differentPixels": 0
+      },
+      "finland": {
+        "differentPixels": 0
+      },
+      "pine-environment": {
+        "differentPixels": 0
+      },
+      "entrance-environment": {
+        "differentPixels": 0
+      },
+      "arrival-environment": {
+        "differentPixels": 0
+      },
+      "settled-environment": {
+        "differentPixels": 0
+      },
+      "departure-early-environment": {
+        "differentPixels": 0
+      },
+      "departure-late-environment": {
+        "differentPixels": 0
+      }
+    }
+  },
+  "responsiveViewports": [
+    "1440\u00d7900",
+    "1280\u00d7800",
+    "390\u00d7844",
+    "320\u00d7740",
+    "844\u00d7390"
+  ],
+  "functionalChecks": {
+    "browserEngines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "checks": [
+      "settled deep link",
+      "chapter and keyboard navigation",
+      "reduced motion",
+      "updated no-JavaScript content",
+      "no browser or HTTP errors"
+    ],
+    "automatedAccessibilityFindings": []
+  }
+}

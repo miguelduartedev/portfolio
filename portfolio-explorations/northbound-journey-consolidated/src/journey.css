@@ -766,49 +766,9 @@ footer {
   pointer-events: none;
   opacity: var(--end);
   transform: translateY(calc((1 - var(--end)) * 6svh));
-  text-shadow: 0 2px 18px #1a302cbd;
 }
 .fell-content[inert] {
   visibility: hidden;
-}
-.fell-title {
-  position: absolute;
-  top: 18%;
-  left: 10%;
-  right: 10%;
-  text-align: center;
-}
-.fell-title h2 {
-  font-size: clamp(62px, 8vw, 145px);
-}
-.fell-title > p:last-child {
-  max-width: 45ch;
-  margin: 16px auto 0;
-  font-size: 16px;
-  line-height: 1.45;
-}
-.work-stops {
-  position: absolute;
-  left: var(--pad);
-  bottom: 17%;
-  display: flex;
-  gap: clamp(30px, 6vw, 90px);
-}
-.work-stops article {
-  max-width: 29ch;
-  border-top: 1px solid #f3e6caa1;
-  padding-top: 12px;
-}
-.work-stops h3 {
-  font:
-    42px/1.12 Passage,
-    Georgia,
-    serif;
-  margin: 4px 0;
-}
-.work-stops article > p:last-child {
-  font-size: 13px;
-  line-height: 1.45;
 }
 .tools {
   display: flex;
@@ -824,39 +784,6 @@ footer {
 @media (max-width: 680px) {
   .highlands img {
     object-position: 54% 61%;
-  }
-  .fell-title {
-    top: 17%;
-    left: 6%;
-    right: 6%;
-  }
-  .fell-title h2 {
-    font-size: clamp(56px, 15vw, 85px);
-  }
-  .fell-title > p:last-child {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  .work-stops {
-    left: 7%;
-    bottom: 22%;
-    right: 8%;
-    gap: 13px;
-    display: grid;
-  }
-  .work-stops article {
-    max-width: 48ch;
-    padding-top: 7px;
-  }
-  .work-stops article > p:last-child {
-    font-size: 12px;
-  }
-  .work-stops h3 {
-    font-size: 27px;
-    margin: 2px 0;
-  }
-  .work-stops .micro {
-    font-size: 8px;
   }
   .tools {
     position: absolute;
@@ -886,8 +813,7 @@ footer {
   .map-title {
     top: 11%;
   }
-  .map-title h2,
-  .fell-title h2 {
+  .map-title h2 {
     font-size: 44px;
   }
   .map-title > p:last-child {
@@ -898,18 +824,6 @@ footer {
   }
   .intro h1 {
     font-size: 20vh;
-  }
-  .fell-title {
-    top: 12%;
-  }
-  .work-stops {
-    bottom: 18%;
-  }
-  .work-stops h3 {
-    font-size: 24px;
-  }
-  .fell-title > p:last-child {
-    margin-top: 4px;
   }
   .signature {
     font-size: 27px;
