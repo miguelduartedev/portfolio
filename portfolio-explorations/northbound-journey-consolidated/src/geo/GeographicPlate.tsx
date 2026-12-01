@@ -10,6 +10,10 @@ type Props = {
   active: boolean
 }
 const base = import.meta.env.BASE_URL + 'geography/'
+const endOfGlobe = 3.005
+const projectionPixelBudget = 600_000
+const dragGlobePixelBudget = 3_000_000
+const stillGlobePixelBudget = 6_000_000
 const wrap = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180
 
 export default function GeographicPlate(props: Props) {
@@ -20,7 +24,7 @@ export default function GeographicPlate(props: Props) {
   const state = useRef(props)
   const invalidate = useRef<() => void>(() => {})
   const interactive =
-    props.active && props.progress >= 2.85 && props.progress <= 3.005
+    props.active && props.progress >= 2.85 && props.progress <= endOfGlobe
   const scene =
     props.progress < 3.52
       ? 'world'
@@ -175,14 +179,25 @@ export default function GeographicPlate(props: Props) {
       host.dataset.flatten = c.flatten.toFixed(4)
       host.dataset.ready = String(ready)
       if (ready && renderer && textureCanvas && ink && kind !== 'static') {
+        const onGlobe = p <= endOfGlobe
         const ratio = Math.min(
           window.devicePixelRatio || 1,
-          kind === 'cpu' ? 1 : 1.35,
+          kind === 'cpu' ? 1 : onGlobe ? 2 : 1.35,
         )
-        // Bound inverse-projection samples independently of fine cartographic lettering.
+        // Match Living Atlas density during a drag and use up to 2× at rest.
+        // The wider projection has its own smaller budget.
+        const draggingGlobe = onGlobe && drag?.claimed
+        const terrainPixelBudget = onGlobe
+          ? draggingGlobe
+            ? dragGlobePixelBudget
+            : stillGlobePixelBudget
+          : projectionPixelBudget
         const terrainRatio =
           kind === 'webgl'
-            ? Math.min(ratio, Math.sqrt(600_000 / (width * height)))
+            ? Math.min(
+                draggingGlobe ? Math.min(1.5, ratio) : ratio,
+                Math.sqrt(terrainPixelBudget / (width * height)),
+              )
             : ratio
         const bw = Math.round(width * terrainRatio)
         const bh = Math.round(height * terrainRatio)
@@ -206,7 +221,7 @@ export default function GeographicPlate(props: Props) {
     }
 
     function down(e: PointerEvent) {
-      if (e.button !== 0 || state.current.progress > 3.005 || kind === 'static')
+      if (e.button !== 0 || state.current.progress > endOfGlobe || kind === 'static')
         return
       drag = {
         id: e.pointerId,
@@ -218,10 +233,9 @@ export default function GeographicPlate(props: Props) {
       }
       if (drag.claimed) hit.setPointerCapture(e.pointerId)
       hit.dataset.dragging = 'true'
-      wake()
     }
     function move(e: PointerEvent) {
-      if (!drag || drag.id !== e.pointerId || state.current.progress > 3.005)
+      if (!drag || drag.id !== e.pointerId || state.current.progress > endOfGlobe)
         return
       const dx = e.clientX - drag.x,
         dy = e.clientY - drag.y
