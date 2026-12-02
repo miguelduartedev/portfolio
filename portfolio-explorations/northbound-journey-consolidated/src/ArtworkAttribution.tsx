@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
+  fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108' },
   koli: {
     title: 'Landscape from Koli',
     artist: 'Eero Järnefelt',
@@ -55,6 +56,7 @@ const works = {
 type Work = keyof typeof works
 
 const sceneArt = {
+  fjord: { stop: 7, works: ['fjord'] },
   forest: { stop: 0, works: ['koli', 'forest', 'pielisjarvi', 'lake'] },
   lake: { stop: 1, works: ['lake', 'edelfelt'] },
   fells: { stop: 2, works: ['highlands', 'koli'] },
@@ -84,6 +86,7 @@ function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
               <a href={source} target="_blank" rel="noopener noreferrer">{title}</a>
             </cite>
             {' — '}<span>{artist}, {year}</span>
+            {id === 'fjord' && <> · <a href={import.meta.env.BASE_URL + 'credits.html#balestrand'} target="_blank" rel="noopener noreferrer">Photo credit</a></>}
           </span>
         )
       })}

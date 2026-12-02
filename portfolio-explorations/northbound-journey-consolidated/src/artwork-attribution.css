@@ -1,6 +1,6 @@
 .artwork-attribution {
   /* Bring changing captions to zero at the chapter boundary. */
-  --artwork-offset: calc(6 * var(--journey-progress, 0) - var(--artwork-stop));
+  --artwork-offset: calc(7 * var(--journey-progress, 0) - var(--artwork-stop));
   --artwork-enter: clamp(0, (0.5 + var(--artwork-offset)) / 0.24, 1);
   --artwork-exit: clamp(0, (0.5 - var(--artwork-offset)) / 0.24, 1);
   --artwork-fade: min(var(--artwork-enter), var(--artwork-exit));

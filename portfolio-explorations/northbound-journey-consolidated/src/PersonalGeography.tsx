@@ -1,8 +1,10 @@
+import { lazy, Suspense, useState, useEffect } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { ChapterScene } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 
+const Fjord = lazy(() => import('./project/Fjord'))
 const base = import.meta.env.BASE_URL
 const rise = (p: number, from: number, to: number) => {
   const t = Math.max(0, Math.min(1, (p - from) / (to - from)))
@@ -115,6 +117,9 @@ export default function PersonalGeography({
 }: {
   progress: number
 }) {
+  const [visitedFjord, setVisitedFjord] = useState(false)
+  const approachingFjord = p >= 5.85
+  useEffect(() => { if (approachingFjord) setVisitedFjord(true) }, [approachingFjord])
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
     depart = rise(p, 4.01, 4.83)
@@ -122,6 +127,10 @@ export default function PersonalGeography({
   const paper = rise(p, 4.11, 4.91),
     finn = rise(p, 5.04, 5.99)
   const vars = {
+    '--fjord-in': rise(p, 6.26, 6.77),
+    '--fjord-pass': rise(p, 6.08, 6.86),
+    '--fjord-copy': rise(p, 6.60, 6.97),
+    '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
     '--city': city,
@@ -168,7 +177,7 @@ export default function PersonalGeography({
       )}
       <div className="geographic-depth">
         <div className="geographic-surface">
-          <GeographicPlate progress={p} active={p > 2} />
+          <GeographicPlate progress={Math.min(6,p)} active={p > 2 && p < 6.4} />
         </div>
         {p < 3.96 && (
           <div className="geographic-rock" aria-hidden="true">
@@ -193,6 +202,7 @@ export default function PersonalGeography({
           <Painting place="funchal" name="garden" />
         </div>
       )}
+      {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p} art="world">
         <p className="geo-kicker">A professional journey</p>

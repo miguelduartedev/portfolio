@@ -29,7 +29,7 @@
 }
 /* Fade the composite after the foreground has occluded the rising globe. */
 .geographic-depth {
-  opacity: var(--world-in);
+  opacity: calc(var(--world-in) * (1 - var(--map-exit)));
   isolation: isolate;
 }
 .geographic-surface {
@@ -138,11 +138,12 @@
   );
 }
 .paint-pine {
-  opacity: var(--spruce);
+  transform-origin: 72% 62%;
+  opacity: calc(var(--spruce) * (1 - var(--fjord-in)));
   transform: translate(
-    calc((1 - var(--spruce)) * -36vw),
-    calc((1 - var(--spruce)) * 14svh)
-  );
+    calc((1 - var(--spruce)) * -36vw - var(--fjord-pass) * 112vw),
+    calc((1 - var(--spruce)) * 14svh + var(--fjord-pass) * 7svh)
+  ) scale(calc(1 + var(--fjord-pass) * 1.4));
 }
 .geo-entry {
   position: absolute;

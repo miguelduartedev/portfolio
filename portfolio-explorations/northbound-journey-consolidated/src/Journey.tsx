@@ -23,6 +23,7 @@ const names = [
   'Lisbon',
   'Northward',
   'A New Home',
+  'Across the Fjord',
 ]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
@@ -136,20 +137,23 @@ export default function Journey() {
       const width = shell.clientWidth
       const height = shell.getBoundingClientRect().height
       const styles = getComputedStyle(road)
+      const project = shell.querySelector<HTMLElement>('.fjord-layout')
       const next = createTimeline(height, {
+        mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
         fells: Math.max(0, career.offsetHeight - careerWindow.clientHeight),
         portugal: parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
         finland: parseFloat(styles.getPropertyValue('--finland-reading-distance')),
       })
       if (previousTimeline && (
         previousTop !== roadTop || viewportHeight !== height ||
-        next.windows.some(({ boundaries }, i) => boundaries[2] !== previousTimeline.windows[i].boundaries[2])
+        next.windows.some(({ anchor }, i) => anchor !== previousTimeline.windows[i].anchor)
       )) navigation.cancel()
       viewportHeight = height
       road.style.setProperty('--road-height', next.scrollLength + height + 'px')
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
+      shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
       const lisbon = camera(width, height, 4, 0, 0)
       const finland = camera(width, height, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
@@ -185,7 +189,7 @@ export default function Journey() {
         previousProgress = p
         shell.dataset.geography = String(shown > 2)
         shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
-        shell.style.setProperty('--journey-progress', String(p / 6))
+        shell.style.setProperty('--journey-progress', String(p / (stops.length - 1)))
         setGeoProgress((previous) =>
           p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
         )
@@ -193,7 +197,7 @@ export default function Journey() {
       }
       const [, fellsRestEnd, fellsReadingEnd] = timeline.windows[2].boundaries
       const [, lisbonRestEnd, lisbonReadingEnd] = timeline.windows[4].boundaries
-      const [, finlandRestEnd, finlandReadingEnd] = timeline.windows[6].boundaries
+      const [, finlandRestEnd] = timeline.windows[6].boundaries
       shell.style.setProperty(
         '--career-reading',
         String(Math.max(0, Math.min(fellsReadingEnd - fellsRestEnd, offset - fellsRestEnd))),
@@ -204,8 +208,10 @@ export default function Journey() {
       )
       shell.style.setProperty(
         '--finland-reading',
-        String(readingProgress(offset, finlandRestEnd, finlandReadingEnd - finlandRestEnd)),
+        String(readingProgress(offset, finlandRestEnd, timeline.windows[6].readingDistance)),
       )
+      const [, projectRest, projectRead] = timeline.windows[7].boundaries
+      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, projectRead - projectRest)) + 'px')
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
       if (travelling) request()
     }
@@ -223,6 +229,7 @@ export default function Journey() {
     )
     update(performance.now())
     const readingObserver = new ResizeObserver(resize)
+    window.addEventListener('fjordlayout', resize)
     readingObserver.observe(career)
     readingObserver.observe(careerWindow)
     window.addEventListener('scroll', request, { passive: true })
@@ -231,6 +238,7 @@ export default function Journey() {
     return () => {
       cancelAnimationFrame(frame)
       navigation.disconnect()
+      window.removeEventListener('fjordlayout', resize)
       readingObserver.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
@@ -289,6 +297,7 @@ export default function Journey() {
           <nav aria-label="Portfolio">
             <a href="#lake">About</a>
             <a href="#fells">Experience</a>
+            <a href="#mapsculpt">Projects</a>
             <a className="cv" href={cv} target="_blank" rel="noreferrer">
               CV ↗
             </a>
@@ -315,7 +324,7 @@ export default function Journey() {
           )}
           <div className="chapter">
             <span className="micro">
-              Chapter 0{current + 1} <b>/</b> 07
+              Chapter 0{current + 1} <b>/</b> 0{stops.length}
             </span>
             <strong>{names[current]}</strong>
           </div>

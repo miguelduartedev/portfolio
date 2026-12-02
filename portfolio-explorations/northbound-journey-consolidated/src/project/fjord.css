@@ -1,0 +1,321 @@
+.fjord-paint,
+.fjord-paint picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fjord-paint {
+  opacity: var(--fjord-in);
+  overflow: hidden;
+}
+.fjord-paint picture {
+  transform: scale(1.05);
+}
+.fjord-paint picture:nth-child(2) {
+  transform: translateX(calc((1 - var(--fjord-in)) * 3%)) scale(1.05);
+}
+.fjord-paint picture:last-child {
+  transform: translate(
+      calc((1 - var(--fjord-in)) * 4%),
+      calc((1 - var(--fjord-in)) * 5%)
+    )
+    scale(1.05);
+}
+.fjord-paint img {
+  object-position: 50% 57%;
+}
+.fjord-window {
+  position: absolute;
+  inset: max(72px, 11svh) max(7vw, 62px) max(95px, 14svh);
+  overflow: clip;
+  opacity: var(--fjord-copy);
+  pointer-events: none;
+}
+.fjord-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(38px, 7vw, 160px);
+  min-height: 100%;
+  transform: translateY(
+    calc(-1 * var(--fjord-reading, 0px) + (1 - var(--fjord-copy)) * 25px)
+  );
+  color: #fff6e3;
+}
+.fjord-story {
+  max-width: 620px;
+  text-shadow:
+    0 1px 9px #202519,
+    0 1px 2px #302c23;
+}
+.fjord-story .eyebrow {
+  justify-content: flex-start;
+}
+.fjord-story h2 {
+  font:
+    400 clamp(58px, 6.6vw, 114px) / 0.97 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0.12em 0 0.05em;
+}
+.fjord-story .fjord-sub {
+  font:
+    italic clamp(24px, 2.1vw, 38px) / 1.1 Passage,
+    Georgia,
+    serif;
+  margin: 0 0 0.6em;
+}
+.fjord-story > p:not(.eyebrow, .fjord-sub),
+.fjord-story dd {
+  font:
+    500 clamp(14px, 1.05vw, 17px) / 1.45 DM,
+    Arial,
+    sans-serif;
+  margin: 0.65em 0;
+}
+.fjord-story dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+  border-top: 1px solid #fff4d85c;
+  padding-top: 14px;
+  margin: 1em 0;
+}
+.fjord-story dt {
+  font:
+    400 25px/1 Passage,
+    Georgia,
+    serif;
+}
+.fjord-story dd {
+  font-size: 14px;
+  margin: 0.3em 0 0;
+}
+.fjord-product {
+  display: inline-block;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+}
+.chapter-scene:not([inert]) .fjord-layout :is(a, button, select, svg) {
+  pointer-events: auto;
+}
+.specimen {
+  justify-self: end;
+  max-width: 515px;
+  width: 100%;
+  align-self: center;
+  color: #293f36;
+  background: #f6f2e6;
+  border: 1px solid #b2a884;
+  padding: clamp(14px, 1.6vw, 28px);
+  box-shadow: 0 8px 26px #232b2424;
+  font:
+    500 14px/1.35 DM,
+    Arial,
+    sans-serif;
+}
+.specimen button,
+.specimen select {
+  cursor: pointer;
+}
+.specimen :focus-visible {
+  outline: 2px solid #8e482f;
+  outline-offset: 2px;
+}
+.specimen-modes {
+  display: flex;
+  gap: clamp(8px, 1.6vw, 26px);
+  border-bottom: 1px solid #bcbca7;
+  margin-bottom: 16px;
+}
+.specimen-modes button {
+  padding: 9px 1px;
+  border-bottom: 2px solid transparent;
+}
+.specimen-modes [aria-pressed='true'] {
+  border-color: #9c5740;
+  color: #783e2d;
+}
+.specimen h3 {
+  font:
+    400 clamp(30px, 3vw, 48px) / 1.05 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+}
+.specimen-editor {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.specimen-editor svg {
+  width: 100%;
+  height: clamp(190px, 32vh, 320px);
+}
+.specimen svg path {
+  cursor: pointer;
+}
+.specimen-inspector {
+  display: grid;
+  gap: 10px;
+}
+.specimen label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.specimen select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 2px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #a6ac9c;
+  border-radius: 0;
+}
+.specimen output {
+  display: block;
+  font-weight: 650;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.swatches button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #596f5f;
+}
+.swatches [aria-pressed='true'] {
+  outline: 1px solid #283f35;
+  outline-offset: 2px;
+}
+.print-link,
+.print-source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.print-link {
+  justify-self: start;
+  padding: 4px 0;
+}
+.print-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.print-heading label {
+  max-width: 45%;
+}
+.personal-geography .terrain-print,
+.world-print {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: clamp(156px, 26vh, 270px);
+  margin: 8px 0;
+}
+.exhibit-key {
+  margin: 12px 0 5px;
+  font-size: 12px;
+}
+.print-legend,
+.relief-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 11px;
+}
+.print-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+}
+.relief-key i {
+  flex: 1;
+  height: 5px;
+  background: linear-gradient(to right, #456f5b, #c9bf99);
+}
+.relief-key i:last-of-type {
+  background: linear-gradient(to right, #c9bf99, #dedddd);
+}
+.print-source {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #bac0ae;
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 11px;
+}
+@media (orientation: portrait), (max-width: 800px) {
+  .fjord-window {
+    inset: 72px 9% max(108px, 13svh) 6%;
+  }
+  .fjord-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .fjord-story dl {
+    gap: 12px;
+  }
+  .fjord-story h2 {
+    font-size: 64px;
+  }
+  .specimen {
+    padding: 13px;
+  }
+  .specimen-modes {
+    gap: 14px;
+  }
+  .specimen-modes button {
+    min-height: 44px;
+  }
+  .swatches button {
+    width: 27px;
+    height: 27px;
+  }
+  .print-source {
+    font-size: 11px;
+  }
+  .specimen-editor svg {
+    height: 205px;
+  }
+}
+@media (max-width: 360px) {
+  .stage header nav {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .stage header nav .cv {
+    padding: 6px 8px !important;
+  }
+}
+.personal-geography:not([data-region='7']) .fjord-window {
+  pointer-events: none;
+}
+@media (orientation: portrait), (max-width: 800px) {
+  .specimen {
+    max-width: none;
+  }
+}
+
+/* Only the document scrolls the project reading interval, including on focus. */
+.stage:has(.personal-geography[data-region='7']),
+.personal-geography[data-region='7'] {
+  overflow: clip;
+}
