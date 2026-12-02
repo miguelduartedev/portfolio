@@ -262,7 +262,7 @@ export default function PersonalGeography({
               <article>
                 <h3 className="geo-company">Digipool</h3>
                 <p className="geo-employment">
-                  <span>Web Developer &amp; Designer</span>{' '}
+                  <span>WEB DEVELOPER &amp; UI/UX DESIGNER</span>{' '}
                   <span>
                     <time dateTime="2023-07">July</time> –{' '}
                     <time dateTime="2023-08">August 2023</time>
@@ -270,9 +270,9 @@ export default function PersonalGeography({
                 </p>
                 <div className="geo-contributions">
                   <p>
-                    I designed and developed a Finnish telecom comparison
-                    application, working directly with the client throughout
-                    its development.
+                    Designed and developed a web tool for comparing packages
+                    from Finnish telecommunications providers as a single
+                    project under a zero-hour consultancy contract.
                   </p>
                 </div>
               </article>
