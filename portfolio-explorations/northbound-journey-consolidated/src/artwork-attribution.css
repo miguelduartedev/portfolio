@@ -1,8 +1,9 @@
 .artwork-attribution {
-  /* Bring each caption to zero at the midpoint where the next chapter starts. */
+  /* Bring changing captions to zero at the chapter boundary. */
   --artwork-offset: calc(6 * var(--journey-progress, 0) - var(--artwork-stop));
-  --artwork-distance: max(var(--artwork-offset), -1 * var(--artwork-offset));
-  --artwork-fade: clamp(0, (0.5 - var(--artwork-distance)) / 0.24, 1);
+  --artwork-enter: clamp(0, (0.5 + var(--artwork-offset)) / 0.24, 1);
+  --artwork-exit: clamp(0, (0.5 - var(--artwork-offset)) / 0.24, 1);
+  --artwork-fade: min(var(--artwork-enter), var(--artwork-exit));
   opacity: calc(var(--artwork-fade) * var(--artwork-fade) * (3 - 2 * var(--artwork-fade)));
   position: absolute;
   z-index: 16;
@@ -16,8 +17,18 @@
   text-align: right;
   pointer-events: auto;
 }
+/* The Highlands painting is shared by the fells and globe chapters. */
+.artwork-attribution[data-scene='fells'] {
+  --artwork-fade: var(--artwork-enter);
+}
+.artwork-attribution[data-scene='world'] {
+  --artwork-fade: var(--artwork-exit);
+}
 .artwork-attribution > span {
   display: block;
+}
+.artwork-attribution > .portrait-pine-credit {
+  opacity: calc(var(--artwork-exit) * var(--artwork-exit) * (3 - 2 * var(--artwork-exit)));
 }
 .artwork-attribution cite {
   font-style: italic;
@@ -32,11 +43,13 @@
 .chapter-scene[inert] > .artwork-attribution {
   visibility: hidden;
 }
-.artwork-attribution:focus-within {
+.artwork-attribution:focus-within,
+.artwork-attribution > .portrait-pine-credit:focus-within {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .artwork-attribution {
+  .artwork-attribution,
+  .artwork-attribution > .portrait-pine-credit {
     opacity: 1;
   }
 }
@@ -55,8 +68,20 @@
     bottom: calc(80px + env(safe-area-inset-bottom));
     max-width: calc(100% - 2 * var(--pad));
   }
-  .artwork-attribution[data-scene='world'] {
+  .artwork-attribution > .portrait-pine-credit {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--pad));
+  }
+}
+@media (max-width: 360px), (max-width: 680px) and (max-height: 680px) {
+  .artwork-attribution:is([data-scene='fells'], [data-scene='world']) {
     bottom: max(3px, env(safe-area-inset-bottom));
+  }
+  .artwork-attribution > .portrait-pine-credit {
+    bottom: calc(80px + env(safe-area-inset-bottom) - max(3px, env(safe-area-inset-bottom)));
   }
 }
 @media (min-width: 681px) and (max-width: 1023px) and (orientation: portrait) {
@@ -66,9 +91,6 @@
   }
   .artwork-attribution[data-scene='forest'] {
     bottom: calc(88px + env(safe-area-inset-bottom));
-  }
-  .artwork-attribution[data-scene='world'] {
-    bottom: max(3px, env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 681px) and (max-height: 580px) {
