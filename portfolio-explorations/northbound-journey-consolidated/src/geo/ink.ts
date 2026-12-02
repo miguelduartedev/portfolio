@@ -109,7 +109,7 @@ export class GeographicInk {
       }
       const lisbon = key === 'PRT' ? this.state.lisbon : 0
       const sage = [mix(131, 129, lisbon), mix(143, 153, lisbon), mix(97, 122, lisbon)]
-      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 0.42, lisbon)})`
+      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 0.525, lisbon)})`
       g.fill(path, 'evenodd')
       g.lineWidth = 0.65 + 0.75 * active
       g.strokeStyle = '#6f7351'
