@@ -221,23 +221,22 @@ export default function PersonalGeography({
             </p>
             <div className="geo-contributions">
               <p>
-                I began my professional career at Talkdesk, building and
-                maintaining web applications and reusable components for our
-                shared Storybook design system, using Docker for containerised
-                development and Kubernetes for deployments.
+                I began my professional career at Talkdesk, developing web
+                applications and building reusable React components for our
+                shared Storybook design system.
               </p>
               <p>
-                During Talkdesk's 2021 rebrand, I helped refactor monolithic
-                frontend infrastructure, modernising legacy components and
-                reducing technical debt through modern React practices. I also
-                contributed to the adoption of Next.js and Redux Toolkit, with
-                an emphasis on clean code, automated testing and scalable
-                frontend architecture.
+                As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
+                frontend infrastructure, rebuild legacy components and reduce
+                technical debt. I also contributed to the adoption of Next.js
+                and Redux Toolkit, helping establish a more scalable and
+                maintainable frontend architecture.
               </p>
               <p>
-                I led frontend improvements in resource filtering, UI/UX and
-                SEO, with a focus on usability, maintainability and
-                performance.
+                Beyond architectural improvements, I led initiatives in resource
+                filtering, UI/UX and SEO, with a focus on improving usability
+                and performance. Automated testing and clean code practices were
+                an integral part of my work.
               </p>
             </div>
           </div>
