@@ -287,22 +287,24 @@ export default function PersonalGeography({
                 </p>
                 <div className="geo-contributions">
                   <p>
-                    I joined Savantiq as its fourth employee and first
-                    frontend developer, taking ownership of frontend
-                    development for a data-driven B2B platform focused on
-                    deal-making, workflow automation and business insights.
+                    I joined Savantiq as its fourth employee, taking ownership
+                    of frontend development for an early-stage B2B product
+                    built with React, TypeScript and Next.js, while working
+                    across both product and engineering.
                   </p>
                   <p>
-                    Working with React, TypeScript and Next.js, I improved
-                    frontend architecture, maintained independently
-                    deployable micro-frontends, led UI/UX development and
-                    built the product's mobile Progressive Web App.
+                    Before a dedicated designer was hired, I was the primary
+                    contributor to UI/UX, shaping product designs while
+                    developing complex workflows, reusable components and
+                    data-driven interfaces.
                   </p>
                   <p>
-                    My role expanded into full-stack development,
-                    contributing to the Python and Django REST backend, API
-                    integrations, automated testing, Docker-based development
-                    and CI/CD optimisation.
+                    My responsibilities extended beyond the frontend,
+                    contributing to backend development with Python and
+                    Django REST Framework, API integrations, automated
+                    testing and CI/CD. I also used Codex for agentic
+                    development, including feature implementation,
+                    refactoring, testing and code review.
                   </p>
                 </div>
               </article>
