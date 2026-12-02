@@ -10,6 +10,7 @@ type Props = {
   active: boolean
 }
 const base = import.meta.env.BASE_URL + 'geography/'
+const atlasTextures = ['world.webp', 'europe.webp', 'iberian-coverage.png']
 const endOfGlobe = 3.005
 const dragGlobePixelBudget = 3_000_000
 const fullTerrainPixelBudget = 6_000_000
@@ -55,6 +56,9 @@ export default function GeographicPlate(props: Props) {
     const marks = document.createElement('canvas')
     const images: HTMLImageElement[] = []
     let attempted = false
+    let coverageFailed = false
+    let regionalFailed = false
+    let drewAtlas = false
     let drag: {
       id: number
       x: number
@@ -134,7 +138,6 @@ export default function GeographicPlate(props: Props) {
       loadTexture(0)
     }
     function loadTexture(i: number) {
-      const name = i === 0 ? 'world' : 'europe'
       const img = new Image()
       images[i] = img
       img.onload = () => {
@@ -144,16 +147,17 @@ export default function GeographicPlate(props: Props) {
         } catch {
           if (kind === 'webgl') install(true)
         }
-        if (i === 0) {
-          ready = true
-          setPoster(kind === 'static')
-        }
+        if (i === 0) ready = true
         wake()
       }
       img.onerror = () => {
-        if (!i && alive) host.dataset.renderer = kind = 'static'
+        if (!alive) return
+        if (!i) host.dataset.renderer = kind = 'static'
+        if (i === 1) regionalFailed = true
+        if (i === 2) coverageFailed = true
+        wake()
       }
-      img.src = base + name + '.webp'
+      img.src = base + atlasTextures[i]
     }
 
     function paint() {
@@ -161,11 +165,24 @@ export default function GeographicPlate(props: Props) {
       const { progress: p, active } = state.current
       if (!alive || !active || !isVisible || document.hidden) return
       if (!attempted) init()
-      if (renderer && !images[1] && p >= 2.92) loadTexture(1)
+      if (renderer && !images[1] && p >= 2.92) {
+        loadTexture(1)
+        loadTexture(2)
+      }
       const width = host.clientWidth,
         height = host.clientHeight
       if (!width || !height) return
       const c = camera(width, height, p, longitude, latitude)
+      const detailReady = Boolean(images[1]?.naturalWidth)
+      const coverageReady = Boolean(images[2]?.naturalWidth)
+      // A direct arrival can hold its poster until the local atlas is ready.
+      // During a live transition, keep projecting while textures load.
+      const waitForLisbon = !drewAtlas && kind !== 'static' && p >= 3.88 && p <= 4.12 &&
+        ((!coverageReady && !coverageFailed) || (!detailReady && !regionalFailed))
+      if (!coverageReady) c.lisbon = 0
+      const canDraw = ready && !waitForLisbon && kind !== 'static'
+      setPoster(!canDraw)
+      host.dataset.lisbonLoading = String(waitForLisbon)
       const vars = host.style
       vars.setProperty('--geo-x', c.x + 'px')
       vars.setProperty('--geo-y', c.y + 'px')
@@ -177,8 +194,8 @@ export default function GeographicPlate(props: Props) {
       host.dataset.latitude = (c.lat / radians).toFixed(4)
       host.dataset.route = routeReveal(p).toFixed(4)
       host.dataset.flatten = c.flatten.toFixed(4)
-      host.dataset.ready = String(ready)
-      if (ready && renderer && textureCanvas && ink && kind !== 'static') {
+      host.dataset.ready = String(canDraw)
+      if (canDraw && renderer && textureCanvas && ink) {
         const deviceRatio = window.devicePixelRatio || 1
         const ratio =
           kind === 'cpu'
@@ -214,9 +231,10 @@ export default function GeographicPlate(props: Props) {
         renderer.draw(
           c,
           terrainRatio,
-          images[1]?.naturalWidth ? ease(3.21, 3.8, p) : 0,
+          detailReady ? ease(3.21, 3.8, p) : 0,
         )
         ink.draw(c, ratio, kind === 'cpu')
+        drewAtlas = true
       }
     }
 

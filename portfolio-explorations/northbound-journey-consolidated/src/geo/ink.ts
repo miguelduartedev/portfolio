@@ -107,7 +107,9 @@ export class GeographicInk {
         })
         path.closePath()
       }
-      g.fillStyle = 'rgba(131,143,97,' + (0.09 + 0.12 * active) + ')'
+      const lisbon = key === 'PRT' ? this.state.lisbon : 0
+      const sage = [mix(131, 129, lisbon), mix(143, 153, lisbon), mix(97, 122, lisbon)]
+      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 0.42, lisbon)})`
       g.fill(path, 'evenodd')
       g.lineWidth = 0.65 + 0.75 * active
       g.strokeStyle = '#6f7351'
@@ -204,10 +206,18 @@ export class GeographicInk {
       // Bring the existing regional labels into the Lisbon aperture as it settles.
       const regionalOffset =
         label === 'Spain' ? -1.8 : label === 'Atlantic Ocean' ? 0.9 : 0
+      const compactLisbon = c.w < c.h || c.h < 600
+      const lisbonOffset = label === 'Spain'
+        ? (compactLisbon ? -0.75 : -0.35)
+        : label === 'Atlantic Ocean' ? (compactLisbon ? 0.95 : 0.20) : 0
+      const lisbonLatitude = compactLisbon && label === 'Spain' ? -0.34 * c.lisbon : 0
       const finlandOffset = c.w < c.h && label === 'F I N L A N D'
         ? -2.35 * finlandFocus
         : 0
-      const pt = this.point(lon + regionalOffset * c.focus + finlandOffset, lat)
+      const pt = this.point(
+        lon + regionalOffset * c.focus + lisbonOffset * c.lisbon + finlandOffset,
+        lat + lisbonLatitude,
+      )
       if (
         !pt.visible ||
         pt.x < -30 ||
@@ -227,7 +237,10 @@ export class GeographicInk {
       const finlandVisibility = finlandNames.includes(label)
         ? (1 - ease(0.73, 0.9, edge)) * ease(0, 14, margin)
         : 0
-      const visibility = mix(1, finlandVisibility, finlandFocus)
+      const lisbonVisibility = ['P O R T U G A L', 'Spain', 'Atlantic Ocean'].includes(label)
+        ? (1 - ease(0.82, 0.94, edge)) * ease(0, 14, margin)
+        : 0
+      const visibility = mix(mix(1, lisbonVisibility, c.lisbon), finlandVisibility, finlandFocus)
       if (visibility <= 0) continue
       g.globalAlpha = alpha * (ocean ? 0.65 : 0.78) * visibility
       if (
@@ -242,6 +255,15 @@ export class GeographicInk {
         continue
       occupied.push([pt.x - width, pt.y - 10, pt.x + width, pt.y + 10])
       g.fillStyle = ocean ? '#3e645b' : '#384c39'
+      if (c.lisbon > 0) {
+        const nameOpacity = g.globalAlpha
+        g.globalAlpha *= c.lisbon * 0.55
+        g.strokeStyle = '#e4dfc9'
+        g.lineWidth = 1.4
+        g.lineJoin = 'round'
+        g.strokeText(label, pt.x, pt.y)
+        g.globalAlpha = nameOpacity
+      }
       g.fillText(label, pt.x, pt.y)
     }
     g.restore()
