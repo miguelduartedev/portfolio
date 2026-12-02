@@ -1,0 +1,52 @@
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+export function ProjectWindow({
+  name,
+  children,
+}: {
+  name: 'fjord' | 'vokri'
+  children: ReactNode
+}) {
+  const content = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(() =>
+      window.dispatchEvent(new Event('projectlayout')),
+    )
+    observer.observe(content.current!)
+    observer.observe(content.current!.parentElement!)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div
+      className={name + '-window'}
+      onFocusCapture={(event) => {
+        if (!event.target.matches(':focus-visible')) return
+        const pane = event.currentTarget
+        const bounds = pane.getBoundingClientRect()
+        const target = event.target.getBoundingClientRect()
+        const delta =
+          target.top < bounds.top
+            ? target.top - bounds.top - 5
+            : target.bottom > bounds.bottom
+              ? target.bottom - bounds.bottom + 5
+              : 0
+        if (!delta) return
+        const style = getComputedStyle(pane)
+        const start = Number(
+          style.getPropertyValue('--' + name + '-reading-start'),
+        )
+        const current = parseFloat(
+          style.getPropertyValue('--' + name + '-reading'),
+        )
+        const maximum = content.current!.offsetHeight - pane.clientHeight
+        window.scrollTo({
+          top: start + Math.max(0, Math.min(maximum, current + delta)),
+          behavior: 'instant',
+        })
+      }}
+    >
+      <div className={name + '-layout'} ref={content}>
+        {children}
+      </div>
+    </div>
+  )
+}

@@ -24,6 +24,7 @@ const names = [
   'Northward',
   'A New Home',
   'Across the Fjord',
+  'A Common Language',
 ]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
@@ -138,7 +139,9 @@ export default function Journey() {
       const height = shell.getBoundingClientRect().height
       const styles = getComputedStyle(road)
       const project = shell.querySelector<HTMLElement>('.fjord-layout')
+      const clearing = shell.querySelector<HTMLElement>('.vokri-layout')
       const next = createTimeline(height, {
+        vokri: clearing ? Math.max(0, clearing.offsetHeight - clearing.parentElement!.clientHeight) : 0,
         mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
         fells: Math.max(0, career.offsetHeight - careerWindow.clientHeight),
         portugal: parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
@@ -146,13 +149,14 @@ export default function Journey() {
       })
       if (previousTimeline && (
         previousTop !== roadTop || viewportHeight !== height ||
-        next.windows.some(({ anchor }, i) => anchor !== previousTimeline.windows[i].anchor)
+        next.windows.slice(0, 8).some(({ anchor }, i) => anchor !== previousTimeline.windows[i].anchor)
       )) navigation.cancel()
       viewportHeight = height
       road.style.setProperty('--road-height', next.scrollLength + height + 'px')
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
+      shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].boundaries[1]))
       shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
       const lisbon = camera(width, height, 4, 0, 0)
       const finland = camera(width, height, 6, 0, 0)
@@ -165,6 +169,7 @@ export default function Journey() {
           window.scrollTo({ top: roadTop + offset, behavior: 'instant' })
         }
       }
+      if (previousTimeline && previousTimeline.windows[8].anchor !== next.windows[8].anchor) navigation.refreshDestination(next)
       return next
     }
     const update = (now: number) => {
@@ -210,8 +215,10 @@ export default function Journey() {
         '--finland-reading',
         String(readingProgress(offset, finlandRestEnd, timeline.windows[6].readingDistance)),
       )
-      const [, projectRest, projectRead] = timeline.windows[7].boundaries
-      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, projectRead - projectRest)) + 'px')
+      const [, projectRest] = timeline.windows[7].boundaries
+      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, timeline.windows[7].readingDistance)) + 'px')
+      const [, vokriRest] = timeline.windows[8].boundaries
+      shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriRest, timeline.windows[8].readingDistance)) + 'px')
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
       if (travelling) request()
     }
@@ -229,7 +236,7 @@ export default function Journey() {
     )
     update(performance.now())
     const readingObserver = new ResizeObserver(resize)
-    window.addEventListener('fjordlayout', resize)
+    window.addEventListener('projectlayout', resize)
     readingObserver.observe(career)
     readingObserver.observe(careerWindow)
     window.addEventListener('scroll', request, { passive: true })
@@ -238,7 +245,7 @@ export default function Journey() {
     return () => {
       cancelAnimationFrame(frame)
       navigation.disconnect()
-      window.removeEventListener('fjordlayout', resize)
+      window.removeEventListener('projectlayout', resize)
       readingObserver.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)

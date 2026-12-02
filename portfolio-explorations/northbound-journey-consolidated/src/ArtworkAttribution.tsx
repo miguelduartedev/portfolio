@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
+  clearing: { title: 'The Fighting Capercaillies', artist: 'Ferdinand von Wright', year: 1886, source: 'https://www.kansallisgalleria.fi/en/object/389906' },
   fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108' },
   koli: {
     title: 'Landscape from Koli',
@@ -56,6 +57,7 @@ const works = {
 type Work = keyof typeof works
 
 const sceneArt = {
+  clearing: { stop: 8, works: ['clearing'] },
   fjord: { stop: 7, works: ['fjord'] },
   forest: { stop: 0, works: ['koli', 'forest', 'pielisjarvi', 'lake'] },
   lake: { stop: 1, works: ['lake', 'edelfelt'] },

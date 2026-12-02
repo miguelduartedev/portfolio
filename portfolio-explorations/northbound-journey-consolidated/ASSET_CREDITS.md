@@ -56,3 +56,25 @@ The editor uses the regional boundaries and 2025 population densities documented
 The Swiss relief and Finnish educational terrain study are first-party MapSculpt renders. The Swiss image comes from `docs/elevation/renderer/evidence/switzerland.webp`. The Finnish image crops the printed composition from `docs/elevation/educational/chromium-1440.webp`. Both use NOAA ETOPO 2022 and public-domain Natural Earth masks. [MapSculpt source register at the inspected revision](https://github.com/miguelduartedev/Interactive-Maps/blob/60dac8a4/docs/elevation/sources.md) · [NOAA dataset](https://doi.org/10.25921/fd45-gt74) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/).
 
 The statistical map joins the MapSculpt Data Explorer crosswalk to World Bank WDI indicator NY.GDP.PCAP.CD, 2024, in current US dollars per person. The data sources are national statistics offices and central banks, OECD national accounts and World Bank staff estimates. The snapshot was retrieved on 27 November 2026. Northbound simplifies projected Natural Earth paths, selects one year, groups values for colouring and rounds the displayed amounts to whole dollars. All 222 original map IDs are represented, with 197 observations and 25 explicit missing values. [Pinned snapshot and crosswalk](https://github.com/miguelduartedev/Interactive-Maps/tree/7bb3670d/source-assets/data-explorer) · [Indicator and metadata](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Data licence](https://creativecommons.org/licenses/by/4.0/).
+
+## A Common Language
+
+Ferdinand von Wright, *The Fighting Capercaillies* (*Taistelevat metsot*), 1886, Ateneum / Finnish National Gallery, A I 67, object 389906. Yehia Eweis photographed the work for the Finnish National Gallery. The museum download service supplied the original JPEG for resource 287105 at **1,575 × 1,023**. The individual Finna record dedicates this photograph under CC0. [Museum object](https://www.kansallisgalleria.fi/en/object/389906) · [Photograph and rights](https://www.finna.fi/Record/kansallisgalleria.EBA2BA3F4CD0E0BD2A21F47C540F6EC4) · [Museum download service](https://kokoelma.kansallisgalleria.fi/api/image-download?filename=287105.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The registered clearing follows the two birds’ silhouettes and includes their supporting terrain. The nearer layer contains the fallen birch and rocks. The masks use traced boundaries, conventional GrabCut refinement and subpixel edge softening. Concealed margins use adjacent source pixels. The two transparent PNG masters retain the source dimensions. WebP derivatives serve the chapter. The [5,000 × 3,351 archival PNG](https://commons.wikimedia.org/wiki/File:Ferdinand_von_Wright_-_Taistelevat_metsot_-_1886_-_oljymaalaus_-_Ateneumin_taidemuseo.png) is separately licensed under the Free Art License. Inspection of both files showed a brighter, more saturated archival reproduction. The selected museum photograph preserves the muted woodland palette and individual feather detail at the intended viewing size. [Mask contact sheet](captures/vokri/layers.jpg).
+
+### Vokri designs and vocabulary
+
+All seven gallery designs are direct **3×, 1,170 × 2,532** renders of individual 390 × 844 frames from the Vokri Unified Experience page. Full-resolution and 390 × 844 lossless WebP images are served locally. Select the front screen to inspect the full export. [Figma page](https://www.figma.com/design/vJPxcNnHyCOAp57MBh46O7/Finnish-Learning-App?node-id=511-1293) · [Export contact sheet](captures/vokri/designs.jpg).
+
+| Design | Figma node |
+| --- | --- |
+| Home with daily goals | 593:3471 |
+| Finnish course | 513:1024 |
+| Learning-time history | 607:4335 |
+| Swedish vocabulary introduction | 551:1823 |
+| Swedish sentence builder | 551:1915 |
+| Cards — Discover | 514:1281 |
+| Home in dark appearance | 593:3856 |
+
+The standalone React sample follows the matching tile, progress and type treatments of 551:1961. Its pairs use the curated Finnish catalogue entries for näkökulma (perspective), perustella (to justify), tavoitella (to pursue), harkita (to consider) and neuvotella (to negotiate). The gallery presents product designs. The exercise uses no personal study records. [Vokri catalogue](https://github.com/miguelduartedev/vokri/blob/e266657ef13d4df63b68e0d5bcc033a43efbeb0c/docs/curriculum/vocabulary/finnish_2000_curated.csv).

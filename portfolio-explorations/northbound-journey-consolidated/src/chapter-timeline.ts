@@ -6,7 +6,8 @@ const chapters = [
   { id: 'portugal', rest: 0.20, transition: 2.2 },
   { id: 'northward', rest: 0.10, transition: 1.8 },
   { id: 'finland', rest: 0.14, transition: 1.8 },
-  { id: 'mapsculpt', rest: 0.16, transition: 0 },
+  { id: 'mapsculpt', rest: 0.16, transition: 1.8 },
+  { id: 'vokri', rest: 0.16, transition: 0 },
 ] as const
 
 const finalRest = 0.09
@@ -21,11 +22,11 @@ export function createTimeline(height: number, reading: ReadingDistances) {
     const start = offset
     const restEnd = start + rest * height
     const readingDistance = reading[id] ?? 0
-    const readingEnd = restEnd + readingDistance + (id === 'finland' ? finalRest * height : 0)
+    const readingEnd = restEnd + readingDistance + (id === 'finland' || id === 'mapsculpt' ? finalRest * height : 0)
     const end = readingEnd + (transition || finalRest) * height
     offset = end
     return {
-      // The four boundaries enclose rest, reading and travel (final rest at the fjord).
+      // The four boundaries enclose rest, reading and travel (final rest in the clearing).
       boundaries: [start, restEnd, readingEnd, end] as const,
       readingDistance,
       anchor: index === 0 ? 0 : (start + restEnd) / 2,

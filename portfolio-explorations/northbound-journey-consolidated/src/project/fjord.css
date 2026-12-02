@@ -16,10 +16,10 @@
 }
 .fjord-paint picture:last-child {
   transform: translate(
-      calc((1 - var(--fjord-in)) * 4%),
-      calc((1 - var(--fjord-in)) * 5%)
+      calc((1 - var(--fjord-in)) * 4% - var(--rocks-pass) * 18%),
+      calc((1 - var(--fjord-in)) * 5% - var(--rocks-pass) * 24%)
     )
-    scale(1.05);
+    scale(calc(1.05 + var(--rocks-pass) * 1.15));
 }
 .fjord-paint img {
   object-position: 50% 57%;

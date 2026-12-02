@@ -155,6 +155,14 @@ export function connectChapterNavigation(
   motion.addEventListener('change', interrupt, { signal })
 
   return {
+    refreshDestination(timeline: Timeline) {
+      if (!travel || travel.anchor.id !== 'vokri') return
+      const now = performance.now()
+      travel.curve = travelCurve(timeline, window.scrollY - travel.roadTop, timeline.windows[8].anchor)
+      travel.expectedY = window.scrollY
+      travel.duration = Math.max(200, travel.start + travel.duration - now)
+      travel.start = now
+    },
     advance(now: number) {
       if (!travel) return false
       // Native scrollbar dragging can move the page without a DOM pointer event.

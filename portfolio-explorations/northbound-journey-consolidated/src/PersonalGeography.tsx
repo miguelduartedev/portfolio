@@ -5,6 +5,7 @@ import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 
 const Fjord = lazy(() => import('./project/Fjord'))
+const Vokri = lazy(() => import('./vokri/Vokri'))
 const base = import.meta.env.BASE_URL
 const rise = (p: number, from: number, to: number) => {
   const t = Math.max(0, Math.min(1, (p - from) / (to - from)))
@@ -120,6 +121,9 @@ export default function PersonalGeography({
   const [visitedFjord, setVisitedFjord] = useState(false)
   const approachingFjord = p >= 5.85
   useEffect(() => { if (approachingFjord) setVisitedFjord(true) }, [approachingFjord])
+  const [visitedVokri, setVisitedVokri] = useState(false)
+  const approachingVokri = p >= 6.95
+  useEffect(() => { if (approachingVokri) setVisitedVokri(true) }, [approachingVokri])
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
     depart = rise(p, 4.01, 4.83)
@@ -129,7 +133,10 @@ export default function PersonalGeography({
   const vars = {
     '--fjord-in': rise(p, 6.26, 6.77),
     '--fjord-pass': rise(p, 6.08, 6.86),
-    '--fjord-copy': rise(p, 6.60, 6.97),
+    '--fjord-copy': rise(p, 6.60, 6.97) * (1 - rise(p, 7.04, 7.35)),
+    '--rocks-pass': rise(p, 7.10, 7.72),
+    '--woodland-in': rise(p, 7.31, 7.70),
+    '--vokri-in': rise(p, 7.67, 7.99),
     '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
@@ -203,6 +210,7 @@ export default function PersonalGeography({
         </div>
       )}
       {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
+      {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8}/></Suspense>}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p} art="world">
         <p className="geo-kicker">A professional journey</p>
