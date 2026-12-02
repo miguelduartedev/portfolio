@@ -23,6 +23,7 @@ export function ProjectWindow({
         // Focus events from React portals bubble through this handler.
         if (
           !pane.contains(event.target) ||
+          document.documentElement.hasAttribute('data-screenshot-lightbox-open') ||
           !event.target.matches(':focus-visible')
         )
           return

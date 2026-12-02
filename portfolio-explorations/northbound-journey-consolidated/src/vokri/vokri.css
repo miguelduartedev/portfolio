@@ -104,6 +104,7 @@
 }
 .vk-exhibit {
   width: min(36vw, 475px);
+  margin-block-start: clamp(18px, calc(16svh - 64px), 8svh);
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -131,8 +132,8 @@
 .chapter-scene:not([inert]) .vokri-layout :is(button, a) {
   pointer-events: auto;
 }
-.vk-exhibit button {
-  cursor: pointer;
+.vk-exhibit .vk-phone {
+  cursor: zoom-in;
 }
 .vk-switch,
 .vk-controls {
@@ -283,6 +284,9 @@
   .vk-story,
   .vk-exhibit {
     width: 100%;
+  }
+  .vk-exhibit {
+    margin-block-start: 0;
   }
   .vk-story h2 {
     font-size: 64px;

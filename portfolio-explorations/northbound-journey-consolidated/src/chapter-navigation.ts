@@ -165,6 +165,10 @@ export function connectChapterNavigation(
     },
     advance(now: number) {
       if (!travel) return false
+      if (document.documentElement.hasAttribute('data-screenshot-lightbox-open')) {
+        cancel(false)
+        return false
+      }
       // Native scrollbar dragging can move the page without a DOM pointer event.
       if (Math.abs(window.scrollY - travel.expectedY) > 1) {
         cancel()

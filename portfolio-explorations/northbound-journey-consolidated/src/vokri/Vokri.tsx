@@ -1,6 +1,7 @@
 import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from '../project/ProjectWindow'
+import { useScreenshotLightbox } from '../project/ScreenshotLightbox'
 import { Challenge } from './Challenge'
 import './vokri.css'
 
@@ -23,51 +24,39 @@ const features = [
 function Gallery() {
   const [index, setIndex] = useState(1)
   const at = (step: number) => (index + step + screens.length) % screens.length
-  const [id, title] = screens[index]
+  const [, title] = screens[index]
+  const { open, lightbox } = useScreenshotLightbox()
   return (
     <div className="vk-gallery">
       <div className="vk-phones">
         {[-1, 0, 1].map((step) => {
           const [name, desc] = screens[at(step)]
-          const img = (
-            <img
-              key={name}
-              src={base + 'screens/' + name + '-small.webp'}
-              srcSet={
-                base +
-                'screens/' +
-                name +
-                '-small.webp 390w, ' +
-                base +
-                'screens/' +
-                name +
-                '.webp 1170w'
-              }
-              sizes="(max-width:680px) 174px, 210px"
-              alt={desc}
-              width={390}
-              height={844}
-            />
-          )
-          return step === 0 ? (
-            <a
-              className="vk-phone front"
-              key={step}
-              href={base + 'screens/' + id + '.webp'}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={'Inspect ' + title + ' at full resolution'}
-            >
-              {img}
-            </a>
-          ) : (
+          const position = step === 0 ? 'front' : step < 0 ? 'left' : 'right'
+          const src = base + 'screens/' + name
+          return (
             <button
-              className={'vk-phone ' + (step < 0 ? 'left' : 'right')}
+              type="button"
+              className={'vk-phone ' + position}
               key={step}
-              onClick={() => setIndex(at(step))}
-              aria-label={'Show ' + desc}
+              aria-haspopup="dialog"
+              aria-label={'Enlarge screenshot: ' + desc}
+              onClick={(event) => open(event.currentTarget, {
+                src: src + '.webp',
+                alt: desc,
+                label: 'Vokri screenshot: ' + desc,
+                width: 1170,
+                height: 2532,
+              })}
             >
-              {img}
+              <img
+                key={name}
+                src={src + '-small.webp'}
+                srcSet={src + '-small.webp 390w, ' + src + '.webp 1170w'}
+                sizes="(max-width:680px) 174px, 210px"
+                alt={desc}
+                width={390}
+                height={844}
+              />
             </button>
           )
         })}
@@ -84,6 +73,7 @@ function Gallery() {
           ›
         </button>
       </div>
+      {lightbox}
     </div>
   )
 }
