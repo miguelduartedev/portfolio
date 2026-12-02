@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, type KeyboardEvent } from 'react'
+import EditorPlate from './EditorPlate'
 
 const indicator = 'https://data.worldbank.org/indicator/NY.GDP.PCAP.CD'
 const Explorer = lazy(() =>
@@ -62,25 +63,7 @@ export default function Exhibit() {
         >
           {tab === i &&
             (i === 0 ? (
-              <a
-                className="editor-plate"
-                href={base + 'nordic-regions.webp'}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="View the Nordic Regions editor screenshot at original size"
-              >
-                <span className="editor-image">
-                  <img
-                    src={base + 'nordic-regions.webp'}
-                    width="3024"
-                    height="1654"
-                    alt="Dark-mode MapSculpt editor with a Nordic regional choropleth, map legend, editing tools and colour palette"
-                  />
-                </span>
-                <span className="editor-caption">
-                  Nordic Regions <span>View full size</span>
-                </span>
-              </a>
+              <EditorPlate />
             ) : i === 1 ? (
               <figure className="relief-plate">
                 <h3>Switzerland</h3>

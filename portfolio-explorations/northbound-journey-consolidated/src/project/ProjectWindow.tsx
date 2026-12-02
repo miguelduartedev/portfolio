@@ -19,8 +19,13 @@ export function ProjectWindow({
     <div
       className={name + '-window'}
       onFocusCapture={(event) => {
-        if (!event.target.matches(':focus-visible')) return
         const pane = event.currentTarget
+        // Focus events from React portals bubble through this handler.
+        if (
+          !pane.contains(event.target) ||
+          !event.target.matches(':focus-visible')
+        )
+          return
         const bounds = pane.getBoundingClientRect()
         const target = event.target.getBoundingClientRect()
         const delta =
