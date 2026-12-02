@@ -228,7 +228,7 @@ export default function Journey() {
         <ChapterScene titleId="intro-title" active={current === 0} art="forest">
           <div className="intro">
             <p className="eyebrow">
-              <i />A northbound journey
+              <i />Personal Portfolio
               <i />
             </p>
             <h1 id="intro-title">
