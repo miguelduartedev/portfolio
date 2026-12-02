@@ -25,6 +25,16 @@
 .stage footer::before {
   transform: scaleX(var(--journey-progress, 0));
 }
+@media (min-width: 720px) and (max-height: 580px) and (min-aspect-ratio: 4/3) {
+  .stage:has(.chapter-scene:not([inert]) > [data-scene='forest']) > footer {
+    min-height: 72px;
+  }
+}
+@media (max-width: 719px) {
+  .stage:has(.chapter-scene:not([inert]) > [data-scene='forest']) > footer {
+    min-height: 120px;
+  }
+}
 @media (max-height: 530px) {
   .stage .route {
     top: 30%;

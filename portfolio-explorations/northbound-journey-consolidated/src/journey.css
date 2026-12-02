@@ -312,13 +312,14 @@ header nav a:hover {
   text-underline-offset: 4px;
 }
 footer {
-  bottom: 27px;
-  min-height: 58px;
+  bottom: var(--footer-bottom);
+  min-height: 72px;
   border-top: 1px solid #f8f4e03d;
   padding-top: 17px;
   pointer-events: none;
 }
 .chapter {
+  width: 33%;
   display: grid;
   gap: 5px;
 }
@@ -335,24 +336,6 @@ footer {
     italic 26px/1 Passage,
     Georgia,
     serif;
-}
-.travel {
-  position: absolute;
-  pointer-events: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.travel i {
-  font-style: normal;
-  border: 1px solid #fff8;
-  border-radius: 20px;
-  width: 22px;
-  height: 31px;
-  display: grid;
-  place-items: center;
 }
 .route {
   right: var(--pad);
@@ -464,18 +447,10 @@ footer {
     bottom: -5%;
   }
   footer {
-    bottom: 17px;
-    padding-top: 14px;
+    padding-top: 10px;
   }
   .chapter strong {
     font-size: 21px;
-  }
-  .travel {
-    left: auto;
-    right: 0;
-    transform: none;
-    font-size: 8px;
-    gap: 6px;
   }
   .origin {
     font-size: 18px;
@@ -764,9 +739,8 @@ footer {
     top: 10px;
   }
   footer {
-    bottom: 8px;
-    min-height: 36px;
-    padding-top: 4px;
+    min-height: 48px;
+    padding-top: 6px;
   }
   .chapter strong {
     font-size: 18px;
@@ -788,6 +762,12 @@ footer {
   }
   .signature {
     font-size: 27px;
+  }
+}
+@media (max-width: 360px) {
+  .chapter .micro {
+    font-size: 8px;
+    white-space: nowrap;
   }
 }
 .fells-rock {

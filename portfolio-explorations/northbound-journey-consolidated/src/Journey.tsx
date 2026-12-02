@@ -22,15 +22,6 @@ const names = [
   'Northward',
   'A New Home',
 ]
-const onwards = [
-  'Scroll to travel',
-  'On to the fells',
-  'Discover the globe',
-  'Towards Lisbon',
-  'Follow the route',
-  'Arrive in Finland',
-  'Return to forest',
-]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
   return t * t * (3 - 2 * t)
@@ -277,13 +268,6 @@ export default function Journey() {
             </span>
             <strong>{names[current]}</strong>
           </div>
-          <a
-            className="travel micro"
-            href={'#' + stops[(current + 1) % stops.length]}
-          >
-            <i>{current === 6 ? '↑' : '↓'}</i>
-            {onwards[current]}
-          </a>
         </footer>
       </div>
       {opening.phase !== 'settled' && !reduced && (

@@ -184,8 +184,8 @@ footer::after {
   height: 140px;
   background: linear-gradient(transparent, #162d28aa);
 }
-.stage:not([data-crossing='lake']) footer {
-  bottom: calc(
+.stage {
+  --footer-bottom: calc(
     27px + (max(20px, env(safe-area-inset-bottom)) - 27px) * var(--ascent)
   );
 }
@@ -200,8 +200,8 @@ footer::after {
     padding: calc(2px * var(--ascent)) calc(4px * var(--ascent))
       calc(2px * var(--ascent)) calc(13px * var(--ascent));
   }
-  .stage:not([data-crossing='lake']) footer {
-    bottom: calc(
+  .stage {
+    --footer-bottom: calc(
       17px + (max(20px, env(safe-area-inset-bottom)) - 17px) * var(--ascent)
     );
   }
@@ -212,8 +212,8 @@ footer::after {
       10px + (max(21px, env(safe-area-inset-top)) - 10px) * var(--ascent)
     );
   }
-  .stage:not([data-crossing='lake']) footer {
-    bottom: calc(
+  .stage {
+    --footer-bottom: calc(
       8px + (max(20px, env(safe-area-inset-bottom)) - 8px) * var(--ascent)
     );
   }
