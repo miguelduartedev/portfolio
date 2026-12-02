@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
+  danishCoast: { title: 'A Danish Coast', artist: 'Johan Thomas Lundbye', year: 1843, source: 'https://open.smk.dk/en/artwork/image/KMS412' },
   clearing: { title: 'The Fighting Capercaillies', artist: 'Ferdinand von Wright', year: 1886, source: 'https://www.kansallisgalleria.fi/en/object/389906' },
   fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108' },
   koli: {
@@ -57,6 +58,7 @@ const works = {
 type Work = keyof typeof works
 
 const sceneArt = {
+  coast: { stop: 9, works: ['danishCoast'] },
   clearing: { stop: 8, works: ['clearing'] },
   fjord: { stop: 7, works: ['fjord'] },
   forest: { stop: 0, works: ['koli', 'forest', 'pielisjarvi', 'lake'] },
@@ -71,11 +73,12 @@ type PaintedScene = keyof typeof sceneArt
 
 function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
   const { stop, works: ids } = sceneArt[scene]
+  const position: Record<string, number> = { '--artwork-stop': stop }
   return (
     <p
       className="artwork-attribution"
       data-scene={scene}
-      style={{ '--artwork-stop': stop } as CSSProperties}
+      style={position}
     >
       {ids.map((id) => {
         const { artist, title, year, source } = works[id]
@@ -88,6 +91,7 @@ function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
               <a href={source} target="_blank" rel="noopener noreferrer">{title}</a>
             </cite>
             {' — '}<span>{artist}, {year}</span>
+            {id === 'danishCoast' && ' · Statens Museum for Kunst'}
             {id === 'fjord' && <> · <a href={import.meta.env.BASE_URL + 'credits.html#balestrand'} target="_blank" rel="noopener noreferrer">Photo credit</a></>}
           </span>
         )

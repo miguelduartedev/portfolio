@@ -21,6 +21,10 @@
   opacity: var(--woodland-in);
   overflow: clip;
 }
+.personal-geography[data-leaving-clearing] .vk-paint {
+  transform-origin: 78% 92%;
+  scale: calc(1 + .18 * var(--birch-pass));
+}
 .vk-paint picture {
   transform: scale(1.025);
 }
@@ -28,11 +32,19 @@
   transform: translateY(calc((1 - var(--woodland-in)) * 2.2%)) scale(1.025);
 }
 .vk-paint picture:last-child {
+  scale: calc(1 + .035 * var(--birch-pass, 0));
+  translate: 0 calc(-1% * var(--birch-pass, 0));
   transform: translate(
       calc((1 - var(--woodland-in)) * -2%),
       calc((1 - var(--woodland-in)) * 4%)
     )
     scale(1.025);
+}
+.personal-geography[data-leaving-clearing] .vk-environment {
+  /* Open the sky from the seaward side while the near birch still crosses the slope. */
+  mask-image: linear-gradient(104deg,
+    transparent calc(-32% + 132% * var(--woodland-out)),
+    black calc(132% * var(--woodland-out)));
 }
 .vk-paint img {
   object-position: center top;

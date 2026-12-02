@@ -1,0 +1,165 @@
+.coast-paint, .coast-paint picture {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.coast-paint {
+  opacity: var(--coast-visible);
+}
+.coast-paint img {
+  object-position: 50% 62%;
+}
+.coast-paint picture {
+  scale: 1.035;
+}
+.coast-paint picture:first-child {
+  translate: calc((1 - var(--coast-arrival)) * -.7%) 0;
+}
+.coast-paint picture:nth-child(2) {
+  translate: calc((1 - var(--coast-arrival)) * 1.6%) 0;
+}
+.coast-paint picture:last-child {
+  scale: 1.055;
+  translate: calc((1 - var(--coast-arrival)) * -2.2%) calc((1 - var(--coast-arrival)) * -1.6%);
+}
+.swimcity-window {
+  position: absolute;
+  inset: max(70px, 10svh) max(7vw, 52px) max(88px, 13svh);
+  overflow: clip;
+  opacity: var(--coast-copy);
+}
+.swimcity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 108px);
+  max-width: 1330px;
+  color: #102c30;
+  transform: translateY(calc(-1 * var(--swimcity-reading, 0px) + (1 - var(--coast-copy)) * 18px));
+}
+.coast-story {
+  max-width: 49ch;
+  font: 500 clamp(14px, 1.08vw, 18px)/1.44 DM, sans-serif;
+}
+.coast-story .eyebrow {
+  justify-content: flex-start;
+  color: inherit;
+}
+.coast-story .eyebrow i { background: currentColor; }
+.coast-story h2 {
+  margin: .09em 0 .025em;
+  font: 400 clamp(66px, 7.3vw, 115px)/.98 Passage, Georgia, serif;
+  letter-spacing: -.05em;
+}
+.coast-story .coast-sub {
+  margin: 0 0 .64em;
+  font: italic clamp(26px, 2.45vw, 39px)/1.12 Passage, Georgia, serif;
+}
+.coast-story p { margin: 0 0 .6em; }
+.coast-story dl {
+  margin: 1em 0 .7em;
+  padding-top: .75em;
+  border-top: 1px solid #16383e66;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75em 1em;
+}
+.coast-story dt {
+  font: 400 clamp(19px, 1.7vw, 27px)/1.03 Passage, Georgia, serif;
+}
+.coast-story dd, .coast-story .coast-stack {
+  margin: .25em 0 0;
+  font: 500 clamp(12px, .92vw, 15px)/1.35 DM, sans-serif;
+}
+.coast-links { display: flex; gap: 1.5em; margin-top: .7em; }
+.coast-links a, .coast-gallery a {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.coast-links a { font-weight: 650; padding-block: 4px; }
+.coast-gallery {
+  margin: 0;
+  width: min(100%, 460px);
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.coast-phones {
+  --phone-height: clamp(255px, 49svh, 510px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  padding: 2px 6px 12px;
+}
+.coast-phone {
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  height: var(--phone-height);
+  max-width: 53%;
+  aspect-ratio: 1179/2556;
+  border-radius: clamp(12px, 1.1vw, 18px);
+  box-shadow: 0 4px 11px #272a253b;
+  background: #07141d;
+  cursor: zoom-in;
+}
+.coast-phone.primary {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--phone-height) * .065);
+}
+.coast-phone.secondary {
+  height: calc(var(--phone-height) * .94);
+  margin-left: -3%;
+}
+.personal-geography .coast-phone img { object-fit: contain; }
+.coast-selector {
+  display: inline-flex;
+  background: #f5f0e2;
+  color: #1d3836;
+  padding: 2px;
+  border-radius: 24px;
+}
+.coast-selector button {
+  min-height: 40px;
+  border-radius: 22px;
+  padding: 4px 16px;
+  font: 550 13px DM, sans-serif;
+  cursor: pointer;
+}
+.coast-selector [aria-pressed='true'] { background: #284840; color: #fff9eb; }
+.coast-gallery figcaption {
+  margin-top: 7px;
+  color: #fff8e9;
+  text-shadow: 0 1px 3px #312c20, 0 0 2px #312c20;
+  text-align: center;
+  font: 500 12px/1.45 DM, sans-serif;
+}
+.chapter-scene:not([inert]) .swimcity-layout :is(a,button) { pointer-events: auto; }
+.swimcity-layout :is(a,button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.coast-phone:focus-visible { outline-color: #fff3cc; }
+@media (hover: hover) {
+  .coast-links a:hover, .coast-gallery a:hover { text-decoration-thickness: 2px; }
+  .coast-selector button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+  .coast-phone:hover { box-shadow: 0 0 0 2px #faf2d5, 0 4px 11px #272a253b; }
+}
+.stage:has(.personal-geography[data-region='9']), .personal-geography[data-region='9'] { overflow: clip; }
+@media (orientation: portrait), (max-width: 740px) {
+  .swimcity-window {
+    inset: max(70px, 8svh) 9% max(108px, 16svh) 6%;
+  }
+  .swimcity-layout { display: grid; grid-template-columns: 1fr; gap: 26px; }
+  .coast-story { font-size: 15px; }
+  .coast-story h2 { font-size: clamp(62px, 13vw, 90px); }
+  .coast-story dt { font-size: 21px; }
+  .coast-gallery { justify-self: start; max-width: 360px; }
+  .coast-phones { --phone-height: min(36svh, 89vw); }
+  .coast-selector button { min-height: 44px; }
+  .coast-paint img { object-position: 10% center; }
+}
