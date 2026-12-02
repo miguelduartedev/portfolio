@@ -234,7 +234,7 @@ export default function Journey() {
             <h1 id="intro-title">
               Miguel <em>Duarte</em>
             </h1>
-            <p className="identity">Software engineer</p>
+            <p className="identity">Senior Frontend / Full Stack Engineer</p>
             <p className="origin">From Lisbon. Based in Helsinki.</p>
           </div>
         </ChapterScene>
