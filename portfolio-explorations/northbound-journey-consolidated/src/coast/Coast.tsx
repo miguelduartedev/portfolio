@@ -7,7 +7,7 @@ import './coast.css'
 const base = import.meta.env.BASE_URL + 'coast/'
 const screens = {
   details: 'Mustikkamaa beach details on iOS, with a wave placeholder, a temperature reading and two unreported observations',
-  explore: 'SwimCity web Explore map showing temperature readings around Helsinki',
+  explore: 'SwimCity iOS Explore map showing water temperatures around Helsinki',
   list: 'SwimCity iOS beach list with temperatures, algae observations and update times',
 }
 const features = [
