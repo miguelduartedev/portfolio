@@ -22,6 +22,7 @@
 }
 @media (orientation: landscape) and (min-height: 651px) {
   .about-copy {
+    bottom: calc(96px + 11svh);
     justify-content: center;
   }
 }
