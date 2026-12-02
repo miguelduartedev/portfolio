@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
@@ -55,20 +55,25 @@ const works = {
 type Work = keyof typeof works
 
 const sceneArt = {
-  forest: ['koli', 'forest', 'pielisjarvi', 'lake'],
-  lake: ['lake', 'edelfelt'],
-  fells: ['highlands', 'koli'],
-  world: ['highlands'],
-  portugal: ['madeira'],
-  finland: ['finland'],
-} as const satisfies Record<string, readonly Work[]>
+  forest: { stop: 0, works: ['koli', 'forest', 'pielisjarvi', 'lake'] },
+  lake: { stop: 1, works: ['lake', 'edelfelt'] },
+  fells: { stop: 2, works: ['highlands', 'koli'] },
+  world: { stop: 3, works: ['highlands'] },
+  portugal: { stop: 4, works: ['madeira'] },
+  finland: { stop: 6, works: ['finland'] },
+} as const satisfies Record<string, { stop: number; works: readonly Work[] }>
 
 type PaintedScene = keyof typeof sceneArt
 
 function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
+  const { stop, works: ids } = sceneArt[scene]
   return (
-    <p className="artwork-attribution" data-scene={scene}>
-      {sceneArt[scene].map((id) => {
+    <p
+      className="artwork-attribution"
+      data-scene={scene}
+      style={{ '--artwork-stop': stop } as CSSProperties}
+    >
+      {ids.map((id) => {
         const { artist, title, year, source } = works[id]
         return (
           <span
@@ -100,7 +105,7 @@ export function ChapterScene({
   return (
     <section className="chapter-scene" aria-labelledby={titleId} inert={!active}>
       {children}
-      {active && art && <ArtworkAttribution scene={art} />}
+      {art && <ArtworkAttribution scene={art} />}
     </section>
   )
 }

@@ -1,4 +1,9 @@
 .artwork-attribution {
+  /* Bring each caption to zero at the midpoint where the next chapter starts. */
+  --artwork-offset: calc(6 * var(--journey-progress, 0) - var(--artwork-stop));
+  --artwork-distance: max(var(--artwork-offset), -1 * var(--artwork-offset));
+  --artwork-fade: clamp(0, (0.5 - var(--artwork-distance)) / 0.24, 1);
+  opacity: calc(var(--artwork-fade) * var(--artwork-fade) * (3 - 2 * var(--artwork-fade)));
   position: absolute;
   z-index: 16;
   right: var(--pad);
@@ -23,6 +28,17 @@
 }
 .artwork-attribution a:is(:hover, :focus-visible) {
   text-decoration: underline;
+}
+.chapter-scene[inert] > .artwork-attribution {
+  visibility: hidden;
+}
+.artwork-attribution:focus-within {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-attribution {
+    opacity: 1;
+  }
 }
 @media (min-width: 681px) {
   .artwork-attribution > .portrait-pine-credit {
