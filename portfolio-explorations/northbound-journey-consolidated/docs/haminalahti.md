@@ -14,19 +14,20 @@ fa49cb49656ef9ea570e91e36aa9df5df470ac2f68c7d0d2109493645bbbd910  229826.jpg
 
 ## Registered planes
 
-All four runtime planes share the same crop and registration. The opaque distance plane holds sky, open water and distant hills. The transparent woodland plane includes the middle pine and wooded headland. The transparent terrace plane carries sheep, granite and the near clearing. The separately traced tall pine stands in the foreground. The pine mask traces the canopy and bark separately and uses local pigment to retain fine branches. The distance plate is repaired around the actual coverage with same-height samples from the museum reproduction. The export removes the old background colour from partially transparent edge pixels so the pine can move across the separate sky and shore.
+The runtime planes share the painting’s registration. The distance layer holds sky, open water and distant hills. The independently masked tree at the right edge shares the distance layer’s motion. The foreground pine travels in front of it with a narrow overlap. The woodland and terrace plates retain the wooded headland, sheep, granite and foreground clearing.
 
-The plates are composited in the order below. Use identical fitting, position and resting transform for all four plates. The flattened fallback is the cropped museum photograph. Every layer is served locally.
+The two canopy masks follow painted leaves and twigs on either side of the overlap. Detached fragments are removed from the sky, and the exposed shore uses nearby source pixels at the same height relative to the ridge. The partially transparent edges have their original background colour removed. The plates composite in the order below. The flattened fallback remains the original cropped museum photograph.
 
 | Desktop file in `public/geography/haminalahti/` | Portrait file |
 | --- | --- |
 | distance.webp | distance-mobile.webp |
+| right-tree.webp | right-tree-mobile.webp |
 | woodland.webp | woodland-mobile.webp |
 | terrace.webp | terrace-mobile.webp |
 | pine.webp | pine-mobile.webp |
 | still.webp | still-mobile.webp |
 
-The desktop export is 1,800 pixels wide. The portrait export is 608 pixels wide and brings the clearing, lake opening and main trunk into one frame. In coordinates from a 900-pixel-wide study, the desktop crop is (8, 6) to (888, 598) and the portrait crop is (446, 7) to (720, 598). The preparation script converts the photograph to sRGB before resampling. Production uses the prepared WebP files directly. The optional reconstruction requires Python, NumPy and Pillow with LittleCMS. No generative imagery or generative fill was used.
+The desktop export is 1,800 pixels wide. The portrait export is 608 pixels wide and brings the clearing, lake opening and main trunk into one frame. In coordinates from a 900-pixel-wide study, the desktop crop is (8, 6) to (888, 598) and the portrait crop is (446, 7) to (720, 598). The moving portrait pine retains additional source pixels to the right of that window so its image edge stays outside the scene during travel. The preparation script converts the photograph to sRGB before resampling. Production uses the prepared WebP files directly. The optional reconstruction requires Python, NumPy, SciPy and Pillow with LittleCMS. No generative imagery or generative fill was used.
 
 ```sh
 python3 scripts/prepare-haminalahti.py /path/to/229826.jpg

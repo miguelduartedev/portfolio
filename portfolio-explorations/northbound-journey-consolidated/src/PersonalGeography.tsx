@@ -150,7 +150,11 @@ export default function PersonalGeography({
       <div className="atlas-paper" />
       {p >= 4.75 && (
         <div className="finnish-environment">
-          {['distance', 'woodland', 'terrace'].map((name) => (
+          <div className="finland-distance">
+            <Painting place="haminalahti" name="distance" />
+            <Painting place="haminalahti" name="right-tree" />
+          </div>
+          {['woodland', 'terrace'].map((name) => (
             <Painting key={name} place="haminalahti" name={name} />
           ))}
         </div>

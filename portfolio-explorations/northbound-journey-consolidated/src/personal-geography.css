@@ -117,7 +117,9 @@
 .paint-pine img {
   object-position: 50% 56%;
 }
-.paint-distance {
+.finland-distance {
+  position: absolute;
+  inset: 0;
   opacity: var(--coast);
   transform: scale(calc(1 + 0.06 * (1 - var(--coast))));
 }
@@ -287,6 +289,18 @@
     width: 57vw;
     right: -29%;
     top: 1%;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .paint-pine img {
+    /* Retain the original centred portrait window and let the wider artwork
+       spill to the right as the layer travels left. */
+    position: absolute;
+    top: 50%;
+    left: calc(50% - max(50vw, 50svh * 274 / 591));
+    width: auto;
+    height: max(100%, 100vw * 591 / 274);
+    transform: translateY(-50%);
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {
