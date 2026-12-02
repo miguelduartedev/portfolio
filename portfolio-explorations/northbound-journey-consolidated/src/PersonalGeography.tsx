@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { ChapterScene } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 
@@ -74,32 +75,38 @@ function Compass() {
 function Entry({
   id,
   progress,
+  art,
   children,
 }: {
   id: number
   progress: number
+  art?: 'world' | 'portugal' | 'finland'
   children: ReactNode
 }) {
   const opacity =
     rise(progress, id - 0.55, id - 0.07) *
     (1 - rise(progress, id + 0.08, id + 0.44))
   return (
-    <section
-      className={'geo-entry entry-' + id}
-      aria-labelledby={'geo-title-' + id}
-      inert={Math.round(progress) !== id}
-      style={{
-        opacity,
-        visibility: opacity ? 'visible' : 'hidden',
-        transform:
-          'translateY(' +
-          ((1 - rise(progress, id - 0.55, id - 0.07)) * 5 -
-            rise(progress, id + 0.08, id + 0.44) * 4) +
-          'svh)',
-      }}
+    <ChapterScene
+      titleId={'geo-title-' + id}
+      active={Math.round(progress) === id}
+      art={art}
     >
-      {children}
-    </section>
+      <div
+        className={'geo-entry entry-' + id}
+        style={{
+          opacity,
+          visibility: opacity ? 'visible' : 'hidden',
+          transform:
+            'translateY(' +
+            ((1 - rise(progress, id - 0.55, id - 0.07)) * 5 -
+              rise(progress, id + 0.08, id + 0.44) * 4) +
+            'svh)',
+        }}
+      >
+        {children}
+      </div>
+    </ChapterScene>
   )
 }
 
@@ -187,7 +194,7 @@ export default function PersonalGeography({
         </div>
       )}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
-      <Entry id={3} progress={p}>
+      <Entry id={3} progress={p} art="world">
         <p className="geo-kicker">A professional journey</p>
         <h2 id="geo-title-3">
           Two places.
@@ -197,7 +204,7 @@ export default function PersonalGeography({
         <p>My career began in Lisbon and continued in Helsinki.</p>
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
-      <Entry id={4} progress={p}>
+      <Entry id={4} progress={p} art="portugal">
         <div className="geo-profile-window">
           <div className="geo-profile">
             <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
@@ -245,7 +252,7 @@ export default function PersonalGeography({
         <p>I moved from Lisbon to Helsinki.</p>
         <small>Great-circle connection</small>
       </Entry>
-      <Entry id={6} progress={p}>
+      <Entry id={6} progress={p} art="finland">
         <div className="geo-profile-window">
           <div className="geo-profile">
             <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>

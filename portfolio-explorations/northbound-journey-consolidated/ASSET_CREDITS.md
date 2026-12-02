@@ -1,6 +1,6 @@
 # Sources and permissions
 
-All scene imagery comes from five historical oil paintings. The living page links its [art and data credits](public/credits.html) from every chapter. The mask sheets show real extracted pixels on contrasting backgrounds. No generative AI imagery, textures, fill or outpainting was used.
+Each painted chapter captions the works used in its scene. Full reproduction, licence and adaptation details are recorded in the [art and data credits](public/credits.html). The mask sheets show real extracted pixels on contrasting backgrounds. No generative AI imagery, textures, fill or outpainting was used.
 
 | Source | Reproduction and licence | Runtime use and changes |
 | --- | --- | --- |

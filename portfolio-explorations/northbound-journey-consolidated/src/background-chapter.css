@@ -7,7 +7,7 @@
   pointer-events: none;
   text-shadow: 0 2px 12px #102932bf;
 }
-.about-chapter[inert] {
+.chapter-scene[inert] > .about-chapter {
   visibility: hidden;
 }
 .about-copy {

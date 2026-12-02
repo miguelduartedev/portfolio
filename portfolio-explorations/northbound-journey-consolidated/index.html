@@ -133,6 +133,27 @@
             background-image: url(/geography/haminalahti/still-mobile.webp);
           }
         }
+
+        .static-artwork-attribution {
+          justify-self: end;
+          margin: 1.5rem 0 0;
+          font: 400 11px/1.35 system-ui, sans-serif;
+          text-align: right;
+        }
+        .static-artwork-attribution span {
+          display: block;
+        }
+        .static-artwork-attribution a {
+          text-decoration: none;
+        }
+        .static-artwork-attribution a:is(:hover, :focus-visible) {
+          text-decoration: underline;
+        }
+        @media (min-width: 641px) {
+          .static-artwork-attribution .portrait-pine-credit {
+            display: none;
+          }
+        }
       </style>
       <main>
         <section id="forest">
@@ -142,6 +163,24 @@
             <a href="#lake">About</a><a href="#fells">Experience</a
             ><a href="https://flowcv.com/resume/ufj2gfikvl">CV</a>
           </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_von_Wright_-_Forest_Landscape_from_Haminalahti_-_A_IV_3987_-_Finnish_National_Gallery.jpg" target="_blank" rel="noopener noreferrer">Forest Landscape from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1880
+            </span>
+            <span>
+              <cite><a href="https://www.finna.fi/Record/muusa.urn%3Auuid%3AAD614C43-925C-4889-847E-F7C6A267150A?lng=en-gb" target="_blank" rel="noopener noreferrer">Autumn Landscape of Lake Pielisjärvi</a></cite>
+              — Eero Järnefelt, 1899
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
         </section>
         <section id="lake">
           <p>My background</p>
@@ -160,6 +199,12 @@
             each other.
           </p>
           <nav><a href="#fells">On to the fells</a></nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
         </section>
         <section id="fells">
           <p>Professional background</p>
@@ -185,9 +230,18 @@
           <p><strong>Data Visualisation</strong> · Interactive maps · Data-rich interfaces</p>
           <nav>
             <a href="https://flowcv.com/resume/ufj2gfikvl">Read my CV</a
-            ><a href="%BASE_URL%credits.html">Art credits</a
             ><a href="#world">Discover the globe</a>
           </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03063" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+            </span>
+            <span class="portrait-pine-credit">
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+          </p>
         </section>
         <section id="world" class="static-geo">
           <picture
@@ -203,6 +257,12 @@
             <p><small>38°43′ N — 60°10′ N</small></p>
             <a href="#portugal">Towards Lisbon</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03063" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+            </span>
+          </p>
         </section>
         <section id="portugal" class="static-geo">
           <picture
@@ -237,6 +297,12 @@
             </p>
             <a href="#northward">Follow the route</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03396" target="_blank" rel="noopener noreferrer">View of Funchal, Madeira</a></cite>
+              — Johan Fredrik Eckersberg, 1854
+            </span>
+          </p>
         </section>
         <section id="northward" class="static-geo">
           <picture
@@ -293,6 +359,12 @@
             </p>
             <a href="#forest">Return to forest</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.kansallisgalleria.fi/en/object/392139" target="_blank" rel="noopener noreferrer">View from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1853
+            </span>
+          </p>
         </section>
       </main>
     </noscript>

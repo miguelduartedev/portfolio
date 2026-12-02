@@ -1,0 +1,62 @@
+.artwork-attribution {
+  position: absolute;
+  z-index: 16;
+  right: var(--pad);
+  bottom: max(34px, env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(50% - var(--pad) - 108px);
+  margin: 0;
+  color: #fff7e5;
+  font: 400 11px/1.35 DM, Arial, sans-serif;
+  text-align: right;
+  pointer-events: auto;
+}
+.artwork-attribution > span {
+  display: block;
+}
+.artwork-attribution cite {
+  font-style: italic;
+}
+.artwork-attribution a {
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+.artwork-attribution a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+@media (min-width: 681px) {
+  .artwork-attribution > .portrait-pine-credit {
+    display: none;
+  }
+}
+@media (min-width: 681px) and (min-height: 581px) {
+  .artwork-attribution[data-scene='forest'] {
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 680px) {
+  .artwork-attribution {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    max-width: calc(100% - 2 * var(--pad));
+  }
+  .artwork-attribution[data-scene='world'] {
+    bottom: max(3px, env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 681px) and (max-width: 1023px) and (orientation: portrait) {
+  .artwork-attribution {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    max-width: calc(100% - 2 * var(--pad));
+  }
+  .artwork-attribution[data-scene='forest'] {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .artwork-attribution[data-scene='world'] {
+    bottom: max(3px, env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 681px) and (max-height: 580px) {
+  .artwork-attribution {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}

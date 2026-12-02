@@ -317,8 +317,7 @@ header nav a {
   border-radius: 40px;
   padding: 7px 15px !important;
 }
-header nav a:hover,
-.motion:hover {
+header nav a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -327,6 +326,7 @@ footer {
   min-height: 58px;
   border-top: 1px solid #f8f4e03d;
   padding-top: 17px;
+  pointer-events: none;
 }
 .chapter {
   display: grid;
@@ -348,6 +348,7 @@ footer {
 }
 .travel {
   position: absolute;
+  pointer-events: auto;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -362,10 +363,6 @@ footer {
   height: 31px;
   display: grid;
   place-items: center;
-}
-.motion {
-  font-size: 9px;
-  padding: 12px 0;
 }
 .route {
   right: var(--pad);
@@ -489,12 +486,6 @@ footer {
     transform: none;
     font-size: 8px;
     gap: 6px;
-  }
-  .motion {
-    position: absolute;
-    right: 0;
-    bottom: 75px;
-    font-size: 8px;
   }
   .origin {
     font-size: 18px;
@@ -767,16 +758,8 @@ footer {
   opacity: var(--end);
   transform: translateY(calc((1 - var(--end)) * 6svh));
 }
-.fell-content[inert] {
+.chapter-scene[inert] > .fell-content {
   visibility: hidden;
-}
-.tools {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.tools a {
-  font-size: 8px;
 }
 .intro h1 em {
   margin-left: 0.045em;
@@ -784,18 +767,6 @@ footer {
 @media (max-width: 680px) {
   .highlands img {
     object-position: 54% 61%;
-  }
-  .tools {
-    position: absolute;
-    right: 0;
-    bottom: 67px;
-    gap: 12px;
-  }
-  .tools .motion {
-    position: static;
-  }
-  .tools a {
-    font-size: 7px;
   }
 }
 @media (max-height: 580px) and (min-aspect-ratio: 4/3) {

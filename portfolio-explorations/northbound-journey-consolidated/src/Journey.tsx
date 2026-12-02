@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
+import { ChapterScene } from './ArtworkAttribution'
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
@@ -74,7 +75,6 @@ export default function Journey() {
   const lisbonReadingEnd = useRef<HTMLSpanElement>(null)
   const [current, setCurrent] = useState(0)
   const [geoProgress, setGeoProgress] = useState<number | null>(null)
-  const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -186,7 +186,7 @@ export default function Journey() {
       )
       setCurrent(index)
       shell.dataset.sleep = String(
-        document.hidden || paused || reduced || p >= 1.91,
+        document.hidden || reduced || p >= 1.91,
       )
     }
     const request = () => {
@@ -210,7 +210,7 @@ export default function Journey() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', update)
     }
-  }, [paused, reduced])
+  }, [reduced])
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
       <a className="skip" href="#lake">
@@ -233,17 +233,19 @@ export default function Journey() {
         <Lake memoryVisible={current === 1} />
         <div className="wash" />
         <div className="wash fell-wash" />
-        <section className="intro" aria-hidden={current !== 0}>
-          <p className="eyebrow">
-            <i />A northbound journey
-            <i />
-          </p>
-          <h1>
-            Miguel <em>Duarte</em>
-          </h1>
-          <p className="identity">Software engineer</p>
-          <p className="origin">From Lisbon. Based in Helsinki.</p>
-        </section>
+        <ChapterScene titleId="intro-title" active={current === 0} art="forest">
+          <div className="intro">
+            <p className="eyebrow">
+              <i />A northbound journey
+              <i />
+            </p>
+            <h1 id="intro-title">
+              Miguel <em>Duarte</em>
+            </h1>
+            <p className="identity">Software engineer</p>
+            <p className="origin">From Lisbon. Based in Helsinki.</p>
+          </div>
+        </ChapterScene>
         <Plane name="pine-near" className="passing-tree" small />
         <AboutChapter active={current === 1} />
         <Experience active={current === 2} />
@@ -298,41 +300,6 @@ export default function Journey() {
             <i>{current === 6 ? '↑' : '↓'}</i>
             {onwards[current]}
           </a>
-          <div className="tools">
-            <a
-              className="micro"
-              href={import.meta.env.BASE_URL + 'credits.html'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Art credits ↗
-            </a>
-            <button
-              className="motion micro"
-              disabled={reduced}
-              aria-pressed={paused || reduced}
-              aria-label={
-                current === 2 && !reduced
-                  ? paused
-                    ? 'Resume motion'
-                    : 'Pause motion'
-                  : undefined
-              }
-              onClick={() => setPaused(!paused)}
-            >
-              {current === 2
-                ? reduced
-                  ? 'Reduced motion'
-                  : paused
-                    ? 'Enable motion'
-                    : 'Still mode'
-                : reduced
-                  ? 'Still mode'
-                  : paused
-                    ? '▷  Resume motion'
-                    : 'Ⅱ  Pause motion'}
-            </button>
-          </div>
         </footer>
       </div>
       {opening.phase !== 'settled' && !reduced && (

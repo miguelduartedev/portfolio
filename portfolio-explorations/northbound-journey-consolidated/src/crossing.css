@@ -205,15 +205,6 @@ footer::after {
       17px + (max(20px, env(safe-area-inset-bottom)) - 17px) * var(--ascent)
     );
   }
-  .tools {
-    background: color-mix(
-      in srgb,
-      transparent,
-      #1c342de8 calc(var(--ascent) * 100%)
-    );
-    border-radius: 20px;
-    padding: 0 calc(10px * var(--ascent));
-  }
 }
 @media (max-height: 580px) and (min-aspect-ratio: 4/3) {
   .stage:not([data-crossing='lake']) header {
