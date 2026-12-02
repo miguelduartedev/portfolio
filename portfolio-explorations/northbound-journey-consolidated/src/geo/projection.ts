@@ -27,9 +27,9 @@ export function camera(
   const narrowLandscape = 1 - ease(1.33, 1.56, w / h)
   const finland = portrait
     ? Math.min(h * 2.18, w * 2.54)
-    : h * mix(2.1, 1.64, narrowLandscape)
-  const finlandX = portrait ? 0.30 : mix(0.90, 0.932, narrowLandscape)
-  const finlandY = portrait ? 0.285 : mix(0.31, 0.38, 1 - ease(390, 600, h))
+    : h * mix(1.75, 1.44, narrowLandscape)
+  const finlandX = portrait ? 0.30 : mix(0.558, 0.548, narrowLandscape)
+  const finlandY = portrait ? 0.285 : mix(0.245, 0.29, 1 - ease(390, 600, h))
   const target = -8.1
   // Choose the shortest arc for a globe released at any longitude.
   const start = target + ((longitude - target + 540) % 360) - 180
@@ -66,13 +66,13 @@ export function camera(
       globeRadius * 1.7 + 20,
       Math.min(w * (portrait ? 0.435 : 0.42), h * 0.28) * 0.96,
       w * 0.96,
-      portrait ? w * 0.46 : h * 0.235,
+      portrait ? w * 0.46 : Math.min(w * 0.117, h * 0.23),
     ),
     maskY: regional(
       globeRadius * 1.7 + 20,
       Math.min(h * 0.279 * 0.88, portugal * 0.06),
       h * 0.9,
-      h * (portrait ? 0.25 : 0.315),
+      h * (portrait ? 0.25 : 0.262),
     ),
     lon: regional(start, target, 7.5, 26.1) * radians,
     lat: regional(latitude, 39.58, 50.2, 64.5) * radians,

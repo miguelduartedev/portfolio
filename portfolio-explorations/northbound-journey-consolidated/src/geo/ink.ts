@@ -327,10 +327,10 @@ export class GeographicInk {
       g.fillStyle = '#283e35'
       g.lineWidth = 3
       g.strokeStyle = 'rgba(237,232,207,.88)'
-      const finlandPortrait = c.w < c.h && c.p > 5.55
+      const helsinkiOnLeft = c.p > 5.55 && (c.w < c.h || (c.w >= 1080 && c.h >= 600))
       const rightRoom = north > 0 ? g.measureText(name).width + 12 : 88
       const alignLeft =
-        (name === 'Helsinki' && !finlandPortrait && pt.x < c.w - rightRoom) ||
+        (name === 'Helsinki' && !helsinkiOnLeft && pt.x < c.w - rightRoom) ||
         pt.x < 80
       g.textAlign = alignLeft ? 'left' : 'right'
       const gap = mix(7, 9, regional)

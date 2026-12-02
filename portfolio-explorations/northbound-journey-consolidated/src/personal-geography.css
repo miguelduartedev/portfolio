@@ -411,8 +411,15 @@
   gap: clamp(16px, 2.15svh, 24px);
 }
 .finland-roles article + article {
+  position: relative;
+  padding-top: calc(1px + clamp(14px, 1.8svh, 20px));
+}
+.finland-roles article + article::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(100%, 17rem);
   border-top: 1px solid #f1e0bb55;
-  padding-top: clamp(14px, 1.8svh, 20px);
 }
 .finland-roles article:first-child .geo-company {
   font-size: clamp(26px, 2.5vw, 38px);
