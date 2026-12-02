@@ -20,17 +20,13 @@ export default function AboutChapter({ active }: { active: boolean }) {
           tabIndex={0}
         >
           <p>
-            I was ten when my sister got a laptop for university,
-            introducing me to computers and the internet. I spent hours
-            reading about different countries, developing a fascination with
-            Nordic landscapes that has stayed with me ever since.
+            Growing up in Lisbon, I developed an early fascination with
+            geography, technology and the Nordic countries.
           </p>
           <p>
-            Although I grew up in Lisbon, some of my favourite childhood
-            memories are of summers spent with my cousins in my
-            grandparents' village in the Douro region of northern Portugal.
-            Its lush hills and occasional winter snow helped shape my love
-            for nature and colder climates.
+            Some of my favourite childhood memories are of summers spent with
+            my cousins in my grandparents' village in the Douro region of
+            northern Portugal, where my love for nature and colder climates began.
           </p>
           <p>
             In many ways, my love for nature and technology grew alongside

@@ -18,18 +18,10 @@ export function Experience({ active }: { active: boolean }) {
           <div className="career-background">
             <div className="career-narrative">
               <p>
-                Throughout my teens, I enjoyed experimenting with different
-                forms of digital creativity. I won a couple of pixel art and
-                video competitions on Habbo Hotel, designed custom Tumblr
-                themes, edited images in Photoshop, created animations in
-                After Effects and experimented with music production in FL
-                Studio.
-              </p>
-              <p>
-                I was also the go-to person in my family whenever someone had
-                a software or hardware issue. When it came to choosing a
-                degree, studying Information Technology at the University of
-                Lisbon felt like a natural next step.
+                Throughout my teens, I experimented with pixel art, web design,
+                photography, animation and music production. My interest in
+                technology and digital creativity eventually led me to study
+                Information Technology at the University of Lisbon.
               </p>
             </div>
             <section className="career-education">
