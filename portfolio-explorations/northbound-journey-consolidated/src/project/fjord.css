@@ -115,113 +115,217 @@
 }
 .specimen {
   justify-self: end;
-  max-width: 515px;
-  width: 100%;
   align-self: center;
-  color: #293f36;
+  width: 100%;
+  max-width: 515px;
+  padding: 0 clamp(12px, 1.2vw, 18px) 12px;
+  container-type: inline-size;
   background: #f6f2e6;
+  color: #293f36;
   border: 1px solid #b2a884;
-  padding: clamp(14px, 1.6vw, 28px);
-  box-shadow: 0 8px 26px #232b2424;
   font:
     500 14px/1.35 DM,
     Arial,
     sans-serif;
 }
-.specimen button,
-.specimen select {
+.specimen-modes {
+  display: flex;
+  gap: clamp(14px, 4cqi, 25px);
+  border-bottom: 1px solid #c6c6b6;
+}
+.specimen-modes button {
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
   cursor: pointer;
+}
+.specimen-modes [aria-selected='true'] {
+  color: #783e2d;
+  border-color: #9c5740;
 }
 .specimen :is(a, button, select):focus-visible {
   outline: 2px solid #8e482f;
   outline-offset: 2px;
 }
-.specimen-modes {
-  display: flex;
-  gap: clamp(8px, 1.6vw, 26px);
-  border-bottom: 1px solid #bcbca7;
-  margin-bottom: 16px;
+.atlas-plate {
+  height: calc(44cqi + 142px);
+  padding-top: 12px;
 }
-.specimen-modes button {
-  padding: 9px 1px;
-  border-bottom: 2px solid transparent;
+.specimen figure {
+  margin: 0;
 }
-.specimen-modes [aria-pressed='true'] {
-  border-color: #9c5740;
-  color: #783e2d;
-}
-.specimen h3 {
+.specimen h3,
+.editor-caption,
+.country-reading :is(select, output) {
   font:
-    400 clamp(30px, 3vw, 48px) / 1.05 Passage,
+    400 clamp(24px, 6.6cqi, 36px) / 1.07 Passage,
     Georgia,
     serif;
-  letter-spacing: -0.025em;
-  margin: 0 0 8px;
+  letter-spacing: -0.02em;
 }
-.specimen-editor {
+.specimen h3,
+.specimen p {
+  margin: 0;
+}
+.editor-plate,
+.relief-plate,
+.data-plate {
+  height: 100%;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 12px;
-  align-items: center;
-}
-.specimen-editor svg {
-  width: 100%;
-  height: clamp(190px, 32vh, 320px);
-}
-.specimen svg path {
-  cursor: pointer;
-}
-.specimen-inspector {
-  display: grid;
-  gap: 10px;
-}
-.specimen label {
-  display: grid;
-  gap: 4px;
-  font-size: 12px;
-}
-.specimen select {
-  width: 100%;
-  max-width: 100%;
   min-width: 0;
-  padding: 8px 2px;
-  background: transparent;
+}
+.editor-plate {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.editor-plate {
+  cursor: zoom-in;
+  text-decoration: none;
   color: inherit;
-  border: 0;
-  border-bottom: 1px solid #a6ac9c;
-  border-radius: 0;
 }
-.specimen output {
-  display: block;
-  font-weight: 650;
-}
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.swatches button {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #596f5f;
-}
-.swatches [aria-pressed='true'] {
-  box-shadow: 0 0 0 2px #f6f2e6, 0 0 0 3px #283f35;
-}
-.print-link,
-.print-source a {
+.editor-caption span {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.print-link {
-  justify-self: start;
-  padding: 4px 0;
+.editor-image {
+  display: grid;
+  align-content: center;
+  cursor: zoom-in;
 }
-.specimen :is(.print-link, a):focus-visible {
-  color: #783e2d;
+.personal-geography .editor-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.editor-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 24px;
+}
+.editor-caption span,
+.print-source,
+.plate-heading p,
+.relief-scale,
+.print-legend,
+.country-reading label span {
+  font:
+    500 12px/1.35 DM,
+    Arial,
+    sans-serif;
+}
+.editor-caption span,
+.print-source {
+  color: #505e51;
+}
+.relief-plate {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 5px;
+}
+.personal-geography .terrain-print,
+.world-print {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.relief-ramp {
+  height: 5px;
+  margin: 5px 0 2px;
+  background: linear-gradient(
+    to right,
+    #648276,
+    #91a385 10.71%,
+    #b6b293 28.57%,
+    #a39282 50%,
+    #c5c1b6 73.81%,
+    #f2efe6
+  );
+  border: 1px solid #6e76644d;
+}
+.relief-labels {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.specimen .print-source {
+  font-size: 11px;
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid #c6c6b6;
+}
+.print-source a {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+.data-plate {
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: 2px;
+}
+.plate-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.world-print path:not(.selected-boundary) {
+  cursor: pointer;
+  stroke: #fff7e5;
+  stroke-width: 0.6;
+}
+.world-print .selected-boundary {
+  stroke: #6f341f;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+.print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 11px;
+}
+.print-legend span {
+  white-space: nowrap;
+}
+.print-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+}
+.country-reading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+.country-reading label {
+  min-width: 0;
+  display: grid;
+}
+.country-reading select {
+  height: 44px;
+  width: 100%;
+  max-width: 16ch;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.country-reading output {
+  white-space: nowrap;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+.country-reading .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 @media (hover: hover) {
   .fjord-product:hover {
@@ -233,94 +337,29 @@
   .stage:has(.personal-geography[data-region='7']) .route a:hover i {
     background: #fdd698;
   }
-  .specimen-modes button:hover {
-    background-color: #9c574016;
-  }
-  .specimen select:hover {
-    background-color: #e6eadc;
-    border-bottom-color: #536f5e;
-  }
-  .swatches button:not([aria-pressed='true']):hover {
-    box-shadow: 0 0 0 2px #f6f2e6, 0 0 0 3px #9c5740;
-  }
-  .swatches button[aria-pressed='true']:hover {
-    box-shadow: 0 0 0 2px #f6f2e6, 0 0 0 4px #283f35;
-  }
-  .specimen :is(.print-link, a):hover {
+  .specimen-modes button:hover,
+  .print-source a:hover,
+  .country-reading select:hover {
     color: #783e2d;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
   }
-  .specimen svg path[data-selected]:hover {
+  .specimen-modes button:hover {
+    border-color: #b38a72;
+  }
+  .world-print path:not(.selected-boundary):hover {
     stroke: #9c5740;
     stroke-width: 1.25px;
     vector-effect: non-scaling-stroke;
   }
-  .specimen svg path[data-selected='true']:hover {
-    stroke: #293f36;
-    stroke-width: 2px;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fjord-product,
-  .swatches button {
-    transition: box-shadow 140ms ease-out;
+  .atlas-plate {
+    transition: opacity 160ms ease-out;
   }
-  .specimen :is(.specimen-modes button, select) {
-    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  @starting-style {
+    .atlas-plate:not([hidden]) {
+      opacity: 0;
+    }
   }
-}
-.print-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.print-heading label {
-  max-width: 45%;
-}
-.personal-geography .terrain-print,
-.world-print {
-  object-fit: contain;
-  display: block;
-  width: 100%;
-  height: clamp(156px, 26vh, 270px);
-  margin: 8px 0;
-}
-.exhibit-key {
-  margin: 12px 0 5px;
-  font-size: 12px;
-}
-.print-legend,
-.relief-key {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-size: 11px;
-}
-.print-legend i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 3px;
-}
-.relief-key i {
-  flex: 1;
-  height: 5px;
-  background: linear-gradient(to right, #456f5b, #c9bf99);
-}
-.relief-key i:last-of-type {
-  background: linear-gradient(to right, #c9bf99, #dedddd);
-}
-.print-source {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid #bac0ae;
-  margin-top: 12px;
-  padding-top: 10px;
-  font-size: 11px;
 }
 @media (orientation: portrait), (max-width: 800px) {
   .fjord-window {
@@ -340,24 +379,12 @@
     font-size: 64px;
   }
   .specimen {
-    padding: 13px;
+    max-width: none;
   }
-  .specimen-modes {
-    gap: 14px;
-  }
-  .specimen-modes button {
-    min-height: 44px;
-  }
-  .swatches button {
-    width: 27px;
-    height: 27px;
-  }
-  .print-source {
-    font-size: 11px;
-  }
-  .specimen-editor svg {
-    height: 205px;
-  }
+}
+@container (max-width: 365px) {
+  .atlas-plate {height:calc(44cqi + 162px)}
+  .plate-heading {column-gap:8px}
 }
 @media (max-width: 360px) {
   .stage header nav {
@@ -370,11 +397,6 @@
 }
 .personal-geography:not([data-region='7']) .fjord-window {
   pointer-events: none;
-}
-@media (orientation: portrait), (max-width: 800px) {
-  .specimen {
-    max-width: none;
-  }
 }
 
 /* Only the document scrolls the project reading interval, including on focus. */

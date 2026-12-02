@@ -1,6 +1,13 @@
 import countries from './world.json'
+
 const breaks = [2500, 10000, 30000, 60000]
-const inks = ['#e5dcb2', '#c6cea2', '#91b895', '#609287', '#345e62']
+const inks = ['#e5dcb2', '#c6cea2', '#91b895', '#609287', '#345e62', '#cecdc4']
+const dollars = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+})
+
 export default function Explorer({
   country,
   select,
@@ -10,13 +17,59 @@ export default function Explorer({
 }) {
   const area = countries.find((a) => a.id === country)!
   return (
-    <>
-      <div className="print-heading">
+    <div className="data-plate">
+      <div className="plate-heading">
         <h3>GDP per capita</h3>
+        <p>2024 · Current US$ per person</p>
+      </div>
+      <svg
+        className="world-print"
+        viewBox="0 0 1300 605.29"
+        role="img"
+        aria-label="Select a country on the GDP per capita map or use the country selector below."
+      >
+        {countries.map((a) => (
+          <path
+            key={a.id}
+            d={a.d}
+            fillRule="evenodd"
+            fill={
+              inks[
+                a.value === null
+                  ? 5
+                  : breaks.filter((n) => a.value! >= n).length
+              ]
+            }
+            onClick={() => select(a.id)}
+          >
+            <title>{a.name}</title>
+          </path>
+        ))}
+        <path
+          className="selected-boundary"
+          d={area.d}
+          fill="none"
+          pointerEvents="none"
+        />
+      </svg>
+      <div
+        className="print-legend"
+        aria-label="GDP per capita colour scale in US dollars"
+      >
+        {['<2.5k', '2.5–10k', '10–30k', '30–60k', '60k+', 'No data'].map(
+          (v, i) => (
+            <span key={v}>
+              <i style={{ background: inks[i] }} />
+              {v}
+            </span>
+          ),
+        )}
+      </div>
+      <div className="country-reading">
         <label>
-          Country or area
+          <span id="atlas-country-label">Select a country</span>
           <select
-            aria-label="Country or area"
+            aria-labelledby="atlas-country-label"
             value={country}
             onChange={(e) => select(e.target.value)}
           >
@@ -27,53 +80,10 @@ export default function Explorer({
             ))}
           </select>
         </label>
-      </div>
-      <svg
-        className="world-print"
-        viewBox="0 0 1300 605.29"
-        role="img"
-        aria-label="World Bank GDP per capita, 2024. Select a country on the map or in the menu."
-      >
-        {countries.map((a) => (
-          <path
-            key={a.id}
-            d={a.d}
-            fillRule="evenodd"
-            fill={
-              a.value === null
-                ? '#cecdc4'
-                : inks[breaks.filter((n) => a.value! >= n).length]
-            }
-            stroke={a.id === country ? '#533728' : '#fff7e5'}
-            strokeWidth={a.id === country ? 3 : 0.6}
-            data-selected={a.id === country}
-            onClick={() => select(a.id)}
-          >
-            <title>{a.name}</title>
-          </path>
-        ))}
-      </svg>
-      <output aria-live="polite">
-        {area.name} ·{' '}
-        {area.value === null
-          ? 'No data'
-          : new Intl.NumberFormat('en-US', {
-              style: 'currency',
-              currency: 'USD',
-              maximumFractionDigits: 0,
-            }).format(area.value)}{' '}
-        · 2024
-      </output>
-      <p className="exhibit-key">Current US dollars per person</p>
-      <div className="print-legend">
-        {['<2.5k', '2.5k–10k', '10k–30k', '30k–60k', '60k+', 'No data'].map(
-          (v, i) => (
-            <span key={v}>
-              <i style={{ background: inks[i] ?? '#cecdc4' }} />
-              {v}
-            </span>
-          ),
-        )}
+        <output aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{area.name}, 2024: </span>
+          {area.value === null ? 'No data' : dollars.format(area.value)}
+        </output>
       </div>
       <p className="print-source">
         <a
@@ -84,6 +94,6 @@ export default function Explorer({
           World Bank · World Development Indicators
         </a>
       </p>
-    </>
+    </div>
   )
 }
