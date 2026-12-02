@@ -78,6 +78,7 @@ export function camera(
     lat: regional(latitude, 39.58, 50.2, 64.5) * radians,
     focus: unfold * (1 - widen),
     lisbon: ease(3.46, 3.98, p) * (1 - ease(4.01, 4.72, p)),
+    finland: ease(5.43, 5.98, p),
     flatten: ease(3.12, 3.87, p),
     globeRadius,
     w,

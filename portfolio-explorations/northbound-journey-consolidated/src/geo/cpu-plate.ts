@@ -1,5 +1,5 @@
 import { ease, mix, type Camera } from './projection'
-import { iberianCoverage, lisbonStyle } from './lisbon-style'
+import { coverageTiles, regionalStyle } from './regional-style'
 
 /** A low-resolution inverse projection for systems without a WebGL context.
  * It uses the same two local maps and geographic camera as the GPU renderer.
@@ -12,7 +12,7 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
   const plates: ImageData[] = []
   const paper = [239, 235, 214]
   const { land, water, ink, relief, landOpacity, waterOpacity, shoreOpacity,
-    washPerimeter, inkPerimeter } = lisbonStyle
+    washPerimeter, inkPerimeter } = regionalStyle
   return {
     load(i: number, img: HTMLImageElement) {
       const source = document.createElement('canvas')
@@ -39,7 +39,10 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
         s = Math.sin(c.lat),
         co = Math.cos(c.lat)
       const limit = 1 + (Math.SQRT2 - 1) * c.flatten
-      const iberia = plates[2]
+      const tile = c.finland > 0 ? 1 : 0
+      const coveragePlate = plates[tile + 2]
+      const extent = coverageTiles[tile]
+      const regional = c.lisbon + c.finland
       const maskX = c.maskX * factor
       const maskY = c.maskY * factor
       const lowX = Math.max(0, Math.floor(sx - rad * limit)),
@@ -111,18 +114,18 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
           let wash = 0
           let opacity = 1
           let grain = 0
-          if (c.lisbon > 0 && iberia) {
-            const u = (lon - iberianCoverage.west) / iberianCoverage.width
-            const v = (iberianCoverage.north - lat) / iberianCoverage.height
-            treatment = c.lisbon * ease(0, 0.08, Math.min(u, 1 - u, v, 1 - v))
+          if (regional > 0 && coveragePlate) {
+            const u = (lon - extent.west) / extent.width
+            const v = (extent.north - lat) / extent.height
+            treatment = regional * ease(0, 0.08, Math.min(u, 1 - u, v, 1 - v))
             if (treatment > 0) {
-              const mask = (Math.floor(v * iberia.height) * iberia.width +
-                Math.floor(u * iberia.width)) * 4
-              coverage = iberia.data[mask] / 255
+              const mask = (Math.floor(v * coveragePlate.height) * coveragePlate.width +
+                Math.floor(u * coveragePlate.width)) * 4
+              coverage = coveragePlate.data[mask] / 255
               const distance = Math.hypot((x - sx) / maskX, (sy - y) / maskY)
               wash = mix(waterOpacity, landOpacity, coverage) *
                 (1 - ease(washPerimeter, 1, distance))
-              coast = iberia.data[mask + 1] / 255 * shoreOpacity *
+              coast = coveragePlate.data[mask + 1] / 255 * shoreOpacity *
                 (1 - ease(inkPerimeter, 1, distance))
               opacity = mix(1, wash * (1 - coast) + coast, treatment)
               const luminance = (plate.data[p] * 0.25 + plate.data[p + 1] * 0.55 +

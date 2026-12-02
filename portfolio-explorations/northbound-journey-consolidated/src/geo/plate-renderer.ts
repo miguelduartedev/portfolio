@@ -1,5 +1,5 @@
 import type { Camera } from './projection'
-import { iberianCoverage, lisbonStyle } from './lisbon-style'
+import { coverageTiles, regionalStyle } from './regional-style'
 
 const radialSamples = 1024
 
@@ -39,8 +39,9 @@ void main(){ gl_Position=vec4(aPosition,0.,1.); }
 const fragment = `
 precision highp float;
 uniform vec2 uViewport, uCenter, uOrigin, uMaskRadius;
-uniform float uScale,uFlat,uDpr,uPlate,uLisbon;
-uniform sampler2D uWorld,uEurope,uRadial,uIberia;
+uniform float uScale,uFlat,uDpr,uPlate,uRegional;
+uniform vec4 uCoverageExtent;
+uniform sampler2D uWorld,uEurope,uRadial,uCoverage;
 const float PI=3.141592653589793;
 void main() {
   vec2 pixel=gl_FragCoord.xy / uDpr;
@@ -95,18 +96,18 @@ void main() {
   base=mix(base,vec3(.24,.26,.18),.44*rim);
   float alpha=smoothstep(0.,1./uScale,limit-r);
   vec4 plate=vec4(base,1.);
-  if(uLisbon>0.) {
-    vec2 uv=vec2((deg.x-(${iberianCoverage.west.toFixed(1)}))/${iberianCoverage.width.toFixed(1)},(${iberianCoverage.north.toFixed(1)}-deg.y)/${iberianCoverage.height.toFixed(1)});
+  if(uRegional>0.) {
+    vec2 uv=(deg-uCoverageExtent.xy)/uCoverageExtent.zw;
     vec2 inset=min(uv,1.-uv);
-    float treatment=uLisbon*smoothstep(0.,.08,min(inset.x,inset.y));
-    vec2 coverage=texture2D(uIberia,uv).rg;
+    float treatment=uRegional*smoothstep(0.,.08,min(inset.x,inset.y));
+    vec2 coverage=texture2D(uCoverage,uv).rg;
     float land=coverage.r;
-    float grain=(dot(relief,vec3(.25,.55,.20))-.72)*${lisbonStyle.relief};
-    vec3 fill=mix(vec3(${lisbonStyle.water}),vec3(${lisbonStyle.land})+grain,land);
+    float grain=(dot(relief,vec3(.25,.55,.20))-.72)*${regionalStyle.relief};
+    vec3 fill=mix(vec3(${regionalStyle.water}),vec3(${regionalStyle.land})+grain,land);
     float radius=length(mask);
-    float wash=mix(${lisbonStyle.waterOpacity},${lisbonStyle.landOpacity},land)*(1.-smoothstep(${lisbonStyle.washPerimeter},1.,radius));
-    float ink=max(grid*${lisbonStyle.gridOpacity},coverage.g*${lisbonStyle.shoreOpacity})*(1.-smoothstep(${lisbonStyle.inkPerimeter},1.,radius));
-    vec4 print=vec4(fill*wash*(1.-ink)+vec3(${lisbonStyle.ink})*ink,wash*(1.-ink)+ink);
+    float wash=mix(${regionalStyle.waterOpacity},${regionalStyle.landOpacity},land)*(1.-smoothstep(${regionalStyle.washPerimeter},1.,radius));
+    float ink=max(grid*${regionalStyle.gridOpacity},coverage.g*${regionalStyle.shoreOpacity})*(1.-smoothstep(${regionalStyle.inkPerimeter},1.,radius));
+    vec4 print=vec4(fill*wash*(1.-ink)+vec3(${regionalStyle.ink})*ink,wash*(1.-ink)+ink);
     plate=mix(plate,print,treatment);
   }
   gl_FragColor=plate*alpha;
@@ -164,12 +165,13 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       'uWorld',
       'uEurope',
       'uRadial',
-      'uLisbon',
-      'uIberia',
+      'uRegional',
+      'uCoverage',
+      'uCoverageExtent',
     ].map((key) => [key, gl.getUniformLocation(program, key)]),
   )
-  const textureSlots = [0, 1, 3]
-  const samplers = [uniforms.uWorld, uniforms.uEurope, uniforms.uIberia]
+  const textureSlots = [0, 1, 3, 4]
+  const baseSamplers = [uniforms.uWorld, uniforms.uEurope]
   const textures = textureSlots.map((slot, i) => {
     const t = gl.createTexture()!
     gl.activeTexture(gl.TEXTURE0 + slot)
@@ -189,7 +191,7 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       gl.UNSIGNED_BYTE,
       new Uint8Array([193, 207, 185, 255]),
     )
-    gl.uniform1i(samplers[i], slot)
+    if (i < baseSamplers.length) gl.uniform1i(baseSamplers[i], slot)
     return t
   })
   const radialTexture = gl.createTexture()!
@@ -250,7 +252,11 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       gl.uniform1f(uniforms.uFlat, c.flatten)
       gl.uniform1f(uniforms.uDpr, dpr)
       gl.uniform1f(uniforms.uPlate, detail)
-      gl.uniform1f(uniforms.uLisbon, c.lisbon)
+      const tile = c.finland > 0 ? 1 : 0
+      const { west, north, width, height } = coverageTiles[tile]
+      gl.uniform1i(uniforms.uCoverage, textureSlots[tile + 2])
+      gl.uniform4f(uniforms.uCoverageExtent, west, north, width, -height)
+      gl.uniform1f(uniforms.uRegional, c.lisbon + c.finland)
       // Avoid running the inverse-projection shader over invisible landscape.
       const hemisphere = c.scale * (1 + (Math.SQRT2 - 1) * c.flatten)
       const rx = Math.min(hemisphere, c.maskX) + 1

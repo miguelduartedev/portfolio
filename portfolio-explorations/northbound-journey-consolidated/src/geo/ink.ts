@@ -107,9 +107,9 @@ export class GeographicInk {
         })
         path.closePath()
       }
-      const lisbon = key === 'PRT' ? this.state.lisbon : 0
-      const sage = [mix(131, 129, lisbon), mix(143, 153, lisbon), mix(97, 122, lisbon)]
-      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 1, lisbon)})`
+      const treatment = key === 'PRT' ? this.state.lisbon : this.state.finland
+      const sage = [mix(131, 129, treatment), mix(143, 153, treatment), mix(97, 122, treatment)]
+      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 1, treatment)})`
       g.fill(path, 'evenodd')
       g.lineWidth = 0.65 + 0.75 * active
       g.strokeStyle = '#6f7351'
@@ -193,7 +193,7 @@ export class GeographicInk {
     const finlandFocus = ease(5.42, 5.94, c.p)
     const finlandNames = c.w < c.h
       ? ['F I N L A N D', 'BALTIC SEA']
-      : ['F I N L A N D', 'Karelia', 'Estonia']
+      : ['F I N L A N D', 'Estonia']
     for (const [lon, lat, label, ocean] of names) {
       if (
         c.w < 580 &&
@@ -240,7 +240,11 @@ export class GeographicInk {
       const lisbonVisibility = ['P O R T U G A L', 'Spain', 'Atlantic Ocean'].includes(label)
         ? (1 - ease(0.82, 0.94, edge)) * ease(0, 14, margin)
         : 0
-      const visibility = mix(mix(1, lisbonVisibility, c.lisbon), finlandVisibility, finlandFocus)
+      const visibility = mix(
+        mix(1, lisbonVisibility, c.lisbon),
+        finlandVisibility,
+        label === 'Karelia' ? ease(5.04, 5.49, c.p) : finlandFocus,
+      )
       if (visibility <= 0) continue
       g.globalAlpha = alpha * (ocean ? 0.65 : 0.78) * visibility
       if (
@@ -255,9 +259,9 @@ export class GeographicInk {
         continue
       occupied.push([pt.x - width, pt.y - 10, pt.x + width, pt.y + 10])
       g.fillStyle = ocean ? '#3e645b' : '#384c39'
-      if (c.lisbon > 0) {
+      if (c.lisbon + c.finland > 0) {
         const nameOpacity = g.globalAlpha
-        g.globalAlpha *= c.lisbon * 0.55
+        g.globalAlpha *= (c.lisbon + c.finland) * 0.55
         g.strokeStyle = '#e4dfc9'
         g.lineWidth = 1.4
         g.lineJoin = 'round'

@@ -1,4 +1,4 @@
-"""Rasterize Natural Earth's ne_50m_land.geojson for the Lisbon atlas."""
+"""Rasterize Natural Earth's ne_50m_land.geojson for the regional atlas."""
 import json
 from pathlib import Path
 import sys
@@ -6,7 +6,12 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 # Match the European atlas grid (28 px/longitude degree, 36 px/latitude degree).
-WEST, SOUTH, EAST, NORTH = -21, 33, 8, 47
+REGIONS = {
+    "iberian": (-21, 33, 8, 47),
+    "nordic": (5, 53, 47, 76),
+}
+region = sys.argv[2]
+WEST, SOUTH, EAST, NORTH = REGIONS[region]
 WIDTH, HEIGHT = (EAST - WEST) * 28, (NORTH - SOUTH) * 36
 SAMPLES = 3
 
@@ -32,5 +37,5 @@ land = coverage.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 shore = ImageChops.subtract(
     land.filter(ImageFilter.MaxFilter(3)), land.filter(ImageFilter.MinFilter(3))
 )
-target = Path(__file__).resolve().parents[1] / "public/geography/iberian-coverage.png"
+target = Path(__file__).resolve().parents[1] / f"public/geography/{region}-coverage.png"
 Image.merge("RGB", (land, shore, Image.new("L", land.size))).save(target, optimize=True)

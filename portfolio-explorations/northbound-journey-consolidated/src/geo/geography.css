@@ -60,7 +60,7 @@
 }
 .geographic-plate[data-ready='true']:not([data-renderer='static'])
   .geo-static-plate,
-.geographic-plate[data-lisbon-loading='true'] .geo-print,
+.geographic-plate[data-regional-loading='true'] .geo-print,
 .geographic-plate[data-renderer='static'] .geo-print,
 .geographic-plate[data-renderer='static'] .geo-grip {
   display: none;
