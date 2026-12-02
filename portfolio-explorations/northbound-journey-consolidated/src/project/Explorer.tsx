@@ -46,6 +46,7 @@ export default function Explorer({
             }
             stroke={a.id === country ? '#533728' : '#fff7e5'}
             strokeWidth={a.id === country ? 3 : 0.6}
+            data-selected={a.id === country}
             onClick={() => select(a.id)}
           >
             <title>{a.name}</title>

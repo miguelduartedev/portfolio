@@ -144,12 +144,14 @@
   text-shadow: none;
 }
 .stage:not([data-crossing='lake']) header nav .cv {
-  background: color-mix(
-    in srgb,
-    transparent,
-    #efe8ce calc(var(--ascent) * 100%)
+  background: var(
+    --cv-background,
+    color-mix(in srgb, transparent, #efe8ce calc(var(--ascent) * 100%))
   );
-  color: color-mix(in srgb, #fff7e5, #233d32 calc(var(--ascent) * 100%));
+  color: var(
+    --cv-ink,
+    color-mix(in srgb, #fff7e5, #233d32 calc(var(--ascent) * 100%))
+  );
   border-color: color-mix(
     in srgb,
     #fff8,

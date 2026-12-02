@@ -110,7 +110,7 @@ function Fjord({ active }: { active: boolean }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Visit MapSculpt ↗
+                Visit MapSculpt
               </a>
             </div>
             <Exhibit />

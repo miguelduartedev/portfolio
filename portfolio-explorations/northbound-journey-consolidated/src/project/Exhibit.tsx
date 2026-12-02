@@ -58,6 +58,7 @@ export default function Exhibit() {
                   }
                   stroke={r.id === regionId ? '#203f35' : '#f8f2de'}
                   strokeWidth={r.id === regionId ? 5 : 2}
+                  data-selected={r.id === regionId}
                   onClick={() => selectRegion(r.id)}
                 >
                   <title>{r.name}</title>
