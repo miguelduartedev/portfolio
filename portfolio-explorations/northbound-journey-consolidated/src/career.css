@@ -1,6 +1,6 @@
 .career-window {
   position: absolute;
-  inset: clamp(87px, 13svh, 150px) 0 100px;
+  inset: clamp(76px, 10svh, 124px) 0 100px;
   overflow: clip;
 }
 @media (max-width: 680px) {
@@ -11,6 +11,7 @@
 
 .career-layout {
   --career-rule: #29443875;
+  --career-serif-ink: #172f27;
   --career-column-gap: 18px;
   margin-inline: max(var(--pad), 7.5vw);
   transform: translateY(calc(-1px * var(--career-reading, 0)));
@@ -21,8 +22,8 @@
     'background expertise';
   align-items: start;
   column-gap: clamp(45px, 8vw, 170px);
-  row-gap: 22px;
-  color: #172f27;
+  row-gap: 16px;
+  color: #101b15;
 }
 
 .career-heading {
@@ -37,8 +38,13 @@
 }
 .career-heading #experience-title {
   margin: 14px 0 0;
-  font-size: clamp(59px, min(6.6vw, 12svh), 116px);
+  font-size: clamp(53px, min(5.94vw, 10.8svh), 104px);
   line-height: 0.87;
+}
+.career-heading #experience-title,
+.career-education .career-university,
+.career-figures strong {
+  color: var(--career-serif-ink);
 }
 .career-heading em {
   display: block;
@@ -50,8 +56,9 @@
 .career-narrative {
   max-width: 56ch;
   font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 500;
   line-height: 1.42;
-  margin-bottom: clamp(14px, 2svh, 22px);
+  margin-bottom: clamp(12px, 1.7svh, 16px);
   text-shadow: 0 1px 4px #fff2cc9c, 0 0 12px #fff2cc42;
 }
 .career-narrative p + p {
@@ -63,7 +70,8 @@
   width: fit-content;
   max-width: 100%;
   font-size: clamp(13px, 1.02vw, 17px);
-  line-height: 1.48;
+  font-weight: 500;
+  line-height: 1.4;
 }
 .career-education::before {
   content: '';
@@ -175,7 +183,7 @@
 
 @media (max-width: 740px) and (orientation: portrait) {
   .career-window {
-    top: clamp(73px, 10.4svh, 105px);
+    top: clamp(68px, 9svh, 92px);
   }
   .career-layout {
     --career-column-gap: 12px;
@@ -185,7 +193,7 @@
     row-gap: clamp(11px, 2svh, 20px);
   }
   .career-heading #experience-title {
-    font-size: clamp(43px, 13.3vw, 72px);
+    font-size: clamp(39px, 12vw, 65px);
     margin-top: 9px;
   }
   .career-figures {
@@ -233,7 +241,7 @@
     row-gap: 9px;
   }
   .career-heading #experience-title {
-    font-size: clamp(39px, 11vw, 52px);
+    font-size: clamp(36px, 10vw, 47px);
   }
   .career-figures strong {
     font-size: 40px;
