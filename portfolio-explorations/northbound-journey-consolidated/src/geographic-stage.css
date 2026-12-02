@@ -1,17 +1,22 @@
 .road {
-  height: 1180svh;
+  --lisbon-reading-distance: 0px;
+  --finland-reading-distance: 0px;
 }
-.stop-3 {
-  top: 480svh;
+@media (max-height: 640px) {
+  .road {
+    --lisbon-reading-distance: 320px;
+  }
 }
-.stop-4 {
-  top: 680svh;
+@media (orientation: portrait) {
+  .road {
+    --lisbon-reading-distance: 540px;
+  }
 }
-.stop-5 {
-  top: 900svh;
-}
-.stop-6 {
-  top: 1080svh;
+@media (orientation: portrait), (max-width: 1079px), (max-height: 779px),
+  (min-width: 1380px) and (max-height: 889px) {
+  .road {
+    --finland-reading-distance: 660px;
+  }
 }
 .stage[data-geography='true'] .fell-content {
   opacity: calc(1 - var(--depart));
@@ -19,6 +24,16 @@
 }
 .stage footer::before {
   transform: scaleX(var(--journey-progress, 0));
+}
+@media (min-width: 720px) and (max-height: 580px) and (min-aspect-ratio: 4/3) {
+  .stage:has(.chapter-scene:not([inert]) > [data-scene='forest']) > footer {
+    min-height: 72px;
+  }
+}
+@media (max-width: 719px) {
+  .stage:has(.chapter-scene:not([inert]) > [data-scene='forest']) > footer {
+    min-height: 120px;
+  }
 }
 @media (max-height: 530px) {
   .stage .route {

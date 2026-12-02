@@ -21,7 +21,7 @@ export function Plane({ name, small, className = '' }: PlaneProps) {
   )
 }
 
-export function Lake() {
+export function Lake({ memoryVisible }: { memoryVisible: boolean }) {
   return (
     <div className="water-world" aria-hidden="true">
       {[
@@ -32,6 +32,14 @@ export function Lake() {
       ].map((name) => (
         <Plane key={name} name={name} small />
       ))}
+      {memoryVisible && (
+        <img
+          className="edelfelt-shore"
+          src={import.meta.env.BASE_URL + 'scene/edelfelt-shore.webp'}
+          alt=""
+          draggable="false"
+        />
+      )}
       <div className="highlands">
         {['fells-sky', 'fells-summits', 'fells-slope', 'fells-rock'].map(
           (name) => (

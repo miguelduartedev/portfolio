@@ -1,4 +1,5 @@
-import type { Camera } from './projection'
+import { ease, mix, type Camera } from './projection'
+import { coverageTiles, regionalStyle } from './regional-style'
 
 /** A low-resolution inverse projection for systems without a WebGL context.
  * It uses the same two local maps and geographic camera as the GPU renderer.
@@ -9,6 +10,9 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
   const raster = document.createElement('canvas'),
     pixels = raster.getContext('2d')!
   const plates: ImageData[] = []
+  const paper = [239, 235, 214]
+  const { land, water, ink, relief, landOpacity, waterOpacity, shoreOpacity,
+    washPerimeter, inkPerimeter } = regionalStyle
   return {
     load(i: number, img: HTMLImageElement) {
       const source = document.createElement('canvas')
@@ -35,6 +39,12 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
         s = Math.sin(c.lat),
         co = Math.cos(c.lat)
       const limit = 1 + (Math.SQRT2 - 1) * c.flatten
+      const tile = c.finland > 0 ? 1 : 0
+      const coveragePlate = plates[tile + 2]
+      const extent = coverageTiles[tile]
+      const regional = c.lisbon + c.finland
+      const maskX = c.maskX * c.contextScale * factor
+      const maskY = c.maskY * c.contextScale * factor
       const lowX = Math.max(0, Math.floor(sx - rad * limit)),
         highX = Math.min(width, Math.ceil(sx + rad * limit))
       for (
@@ -98,13 +108,45 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
               0.67 +
               (0.34 * (-0.58 * east + 0.83 * north + 1.21 * z)) / 1.576 +
               0.12 * z
-          for (let j = 0; j < 3; j++)
-            frame.data[dest + j] =
-              plate.data[p + j] *
-                (light + (1 - light) * c.flatten) *
-                (1 - detail * 0.27) +
-              [239, 235, 214][j] * detail * 0.27
-          frame.data[dest + 3] = 255
+          let treatment = 0
+          let coverage = 0
+          let coast = 0
+          let wash = 0
+          let opacity = 1
+          let grain = 0
+          if (regional > 0 && coveragePlate) {
+            const u = (lon - extent.west) / extent.width
+            const v = (extent.north - lat) / extent.height
+            treatment = regional * ease(0, 0.08, Math.min(u, 1 - u, v, 1 - v))
+            if (treatment > 0) {
+              const mask = (Math.floor(v * coveragePlate.height) * coveragePlate.width +
+                Math.floor(u * coveragePlate.width)) * 4
+              coverage = coveragePlate.data[mask] / 255
+              const distance = Math.hypot((x - sx) / maskX, (sy - y) / maskY)
+              wash = mix(waterOpacity, landOpacity, coverage) *
+                (1 - ease(washPerimeter, 1, distance))
+              coast = coveragePlate.data[mask + 1] / 255 * shoreOpacity *
+                (1 - ease(inkPerimeter, 1, distance))
+              opacity = mix(1, wash * (1 - coast) + coast, treatment)
+              const luminance = (plate.data[p] * 0.25 + plate.data[p + 1] * 0.55 +
+                plate.data[p + 2] * 0.2) / 255
+              grain = (luminance - 0.72) * relief
+            }
+          }
+          if (opacity <= 0) continue
+          const lighting = mix(light, 1, c.flatten) * (1 - detail * 0.27)
+          for (let j = 0; j < 3; j++) {
+            const base = plate.data[p + j] * lighting + paper[j] * detail * 0.27
+            if (treatment === 0) {
+              frame.data[dest + j] = base
+            } else {
+              // Compose using premultiplied colours, then store straight RGBA.
+              const print = mix(water[j], land[j] + grain, coverage) *
+                wash * (1 - coast) + ink[j] * coast
+              frame.data[dest + j] = mix(base, print * 255, treatment) / opacity
+            }
+          }
+          frame.data[dest + 3] = opacity * 255
         }
       }
       pixels.putImageData(frame, 0, 0)

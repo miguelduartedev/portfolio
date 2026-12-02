@@ -1,0 +1,100 @@
+{
+  "base": "a7f65af",
+  "browserForPixelComparison": "WebKit",
+  "method": "Render at fixed scroll positions with and without the globe. Compare fully opaque foreground pixels identified by matching black and white backdrops.",
+  "views": {
+    "1440": {
+      "maximumChannelDifferenceOutOf255WithinOpaqueForeground": {
+        "first": {
+          "before": 13,
+          "after": 0
+        },
+        "rising-25": {
+          "before": 32,
+          "after": 1
+        },
+        "rising-40": {
+          "before": 50,
+          "after": 1
+        },
+        "rising-55": {
+          "before": 45,
+          "after": 1
+        },
+        "rising-75": {
+          "before": 17,
+          "after": 1
+        },
+        "settling": {
+          "before": 2,
+          "after": 1
+        }
+      },
+      "pixelIdenticalWithPreviousVersion": [
+        "fells",
+        "lisboa",
+        "zoom-late"
+      ],
+      "pixelIdenticalInForwardAndReverse": [
+        "fells",
+        "first",
+        "rising-25",
+        "rising-40",
+        "rising-55",
+        "rising-75",
+        "settling",
+        "world",
+        "zoom-early",
+        "zoom-late",
+        "lisboa"
+      ]
+    },
+    "390": {
+      "maximumChannelDifferenceOutOf255WithinOpaqueForeground": {
+        "first": {
+          "before": 12,
+          "after": 0
+        },
+        "rising-25": {
+          "before": 30,
+          "after": 0
+        },
+        "rising-40": {
+          "before": 46,
+          "after": 1
+        },
+        "rising-55": {
+          "before": 41,
+          "after": 1
+        },
+        "rising-75": {
+          "before": 14,
+          "after": 1
+        },
+        "settling": {
+          "before": 2,
+          "after": 1
+        }
+      },
+      "pixelIdenticalWithPreviousVersion": [
+        "fells",
+        "lisboa",
+        "zoom-late"
+      ],
+      "pixelIdenticalInForwardAndReverse": [
+        "fells",
+        "first",
+        "rising-25",
+        "rising-40",
+        "rising-55",
+        "rising-75",
+        "settling",
+        "world",
+        "zoom-early",
+        "zoom-late",
+        "lisboa"
+      ]
+    }
+  },
+  "otherChecks": "Chromium and WebKit at 1440\u00d7900, 390\u00d7844, 320\u00d7740 and 844\u00d7390. Build, copy and layout, keyboard globe controls, chapter links, reduced motion, no-JavaScript copy, no browser or HTTP errors."
+}

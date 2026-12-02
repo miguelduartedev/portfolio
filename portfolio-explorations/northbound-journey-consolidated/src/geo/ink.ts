@@ -1,5 +1,6 @@
 import {
   ease,
+  mix,
   project,
   radians as degrees,
   type Camera,
@@ -7,7 +8,7 @@ import {
 import outlines from './outlines.json'
 
 const locations = [
-  { lon: -9.1498, lat: 38.72509, name: 'Lisboa' },
+  { lon: -9.1498, lat: 38.72509, name: 'Lisbon' },
   { lon: 24.93545, lat: 60.16952, name: 'Helsinki' },
 ]
 const globeNames: [number, number, string, number, boolean][] = [
@@ -106,7 +107,9 @@ export class GeographicInk {
         })
         path.closePath()
       }
-      g.fillStyle = 'rgba(131,143,97,' + (0.09 + 0.12 * active) + ')'
+      const treatment = key === 'PRT' ? this.state.lisbon : this.state.finland
+      const sage = [mix(131, 129, treatment), mix(143, 153, treatment), mix(97, 122, treatment)]
+      g.fillStyle = `rgba(${sage},${mix(0.09 + 0.12 * active, 1, treatment)})`
       g.fill(path, 'evenodd')
       g.lineWidth = 0.65 + 0.75 * active
       g.strokeStyle = '#6f7351'
@@ -187,6 +190,10 @@ export class GeographicInk {
       const pt = this.point(lon, lat)
       return [pt.x - 82, pt.y - 25, pt.x + 90, pt.y + 15]
     })
+    const finlandFocus = ease(5.42, 5.94, c.p)
+    const finlandNames = c.w < c.h
+      ? ['F I N L A N D', 'BALTIC SEA']
+      : ['F I N L A N D']
     for (const [lon, lat, label, ocean] of names) {
       if (
         c.w < 580 &&
@@ -196,7 +203,21 @@ export class GeographicInk {
         !['Spain', 'France', 'Germany', 'Sweden'].includes(label)
       )
         continue
-      const pt = this.point(lon, lat)
+      // Bring the existing regional labels into the Lisbon aperture as it settles.
+      const regionalOffset =
+        label === 'Spain' ? -1.8 : label === 'Atlantic Ocean' ? 0.9 : 0
+      const compactLisbon = c.w < c.h || c.h < 600
+      const lisbonOffset = label === 'Spain'
+        ? (compactLisbon ? -0.75 : -0.35)
+        : label === 'Atlantic Ocean' ? (compactLisbon ? 0.95 : 0.20) : 0
+      const lisbonLatitude = compactLisbon && label === 'Spain' ? -0.34 * c.lisbon : 0
+      const finlandOffset = c.w < c.h && label === 'F I N L A N D'
+        ? -2.35 * finlandFocus
+        : 0
+      const pt = this.point(
+        lon + regionalOffset * c.focus + lisbonOffset * c.lisbon + finlandOffset,
+        lat + lisbonLatitude,
+      )
       if (
         !pt.visible ||
         pt.x < -30 ||
@@ -206,9 +227,26 @@ export class GeographicInk {
       )
         continue
       if (label === 'NORTH ATLANTIC' && c.p < 4.55) continue
-      g.globalAlpha = alpha * (ocean ? 0.65 : 0.78)
       g.font = ocean ? 'italic 11px Georgia,serif' : 'italic 14px Georgia,serif'
       const width = g.measureText(label).width / 2 + 10
+      const edge = Math.hypot(
+        (Math.abs(pt.x - c.x) + width) / c.maskX,
+        (Math.abs(pt.y - c.y) + 9) / c.maskY,
+      )
+      const margin = Math.min(pt.x - width, c.w - pt.x - width)
+      const finlandVisibility = finlandNames.includes(label)
+        ? (1 - ease(0.73, 0.9, edge)) * ease(0, 14, margin)
+        : 0
+      const lisbonVisibility = ['P O R T U G A L', 'Spain', 'Atlantic Ocean'].includes(label)
+        ? (1 - ease(0.82, 0.94, edge)) * ease(0, 14, margin)
+        : 0
+      const visibility = mix(
+        mix(1, lisbonVisibility, c.lisbon),
+        finlandVisibility,
+        label === 'Karelia' ? ease(5.04, 5.49, c.p) : finlandFocus,
+      )
+      if (visibility <= 0) continue
+      g.globalAlpha = alpha * (ocean ? 0.65 : 0.78) * visibility
       if (
         occupied.some(
           ([l, t, r, b]) =>
@@ -221,6 +259,15 @@ export class GeographicInk {
         continue
       occupied.push([pt.x - width, pt.y - 10, pt.x + width, pt.y + 10])
       g.fillStyle = ocean ? '#3e645b' : '#384c39'
+      if (c.lisbon + c.finland > 0) {
+        const nameOpacity = g.globalAlpha
+        g.globalAlpha *= (c.lisbon + c.finland) * 0.55
+        g.strokeStyle = '#e4dfc9'
+        g.lineWidth = 1.4
+        g.lineJoin = 'round'
+        g.strokeText(label, pt.x, pt.y)
+        g.globalAlpha = nameOpacity
+      }
       g.fillText(label, pt.x, pt.y)
     }
     g.restore()
@@ -248,10 +295,13 @@ export class GeographicInk {
       g.stroke()
       g.restore()
     }
-    const alpha = ease(3.32, 3.82, c.p)
+    const alpha = ease(2.43, 2.90, c.p)
     if (alpha <= 0) return
+    const regional = ease(3.32, 3.82, c.p)
+    const globeSize = c.w < 600 ? 12 : 14
+    const labelSize = mix(globeSize, c.w < 600 ? 17 : 22, regional)
+    const dotSize = mix(c.w < 600 ? 2.7 : 3.2, 4.2, regional)
     g.save()
-    g.globalAlpha = alpha
     g.textBaseline = 'middle'
     for (const { lon, lat, name } of locations) {
       const pt = this.point(lon, lat)
@@ -263,39 +313,31 @@ export class GeographicInk {
         pt.y > c.h + 15
       )
         continue
+      g.globalAlpha = alpha
       g.beginPath()
       g.fillStyle = '#975234'
       g.strokeStyle = '#fff5d7'
       g.lineWidth = 1.5
-      g.arc(pt.x, pt.y, 4.2, 0, 2 * Math.PI)
+      g.arc(pt.x, pt.y, dotSize, 0, 2 * Math.PI)
       g.fill()
       g.stroke()
-      g.font =
-        c.w < 600 ? 'italic 17px Georgia,serif' : 'italic 22px Georgia,serif'
+      const north = name === 'Helsinki' ? ease(5.45, 5.94, c.p) : 0
+      const compact = c.w >= c.h && c.w <= 1079
+      g.font = `italic ${mix(labelSize, compact ? 18 : labelSize, north)}px Georgia,serif`
       g.fillStyle = '#283e35'
       g.lineWidth = 3
       g.strokeStyle = 'rgba(237,232,207,.88)'
-      const finlandPortrait = c.w < c.h && c.p > 5.55
+      const helsinkiOnLeft = c.p > 5.55 && (c.w < c.h || (c.w >= 1080 && c.h >= 600))
+      const rightRoom = north > 0 ? g.measureText(name).width + 12 : 88
       const alignLeft =
-        (name === 'Helsinki' && !finlandPortrait && pt.x < c.w - 88) ||
+        (name === 'Helsinki' && !helsinkiOnLeft && pt.x < c.w - rightRoom) ||
         pt.x < 80
       g.textAlign = alignLeft ? 'left' : 'right'
-      const tx = pt.x + (alignLeft ? 9 : -9),
-        ty = pt.y - 6
+      const gap = mix(7, 9, regional)
+      const tx = pt.x + (alignLeft ? gap : -gap),
+        ty = pt.y - mix(4, 6, regional)
       g.strokeText(name, tx, ty)
       g.fillText(name, tx, ty)
-      if (c.w >= 600) {
-        g.globalAlpha = alpha * 0.85
-        g.font = '9px Inter, sans-serif'
-        const coords =
-          Math.abs(lat).toFixed(2) +
-          '° N  ' +
-          Math.abs(lon).toFixed(2) +
-          (lon < 0 ? '° W' : '° E')
-        g.strokeText(coords, tx, ty + 15)
-        g.fillText(coords, tx, ty + 15)
-        g.globalAlpha = alpha
-      }
     }
     g.restore()
   }

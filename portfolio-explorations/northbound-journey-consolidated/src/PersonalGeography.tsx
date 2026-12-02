@@ -1,7 +1,11 @@
+import { lazy, Suspense, useState, useEffect } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import { ChapterScene } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 
+const Fjord = lazy(() => import('./project/Fjord'))
+const Vokri = lazy(() => import('./vokri/Vokri'))
 const base = import.meta.env.BASE_URL
 const rise = (p: number, from: number, to: number) => {
   const t = Math.max(0, Math.min(1, (p - from) / (to - from)))
@@ -74,32 +78,38 @@ function Compass() {
 function Entry({
   id,
   progress,
+  art,
   children,
 }: {
   id: number
   progress: number
+  art?: 'world' | 'portugal' | 'finland'
   children: ReactNode
 }) {
   const opacity =
     rise(progress, id - 0.55, id - 0.07) *
     (1 - rise(progress, id + 0.08, id + 0.44))
   return (
-    <section
-      className={'geo-entry entry-' + id}
-      aria-labelledby={'geo-title-' + id}
-      inert={Math.round(progress) !== id}
-      style={{
-        opacity,
-        visibility: opacity ? 'visible' : 'hidden',
-        transform:
-          'translateY(' +
-          ((1 - rise(progress, id - 0.55, id - 0.07)) * 5 -
-            rise(progress, id + 0.08, id + 0.44) * 4) +
-          'svh)',
-      }}
+    <ChapterScene
+      titleId={'geo-title-' + id}
+      active={Math.round(progress) === id}
+      art={art}
     >
-      {children}
-    </section>
+      <div
+        className={'geo-entry entry-' + id}
+        style={{
+          opacity,
+          visibility: opacity ? 'visible' : 'hidden',
+          transform:
+            'translateY(' +
+            ((1 - rise(progress, id - 0.55, id - 0.07)) * 5 -
+              rise(progress, id + 0.08, id + 0.44) * 4) +
+            'svh)',
+        }}
+      >
+        {children}
+      </div>
+    </ChapterScene>
   )
 }
 
@@ -108,6 +118,12 @@ export default function PersonalGeography({
 }: {
   progress: number
 }) {
+  const [visitedFjord, setVisitedFjord] = useState(false)
+  const approachingFjord = p >= 5.85
+  useEffect(() => { if (approachingFjord) setVisitedFjord(true) }, [approachingFjord])
+  const [visitedVokri, setVisitedVokri] = useState(false)
+  const approachingVokri = p >= 6.95
+  useEffect(() => { if (approachingVokri) setVisitedVokri(true) }, [approachingVokri])
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
     depart = rise(p, 4.01, 4.83)
@@ -115,6 +131,13 @@ export default function PersonalGeography({
   const paper = rise(p, 4.11, 4.91),
     finn = rise(p, 5.04, 5.99)
   const vars = {
+    '--fjord-in': rise(p, 6.26, 6.77),
+    '--fjord-pass': rise(p, 6.08, 6.86),
+    '--fjord-copy': rise(p, 6.60, 6.97) * (1 - rise(p, 7.04, 7.35)),
+    '--rocks-pass': rise(p, 7.10, 7.72),
+    '--woodland-in': rise(p, 7.31, 7.70),
+    '--vokri-in': rise(p, 7.67, 7.99),
+    '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
     '--city': city,
@@ -150,62 +173,95 @@ export default function PersonalGeography({
       <div className="atlas-paper" />
       {p >= 4.75 && (
         <div className="finnish-environment">
-          {['distance', 'woodland', 'terrace'].map((name) => (
+          <div className="finland-distance">
+            <Painting place="haminalahti" name="distance" />
+            <Painting place="haminalahti" name="right-tree" />
+          </div>
+          {['woodland', 'terrace'].map((name) => (
             <Painting key={name} place="haminalahti" name={name} />
           ))}
         </div>
       )}
-      <div className="geographic-surface">
-        <GeographicPlate progress={p} active={p > 2} />
-      </div>
-      {p < 3.96 && (
-        <div className="geographic-rock" aria-hidden="true">
-          {['fells-rock', 'fells-pointing-hand'].map((name) => {
-            const path = base + 'scene/' + name
-            return (
-              <picture key={name}>
-                <source
-                  media="(max-width:640px)"
-                  srcSet={path + '-small.webp'}
-                />
-                <img alt="" src={path + '.webp'} />
-              </picture>
-            )
-          })}
+      <div className="geographic-depth">
+        <div className="geographic-surface">
+          <GeographicPlate progress={Math.min(6,p)} active={p > 2 && p < 6.4} />
         </div>
-      )}
+        {p < 3.96 && (
+          <div className="geographic-rock" aria-hidden="true">
+            {['fells-rock', 'fells-pointing-hand'].map((name) => {
+              const path = base + 'scene/' + name
+              return (
+                <picture key={name}>
+                  <source
+                    media="(max-width:640px)"
+                    srcSet={path + '-small.webp'}
+                  />
+                  <img alt="" src={path + '.webp'} />
+                </picture>
+              )
+            })}
+          </div>
+        )}
+      </div>
       <Compass />
       {madeiraVisible && (
         <div className="madeira-foreground">
           <Painting place="funchal" name="garden" />
         </div>
       )}
+      {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
+      {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8}/></Suspense>}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
-      <Entry id={3} progress={p}>
-        <p className="geo-kicker">A personal geography</p>
+      <Entry id={3} progress={p} art="world">
+        <p className="geo-kicker">A professional journey</p>
         <h2 id="geo-title-3">
           Two places.
           <br />
           <em>One journey.</em>
         </h2>
-        <p>Born in Lisbon. Based in Helsinki.</p>
+        <p>My career began in Lisbon and continued in Helsinki.</p>
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
-      <Entry id={4} progress={p}>
-        <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
-        <h2 id="geo-title-4">
-          Lisboa<em>.</em>
-        </h2>
-        <p className="geo-dateline">
-          Talkdesk <span>Oct 2019 – Mar 2023</span>
-        </p>
-        <p>
-          My career began here. I helped build our shared Storybook design
-          system and modernised React interfaces during the rebrand.
-        </p>
+      <Entry id={4} progress={p} art="portugal">
+        <div className="geo-profile-window">
+          <div className="geo-profile">
+            <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
+            <h2 id="geo-title-4">
+              Lisbon<em>.</em>
+            </h2>
+            <h3 className="geo-company">Talkdesk</h3>
+            <p className="geo-employment">
+              <span>Frontend Engineer</span>{' '}
+              <span>
+                <time dateTime="2019-10">October 2019</time> –{' '}
+                <time dateTime="2023-03">March 2023</time>
+              </span>
+            </p>
+            <div className="geo-contributions">
+              <p>
+                I began my professional career at Talkdesk, developing web
+                applications and building reusable React components for our
+                shared Storybook design system.
+              </p>
+              <p>
+                As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
+                frontend infrastructure, rebuild legacy components and reduce
+                technical debt. I also contributed to the adoption of Next.js
+                and Redux Toolkit, helping establish a more scalable and
+                maintainable frontend architecture.
+              </p>
+              <p>
+                Beyond architectural improvements, I led initiatives in resource
+                filtering, UI/UX and SEO, with a focus on improving usability
+                and performance. Automated testing and clean code practices were
+                an integral part of my work.
+              </p>
+            </div>
+          </div>
+        </div>
       </Entry>
       <Entry id={5} progress={p}>
-        <p className="geo-kicker">Lisboa &nbsp;→&nbsp; Helsinki</p>
+        <p className="geo-kicker">Lisbon &nbsp;→&nbsp; Helsinki</p>
         <h2 id="geo-title-5">
           <em>Northward.</em>
         </h2>
@@ -213,25 +269,66 @@ export default function PersonalGeography({
         <p>I moved from Lisbon to Helsinki.</p>
         <small>Great-circle connection</small>
       </Entry>
-      <Entry id={6} progress={p}>
-        <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
-        <h2 id="geo-title-6">
-          A new <em>home.</em>
-        </h2>
-        <p className="geo-dateline">
-          Digipool <span>Jul – Aug 2023</span>
-        </p>
-        <p>
-          I built a Finnish telecom comparison tool in collaboration with the
-          client.
-        </p>
-        <p className="geo-dateline">
-          Savantiq <span>Sep 2023 – May 2026</span>
-        </p>
-        <p>
-          I led frontend development on a B2B product and worked on its Python
-          and Django backend.
-        </p>
+      <Entry id={6} progress={p} art="finland">
+        <div className="geo-profile-window">
+          <div className="geo-profile">
+            <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
+            <h2 id="geo-title-6">
+              A new <em>home.</em>
+            </h2>
+            <div className="finland-roles">
+              <article>
+                <h3 className="geo-company">Digipool</h3>
+                <p className="geo-employment">
+                  <span>WEB DEVELOPER &amp; UI/UX DESIGNER</span>{' '}
+                  <span>
+                    <time dateTime="2023-07">July</time> –{' '}
+                    <time dateTime="2023-08">August 2023</time>
+                  </span>
+                </p>
+                <div className="geo-contributions">
+                  <p>
+                    Designed and developed a web tool for comparing packages
+                    from Finnish telecommunications providers as a single
+                    project under a zero-hour consultancy contract.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <h3 className="geo-company">Savantiq</h3>
+                <p className="geo-employment">
+                  <span>Frontend / Full-Stack Developer</span>{' '}
+                  <span>
+                    <time dateTime="2023-09">September 2023</time> –{' '}
+                    <time dateTime="2026-06">June 2026</time>
+                  </span>
+                </p>
+                <div className="geo-contributions">
+                  <p>
+                    I joined Savantiq as its fourth employee, taking ownership
+                    of frontend development for an early-stage B2B product
+                    built with React, TypeScript and Next.js, while working
+                    across both product and engineering.
+                  </p>
+                  <p>
+                    Before a dedicated designer was hired, I was the primary
+                    contributor to UI/UX, shaping product designs while
+                    developing complex workflows, reusable components and
+                    data-driven interfaces.
+                  </p>
+                  <p>
+                    My responsibilities extended beyond the frontend,
+                    contributing to backend development with Python and
+                    Django REST Framework, API integrations, automated
+                    testing and CI/CD. I also used Codex for agentic
+                    development, including feature implementation,
+                    refactoring, testing and code review.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
       </Entry>
     </div>
   )

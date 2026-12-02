@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two places. One journey. · Panel 04 review</title>
+  <style>
+    * { box-sizing: border-box }
+    html { background: #f2edde; color: #23392f; font: 16px/1.5 system-ui, sans-serif }
+    body { max-width: 76rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem }
+    h1, h2 { font: normal 2rem/1.1 Georgia, serif }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.7rem); margin: .55em 0 .22em }
+    h2 { margin: 2rem 0 1rem }
+    a { color: inherit; text-underline-offset: .2em }
+    .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.15rem }
+    .settled { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 1rem }
+    figure { margin: 0 }
+    img, video { display: block; width: 100%; height: auto }
+    figcaption { padding: .35rem 0 .8rem }
+    @media (max-width: 650px) {
+      .settled { grid-template-columns: 1fr }
+      .portrait { max-width: 22rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../#world">← Open Panel 04</a>
+    <h1>Two places. One journey.</h1>
+    <p>The globe rises behind the painted foreground. The rock and pointing hand cover the globe before the combined layers fade in.</p>
+    <h2>Desktop and mobile</h2>
+    <div class="settled">
+      <figure><a href="desktop.jpg"><img src="desktop.jpg" alt="Settled fourth panel with the globe behind the highland rocks and the new professional journey copy"></a><figcaption>Desktop · 1440 × 900</figcaption></figure>
+      <figure class="portrait"><a href="mobile.jpg"><img src="mobile.jpg" alt="Portrait view with the new copy below the globe and the painted hand overlapping the globe’s lower edge"></a><figcaption>Mobile · 390 × 844</figcaption></figure>
+    </div>
+    <h2>Globe entrance</h2>
+    <figure><a href="depth-comparison.jpg"><img loading="lazy" src="depth-comparison.jpg" alt="Matched frames showing the painted foreground becoming obscured in the previous version and correctly covering the globe in the updated version"></a><figcaption><a href="transition.jpg">Full-size corrected transition frame</a> · <a href="verification.json">Pixel comparisons and browser checks</a></figcaption></figure>
+    <h2>Scroll walkthroughs</h2>
+    <div class="plates">
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="forward.webm"></video><figcaption><a href="forward.webm">Fells → globe → Lisboa</a></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="reverse.webm"></video><figcaption><a href="reverse.webm">Lisboa → globe → fells</a></figcaption></figure>
+    </div>
+  </main>
+</body>
+</html>

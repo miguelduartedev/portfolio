@@ -10,6 +10,9 @@ type Props = {
   active: boolean
 }
 const base = import.meta.env.BASE_URL + 'geography/'
+const atlasTextures = [
+  'world.webp', 'europe.webp', 'iberian-coverage.png', 'nordic-coverage.png',
+]
 const endOfGlobe = 3.005
 const dragGlobePixelBudget = 3_000_000
 const fullTerrainPixelBudget = 6_000_000
@@ -55,6 +58,9 @@ export default function GeographicPlate(props: Props) {
     const marks = document.createElement('canvas')
     const images: HTMLImageElement[] = []
     let attempted = false
+    const coverageFailures = new Set<number>()
+    let regionalFailed = false
+    let drewAtlas = false
     let drag: {
       id: number
       x: number
@@ -134,7 +140,6 @@ export default function GeographicPlate(props: Props) {
       loadTexture(0)
     }
     function loadTexture(i: number) {
-      const name = i === 0 ? 'world' : 'europe'
       const img = new Image()
       images[i] = img
       img.onload = () => {
@@ -144,16 +149,17 @@ export default function GeographicPlate(props: Props) {
         } catch {
           if (kind === 'webgl') install(true)
         }
-        if (i === 0) {
-          ready = true
-          setPoster(kind === 'static')
-        }
+        if (i === 0) ready = true
         wake()
       }
       img.onerror = () => {
-        if (!i && alive) host.dataset.renderer = kind = 'static'
+        if (!alive) return
+        if (!i) host.dataset.renderer = kind = 'static'
+        if (i === 1) regionalFailed = true
+        if (i >= 2) coverageFailures.add(i)
+        wake()
       }
-      img.src = base + name + '.webp'
+      img.src = base + atlasTextures[i]
     }
 
     function paint() {
@@ -161,23 +167,43 @@ export default function GeographicPlate(props: Props) {
       const { progress: p, active } = state.current
       if (!alive || !active || !isVisible || document.hidden) return
       if (!attempted) init()
-      if (renderer && !images[1] && p >= 2.92) loadTexture(1)
+      if (renderer && !images[1] && p >= 2.92) {
+        loadTexture(1)
+        loadTexture(2)
+      }
+      if (renderer && !images[3] && p >= 4.65) loadTexture(3)
       const width = host.clientWidth,
         height = host.clientHeight
       if (!width || !height) return
       const c = camera(width, height, p, longitude, latitude)
+      const detailReady = Boolean(images[1]?.naturalWidth)
+      const coverageIndex = p >= 5.5 ? 3 : 2
+      const regionalArrival = (p >= 3.88 && p <= 4.12) || p >= 5.88
+      // Hold the poster on a direct arrival while the local atlas loads.
+      const coveragePending =
+        !images[coverageIndex]?.naturalWidth && !coverageFailures.has(coverageIndex)
+      const regionalLoading =
+        !drewAtlas && kind !== 'static' && regionalArrival &&
+        (coveragePending || (!detailReady && !regionalFailed))
+      if (!images[2]?.naturalWidth) c.lisbon = 0
+      if (!images[3]?.naturalWidth) c.finland = 0
+      const canDraw = ready && !regionalLoading && kind !== 'static'
+      if (host.dataset.ready !== String(canDraw)) setPoster(!canDraw)
+      host.dataset.regionalLoading = String(regionalLoading)
       const vars = host.style
       vars.setProperty('--geo-x', c.x + 'px')
       vars.setProperty('--geo-y', c.y + 'px')
       vars.setProperty('--geo-r', c.globeRadius + 'px')
       vars.setProperty('--geo-mx', c.maskX + 'px')
       vars.setProperty('--geo-my', c.maskY + 'px')
+      vars.setProperty('--geo-focus', String(c.focus))
+      vars.setProperty('--geo-finland', String(c.finland))
       host.dataset.longitude = (c.lon / radians).toFixed(4)
       host.dataset.latitude = (c.lat / radians).toFixed(4)
       host.dataset.route = routeReveal(p).toFixed(4)
       host.dataset.flatten = c.flatten.toFixed(4)
-      host.dataset.ready = String(ready)
-      if (ready && renderer && textureCanvas && ink && kind !== 'static') {
+      host.dataset.ready = String(canDraw)
+      if (canDraw && renderer && textureCanvas && ink) {
         const deviceRatio = window.devicePixelRatio || 1
         const ratio =
           kind === 'cpu'
@@ -213,9 +239,10 @@ export default function GeographicPlate(props: Props) {
         renderer.draw(
           c,
           terrainRatio,
-          images[1]?.naturalWidth ? ease(3.21, 3.8, p) : 0,
+          detailReady ? ease(3.21, 3.8, p) : 0,
         )
         ink.draw(c, ratio, kind === 'cpu')
+        drewAtlas = true
       }
     }
 

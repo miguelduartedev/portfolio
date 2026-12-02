@@ -15,20 +15,15 @@
   pointer-events: none;
 }
 .geo-print {
-  -webkit-mask-image: radial-gradient(
+  --geo-aperture: radial-gradient(
     ellipse var(--geo-mx, 90vw) var(--geo-my, 90vh) at var(--geo-x) var(--geo-y),
-    #000 62%,
-    rgba(0, 0, 0, 0.96) 68%,
-    rgba(0, 0, 0, 0.6) 81%,
+    #000 calc(62% + var(--geo-focus, 0) * 7%),
+    rgba(0, 0, 0, 0.96) calc(68% + var(--geo-focus, 0) * 8%),
+    rgba(0, 0, 0, 0.6) calc(81% + var(--geo-focus, 0) * 7%),
     transparent 100%
   );
-  mask-image: radial-gradient(
-    ellipse var(--geo-mx, 90vw) var(--geo-my, 90vh) at var(--geo-x) var(--geo-y),
-    #000 62%,
-    rgba(0, 0, 0, 0.96) 68%,
-    rgba(0, 0, 0, 0.6) 81%,
-    transparent 100%
-  );
+  -webkit-mask-image: var(--geo-aperture);
+  mask-image: var(--geo-aperture);
 }
 .geographic-plate canvas {
   display: block;
@@ -65,6 +60,7 @@
 }
 .geographic-plate[data-ready='true']:not([data-renderer='static'])
   .geo-static-plate,
+.geographic-plate[data-regional-loading='true'] .geo-print,
 .geographic-plate[data-renderer='static'] .geo-print,
 .geographic-plate[data-renderer='static'] .geo-grip {
   display: none;

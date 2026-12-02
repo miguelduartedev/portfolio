@@ -1,0 +1,396 @@
+.fjord-paint,
+.fjord-paint picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fjord-paint {
+  opacity: var(--fjord-in);
+  overflow: hidden;
+}
+.fjord-paint picture {
+  transform: scale(1.05);
+}
+.fjord-paint picture:nth-child(2) {
+  transform: translateX(calc((1 - var(--fjord-in)) * 3%)) scale(1.05);
+}
+.fjord-paint picture:last-child {
+  transform: translate(
+      calc((1 - var(--fjord-in)) * 4% - var(--rocks-pass) * 18%),
+      calc((1 - var(--fjord-in)) * 5% - var(--rocks-pass) * 24%)
+    )
+    scale(calc(1.05 + var(--rocks-pass) * 1.15));
+}
+.fjord-paint img {
+  object-position: 50% 57%;
+}
+.fjord-window {
+  position: absolute;
+  inset: max(72px, 11svh) max(7vw, 62px) max(95px, 14svh);
+  overflow: clip;
+  opacity: var(--fjord-copy);
+  pointer-events: none;
+}
+.fjord-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(38px, 7vw, 160px);
+  min-height: 100%;
+  transform: translateY(
+    calc(-1 * var(--fjord-reading, 0px) + (1 - var(--fjord-copy)) * 25px)
+  );
+  color: #fff6e3;
+}
+.fjord-story {
+  max-width: 620px;
+  text-shadow:
+    0 1px 9px #202519,
+    0 1px 2px #302c23;
+}
+.fjord-story .eyebrow {
+  justify-content: flex-start;
+}
+.fjord-story h2 {
+  font:
+    400 clamp(58px, 6.6vw, 114px) / 0.97 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0.12em 0 0.05em;
+}
+.fjord-story .fjord-sub {
+  font:
+    italic clamp(24px, 2.1vw, 38px) / 1.1 Passage,
+    Georgia,
+    serif;
+  margin: 0 0 0.6em;
+}
+.fjord-story > p:not(.eyebrow, .fjord-sub),
+.fjord-story dd {
+  font:
+    500 clamp(14px, 1.05vw, 17px) / 1.45 DM,
+    Arial,
+    sans-serif;
+  margin: 0.65em 0;
+}
+.fjord-story dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 22px;
+  border-top: 1px solid #fff4d85c;
+  padding-top: 14px;
+  margin: 1em 0;
+}
+.fjord-story dt {
+  font:
+    400 25px/1 Passage,
+    Georgia,
+    serif;
+}
+.fjord-story dd {
+  font-size: 14px;
+  margin: 0.3em 0 0;
+}
+.fjord-product {
+  display: inline-block;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+}
+.fjord-product:focus-visible {
+  box-shadow: inset 0 -1px currentColor;
+}
+.stage:has(.personal-geography[data-region='7']) .signature:focus-visible {
+  color: #ffe2af;
+}
+.stage:has(.personal-geography[data-region='7']) .route a:focus-visible span {
+  opacity: 1;
+}
+.stage:has(.personal-geography[data-region='7']) .route a:focus-visible i {
+  background: #fdd698;
+}
+.chapter-scene:not([inert]) .fjord-layout :is(a, button, select, svg) {
+  pointer-events: auto;
+}
+.specimen {
+  justify-self: end;
+  align-self: center;
+  width: 100%;
+  max-width: 515px;
+  padding: 0 clamp(12px, 1.2vw, 18px) 12px;
+  container-type: inline-size;
+  background: #f6f2e6;
+  color: #293f36;
+  border: 1px solid #b2a884;
+  font:
+    500 14px/1.35 DM,
+    Arial,
+    sans-serif;
+}
+.specimen-modes {
+  display: flex;
+  gap: clamp(14px, 4cqi, 25px);
+  border-bottom: 1px solid #c6c6b6;
+}
+.specimen-modes button {
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.specimen-modes [aria-selected='true'] {
+  color: #783e2d;
+  border-color: #9c5740;
+}
+.specimen :is(a, button, select):focus-visible {
+  outline: 2px solid #8e482f;
+  outline-offset: 2px;
+}
+.atlas-plate {
+  height: calc(44cqi + 142px);
+  padding-top: 12px;
+}
+.specimen figure {
+  margin: 0;
+}
+.specimen h3,
+.country-reading :is(select, output) {
+  font:
+    400 clamp(24px, 6.6cqi, 36px) / 1.07 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.specimen h3,
+.specimen p {
+  margin: 0;
+}
+.editor-plate,
+.relief-plate,
+.data-plate {
+  height: 100%;
+  display: grid;
+  min-width: 0;
+}
+.editor-plate {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.editor-heading p {
+  margin-top: 3px;
+}
+.editor-image {
+  display: grid;
+  min-height: 0;
+  padding: 0;
+  cursor: zoom-in;
+}
+.personal-geography .editor-image img {
+  min-height: 0;
+  object-fit: contain;
+}
+.editor-links {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.print-source,
+.editor-heading p,
+.plate-heading p,
+.relief-scale,
+.print-legend,
+.country-reading label span {
+  font: 500 12px/1.35 DM, Arial, sans-serif;
+}
+.print-source,
+.editor-heading p {
+  color: #505e51;
+}
+.relief-plate {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 5px;
+}
+.personal-geography .terrain-print,
+.world-print {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.relief-ramp {
+  height: 5px;
+  margin: 5px 0 2px;
+  background: linear-gradient(
+    to right,
+    #648276,
+    #91a385 10.71%,
+    #b6b293 28.57%,
+    #a39282 50%,
+    #c5c1b6 73.81%,
+    #f2efe6
+  );
+  border: 1px solid #6e76644d;
+}
+.relief-labels {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.specimen .print-source {
+  font-size: 11px;
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid #c6c6b6;
+}
+.print-source a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.data-plate {
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: 2px;
+}
+.plate-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.world-print path:not(.selected-boundary) {
+  cursor: pointer;
+  stroke: #fff7e5;
+  stroke-width: 0.6;
+}
+.world-print .selected-boundary {
+  stroke: #6f341f;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+.print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 11px;
+}
+.print-legend span {
+  white-space: nowrap;
+}
+.print-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+}
+.country-reading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+}
+.country-reading label {
+  min-width: 0;
+  display: grid;
+}
+.country-reading select {
+  height: 44px;
+  width: 100%;
+  max-width: 16ch;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.country-reading output {
+  white-space: nowrap;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+}
+.country-reading .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .fjord-product:hover {
+    box-shadow: inset 0 -1px currentColor;
+  }
+  .stage:has(.personal-geography[data-region='7']) .signature:hover {
+    color: #ffe2af;
+  }
+  .stage:has(.personal-geography[data-region='7']) .route a:hover i {
+    background: #fdd698;
+  }
+  .specimen-modes button:hover,
+  .print-source a:hover,
+  .country-reading select:hover {
+    color: #783e2d;
+  }
+  .specimen-modes button:hover {
+    border-color: #b38a72;
+  }
+  .world-print path:not(.selected-boundary):hover {
+    stroke: #9c5740;
+    stroke-width: 1.25px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-plate {
+    transition: opacity 160ms ease-out;
+  }
+  @starting-style {
+    .atlas-plate:not([hidden]) {
+      opacity: 0;
+    }
+  }
+}
+@media (orientation: portrait), (max-width: 800px) {
+  .fjord-window {
+    inset: 72px 9% max(108px, 13svh) 6%;
+  }
+  .fjord-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .fjord-story dl {
+    gap: 12px;
+  }
+  .fjord-story h2 {
+    font-size: 64px;
+  }
+  .specimen {
+    max-width: none;
+  }
+}
+@container (max-width: 365px) {
+  .atlas-plate {height:calc(44cqi + 162px)}
+  .plate-heading {column-gap:8px}
+}
+@media (max-width: 360px) {
+  .stage header nav {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .stage header nav .cv {
+    padding: 6px 8px !important;
+  }
+}
+.personal-geography:not([data-region='7']) .fjord-window {
+  pointer-events: none;
+}
+
+/* Only the document scrolls the project reading interval, including on focus. */
+.stage:has(.personal-geography[data-region='7']),
+.personal-geography[data-region='7'] {
+  overflow: clip;
+}

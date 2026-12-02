@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Across the Water · Personal background review</title>
+  <style>
+    * { box-sizing: border-box }
+    html { background: #f2edde; color: #253c32; font: 16px/1.5 system-ui, sans-serif }
+    body { max-width: 74rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 4rem }
+    h1, h2 { font: normal 2rem/1.1 Georgia, serif }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); margin: .55em 0 .22em }
+    h2 { margin: 2rem 0 1rem }
+    a { color: inherit; text-underline-offset: .2em }
+    p { max-width: 64ch }
+    .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.2rem }
+    .settled { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: 1rem }
+    figure { margin: 0 }
+    img, video { display: block; width: 100%; height: auto }
+    figcaption { padding: .35rem 0 .8rem }
+    @media (max-width: 650px) {
+      .settled { grid-template-columns: 1fr }
+      .portrait { max-width: 22rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../../../#lake">← Open Across the Water</a>
+    <h1>A little about me.</h1>
+    <p>The second panel introduces Miguel’s background. A foreground from Albert Edelfelt’s <cite>Boys Playing on the Shore</cite> brings the childhood memory forward within the existing lake.</p>
+    <h2>Desktop and mobile</h2>
+    <div class="settled">
+      <figure><a href="desktop.jpg"><img src="desktop.jpg" alt="The personal introduction above the Finnish lake, with three boys and their toy boats in the lower-right foreground"></a><figcaption>Desktop · 1510 × 822 at 2×</figcaption></figure>
+      <figure class="portrait"><a href="mobile.jpg"><img src="mobile.jpg" alt="Portrait layout of the new second panel"></a><figcaption>Mobile · 390 × 844 at 2×</figcaption></figure>
+    </div>
+    <h2>Before and after</h2>
+    <figure><a href="layout-comparison.jpg"><img loading="lazy" src="layout-comparison.jpg" alt="The old centered copy and small figures compared with the larger shoreline foreground and left-aligned copy"></a><figcaption>Previous and updated composition at matching desktop and mobile sizes</figcaption></figure>
+    <h2>Original exhibit and shoreline detail</h2>
+    <div class="plates">
+      <figure><a href="before.jpg"><img loading="lazy" src="before.jpg" alt="Original lake chapter with the MapSculpt exhibit"></a><figcaption>Original MapSculpt exhibit</figcaption></figure>
+      <figure><a href="shoreline.jpg"><img loading="lazy" src="shoreline.jpg" alt="Close-up of the three boys, rock supports, and toy boat on Edelfelt’s foreground rocks"><figcaption>Settled shoreline detail</figcaption></a></figure>
+    </div>
+    <h2>Forward and reverse</h2>
+    <div class="plates">
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="forward.webm"></video><figcaption><a href="forward.webm">Forest → lake → fells</a></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="desktop.jpg" src="reverse.webm"></video><figcaption><a href="reverse.webm">Fells → lake → forest</a></figcaption></figure>
+    </div>
+    <h2>Transitions and regression checks</h2>
+    <figure><a href="transitions.jpg"><img loading="lazy" src="transitions.jpg" alt="Opening lake, settled lake, departure and passing-pine frames"></a><figcaption>Representative scroll positions</figcaption></figure>
+    <p><a href="comparison.jpg">Matched before-and-after forest, passing pine and fells frames</a> · <a href="verification.json">Verification results</a></p>
+    <h2>Original painting and transparency</h2>
+    <figure><a href="../../edelfelt-layers.jpg"><img loading="lazy" src="../../edelfelt-layers.jpg" alt="The Edelfelt source painting, original figure cutout and the registered foreground on light and dark backgrounds"></a><figcaption>Source and cutout inspection · Finnish National Gallery / Hannu Aaltonen · CC0</figcaption></figure>
+    <p><a href="../../../credits.html#edelfelt">Artwork credits</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+.artwork-attribution {
+  /* Bring changing captions to zero at the chapter boundary. */
+  --artwork-offset: calc(8 * var(--journey-progress, 0) - var(--artwork-stop));
+  --artwork-enter: clamp(0, (0.5 + var(--artwork-offset)) / 0.24, 1);
+  --artwork-exit: clamp(0, (0.5 - var(--artwork-offset)) / 0.24, 1);
+  --artwork-fade: min(var(--artwork-enter), var(--artwork-exit));
+  opacity: calc(var(--artwork-fade) * var(--artwork-fade) * (3 - 2 * var(--artwork-fade)));
+  position: absolute;
+  z-index: 16;
+  right: var(--pad);
+  bottom: calc(var(--footer-bottom) + 6px);
+  width: max-content;
+  --credit-width: calc((100% - 2 * var(--pad)) * 0.67 - 12px);
+  max-width: var(--credit-width);
+  margin: 0;
+  color: #fff7e5;
+  font: 400 11px/1.35 DM, Arial, sans-serif;
+  text-align: right;
+  pointer-events: auto;
+}
+/* The Highlands painting is shared by the fells and globe chapters. */
+.artwork-attribution[data-scene='fells'] {
+  --artwork-fade: var(--artwork-enter);
+}
+.artwork-attribution[data-scene='world'] {
+  --artwork-fade: var(--artwork-exit);
+}
+.artwork-attribution > span {
+  display: block;
+}
+.artwork-attribution > .portrait-pine-credit {
+  opacity: calc(var(--artwork-exit) * var(--artwork-exit) * (3 - 2 * var(--artwork-exit)));
+}
+.artwork-attribution cite {
+  font-style: italic;
+}
+.artwork-attribution a {
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+.artwork-attribution a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.chapter-scene[inert] > .artwork-attribution {
+  visibility: hidden;
+}
+.artwork-attribution:focus-within,
+.artwork-attribution > .portrait-pine-credit:focus-within {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-attribution,
+  .artwork-attribution > .portrait-pine-credit {
+    opacity: 1;
+  }
+}
+@media (min-width: 681px) {
+  .artwork-attribution > .portrait-pine-credit {
+    display: none;
+  }
+}
+@media (min-width: 720px) {
+  .artwork-attribution[data-scene='forest'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    width: min(var(--credit-width), 760px);
+  }
+}
+@media (max-width: 680px) {
+  .artwork-attribution {
+    font-size: clamp(10px, 2.8vw, 11px);
+  }
+  .artwork-attribution > .portrait-pine-credit {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: max-content;
+    max-width: calc((100vw - 2 * var(--pad)) * 0.67 - 12px);
+  }
+}

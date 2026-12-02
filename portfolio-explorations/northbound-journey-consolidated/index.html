@@ -116,6 +116,9 @@
           background-image: url(/geography/funchal/still.webp);
           background-position: 50% 62%;
         }
+        #vokri { background-image: url(/vokri/still.webp); }
+        #vokri .static-screen { width: min(40vw,155px); height:auto; border-radius:12px; }
+        #mapsculpt { background-image: url(/fjord/still.webp); }
         #northward {
           background-color: #e4dcc0;
         }
@@ -133,38 +136,115 @@
             background-image: url(/geography/haminalahti/still-mobile.webp);
           }
         }
+
+        .static-artwork-attribution {
+          justify-self: end;
+          margin: 1.5rem 0 0;
+          font: 400 11px/1.35 system-ui, sans-serif;
+          text-align: right;
+        }
+        .static-artwork-attribution span {
+          display: block;
+        }
+        .static-artwork-attribution a {
+          text-decoration: none;
+        }
+        .static-artwork-attribution a:is(:hover, :focus-visible) {
+          text-decoration: underline;
+        }
+        @media (min-width: 641px) {
+          .static-artwork-attribution .portrait-pine-credit {
+            display: none;
+          }
+        }
       </style>
       <main>
         <section id="forest">
           <h1>Miguel Duarte</h1>
-          <p>Software engineer. From Lisbon. Based in Helsinki.</p>
+          <p>Senior Frontend / Full Stack Engineer. From Lisbon. Based in Helsinki.</p>
           <nav>
-            <a href="#lake">Work</a><a href="#fells">Experience</a
-            ><a href="https://flowcv.com/resume/ufj2gfikvl">CV</a>
+            <a href="#lake">About</a><a href="#fells">Experience</a
+            ><a href="#mapsculpt">Projects</a><a href="https://flowcv.com/resume/ufj2gfikvl">CV</a>
           </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_von_Wright_-_Forest_Landscape_from_Haminalahti_-_A_IV_3987_-_Finnish_National_Gallery.jpg" target="_blank" rel="noopener noreferrer">Forest Landscape from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1880
+            </span>
+            <span>
+              <cite><a href="https://www.finna.fi/Record/muusa.urn%3Auuid%3AAD614C43-925C-4889-847E-F7C6A267150A?lng=en-gb" target="_blank" rel="noopener noreferrer">Autumn Landscape of Lake Pielisjärvi</a></cite>
+              — Eero Järnefelt, 1899
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
         </section>
         <section id="lake">
-          <h2>MapSculpt</h2>
-          <p>My studio for making maps, one region at a time.</p>
-          <nav>
-            <a href="https://mapsculpt.net/">Open MapSculpt</a
-            ><a href="%BASE_URL%maps/mapsculpt-density.webp"
-              >Finland map export</a
-            >
-          </nav>
+          <p>My background</p>
+          <h2>The things that shaped me.</h2>
+          <p>
+            Growing up in Lisbon, I developed an early fascination with
+            geography, technology and the Nordic countries.
+          </p>
+          <p>
+            Some of my favourite childhood memories are of summers spent with
+            my cousins in my grandparents' village in the Douro region of
+            northern Portugal, where my love for nature and colder climates began.
+          </p>
+          <p>
+            In many ways, my love for nature and technology grew alongside
+            each other.
+          </p>
+          <nav><a href="#fells">On to the fells</a></nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
         </section>
         <section id="fells">
-          <h2>Lisbon to Helsinki.</h2>
+          <p>Professional background</p>
+          <h2>From curiosity <em>to a career.</em></h2>
           <p>
-            At Talkdesk I worked on web applications and the Storybook design
-            system. At Savantiq I led frontend development for a B2B product and
-            contributed across its Python backend.
+            Throughout my teens, I experimented with pixel art, web design,
+            photography, animation and music production. My interest in
+            technology and digital creativity eventually led me to study
+            Information Technology at the University of Lisbon.
           </p>
+          <h3>Education</h3>
+          <p>
+            <strong>University of Lisbon</strong> · 2015–2019<br />
+            BSc in Information Technology<br />
+            Minor in Biology and Bioinformatics
+          </p>
+          <p><strong>6+ years</strong> of professional experience</p>
+          <p><strong>2 countries</strong> · Portugal &amp; Finland</p>
+          <h3>Areas of expertise</h3>
+          <p><strong>Frontend Engineering</strong> · React · TypeScript · Next.js</p>
+          <p><strong>Full-Stack Development</strong> · Python · Django · REST APIs</p>
+          <p><strong>UI/UX &amp; Design Systems</strong> · Figma · Storybook</p>
+          <p><strong>Data Visualisation</strong> · Interactive maps · Data-rich interfaces</p>
           <nav>
             <a href="https://flowcv.com/resume/ufj2gfikvl">Read my CV</a
-            ><a href="%BASE_URL%credits.html">Art credits</a
             ><a href="#world">Discover the globe</a>
           </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03063" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+            </span>
+            <span class="portrait-pine-credit">
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+          </p>
         </section>
         <section id="world" class="static-geo">
           <picture
@@ -174,10 +254,18 @@
             <img src="%BASE_URL%geography/static/world.webp" alt=""
           /></picture>
           <div class="inscription">
-            <h2>Two places. One journey.</h2>
-            <p>Born in Lisbon. Based in Helsinki.</p>
-            <a href="#portugal">Towards Lisboa</a>
+            <p>A professional journey</p>
+            <h2>Two places.<br /><em>One journey.</em></h2>
+            <p>My career began in Lisbon and continued in Helsinki.</p>
+            <p><small>38°43′ N — 60°10′ N</small></p>
+            <a href="#portugal">Towards Lisbon</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03063" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+            </span>
+          </p>
         </section>
         <section id="portugal" class="static-geo">
           <picture
@@ -187,13 +275,37 @@
             <img src="%BASE_URL%geography/static/lisboa.webp" alt=""
           /></picture>
           <div class="inscription">
-            <h2>Lisboa.</h2>
+            <p>Portugal · 38°43′ N, 9°08′ W</p>
+            <h2>Lisbon.</h2>
+            <h3>Talkdesk</h3>
+            <p>Frontend Engineer</p>
+            <p><time datetime="2019-10">October 2019</time> – <time datetime="2023-03">March 2023</time></p>
             <p>
-              At Talkdesk, from October 2019 to March 2023, I helped build our
-              shared Storybook design system and modernised React interfaces.
+              I began my professional career at Talkdesk, developing web
+              applications and building reusable React components for our shared
+              Storybook design system.
+            </p>
+            <p>
+              As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
+              frontend infrastructure, rebuild legacy components and reduce
+              technical debt. I also contributed to the adoption of Next.js and
+              Redux Toolkit, helping establish a more scalable and maintainable
+              frontend architecture.
+            </p>
+            <p>
+              Beyond architectural improvements, I led initiatives in resource
+              filtering, UI/UX and SEO, with a focus on improving usability and
+              performance. Automated testing and clean code practices were an
+              integral part of my work.
             </p>
             <a href="#northward">Follow the route</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.03396" target="_blank" rel="noopener noreferrer">View of Funchal, Madeira</a></cite>
+              — Johan Fredrik Eckersberg, 1854
+            </span>
+          </p>
         </section>
         <section id="northward" class="static-geo">
           <picture
@@ -220,13 +332,65 @@
           /></picture>
           <div class="inscription">
             <h2>A new home.</h2>
+            <h3>Digipool</h3>
+            <p>WEB DEVELOPER &amp; UI/UX DESIGNER</p>
+            <p><time datetime="2023-07">July</time> – <time datetime="2023-08">August 2023</time></p>
             <p>
-              At Digipool I built a Finnish telecom comparison tool. At Savantiq
-              I led frontend development on a B2B product and worked on its
-              Python and Django backend.
+              Designed and developed a web tool for comparing packages from
+              Finnish telecommunications providers as a single project under
+              a zero-hour consultancy contract.
             </p>
-            <a href="#forest">Return to forest</a>
+            <h3>Savantiq</h3>
+            <p>Frontend / Full-Stack Developer</p>
+            <p><time datetime="2023-09">September 2023</time> – <time datetime="2026-06">June 2026</time></p>
+            <p>
+              I joined Savantiq as its fourth employee, taking ownership of
+              frontend development for an early-stage B2B product built with
+              React, TypeScript and Next.js, while working across both product
+              and engineering.
+            </p>
+            <p>
+              Before a dedicated designer was hired, I was the primary
+              contributor to UI/UX, shaping product designs while developing
+              complex workflows, reusable components and data-driven
+              interfaces.
+            </p>
+            <p>
+              My responsibilities extended beyond the frontend, contributing
+              to backend development with Python and Django REST Framework,
+              API integrations, automated testing and CI/CD. I also used
+              Codex for agentic development, including feature implementation,
+              refactoring, testing and code review.
+            </p>
+            <a href="#mapsculpt">Across the Fjord</a>
           </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.kansallisgalleria.fi/en/object/392139" target="_blank" rel="noopener noreferrer">View from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1853
+            </span>
+          </p>
+        </section>
+        <section id="mapsculpt" class="static-geo">
+          <div class="inscription">
+            <p>Personal projects</p>
+            <h2>MapSculpt.</h2>
+            <p><em>Create, explore and share maps.</em></p>
+            <p>I independently design, develop and maintain MapSculpt, a browser-based platform for custom cartography and geographical data visualisation.</p>
+            <p>Create and publish interactive maps, explore statistical indicators, colour terrain by elevation or export a map as PNG, JPEG, WebP, PDF or PowerPoint.</p>
+            <p><a href="https://mapsculpt.net/">Visit MapSculpt</a> · <a href="%BASE_URL%fjord/nordic-regions.webp">Nordic Regions editor screenshot</a> · <a href="%BASE_URL%fjord/swiss-relief.webp">Swiss elevation map</a> · <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">GDP per capita, World Bank</a></p>
+            <a href="#vokri">A Common Language</a>
+          </div>
+          <p class="static-artwork-attribution"><span><cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108">Balestrand</a></cite> — Hans Gude, 1848 · <a href="%BASE_URL%credits.html#balestrand">Photo credit</a></span></p>
+        </section>
+        <section id="vokri" class="static-geo">
+          <div class="inscription"><p>Personal projects</p><h2>Vokri.</h2><p><em>A little progress every day.</em></p>
+            <p>I built Vokri to support my own studies of Finnish and Swedish. It combines structured lessons, vocabulary practice, spaced repetition and grammar references in an offline-first mobile application.</p>
+            <p>Designed and developed independently, Vokri brings together my interest in languages, mobile development and thoughtful digital experiences.</p>
+            <a href="%BASE_URL%vokri/screens/home.webp"><img class="static-screen" src="%BASE_URL%vokri/screens/home-small.webp" loading="lazy" alt="Vokri Home design with daily learning goals"></a>
+            <p><a href="%BASE_URL%vokri/screens/course.webp">Finnish course design</a> · <a href="%BASE_URL%vokri/screens/history.webp">Learning-time design</a> · <a href="https://www.figma.com/design/vJPxcNnHyCOAp57MBh46O7/Finnish-Learning-App?node-id=511-1293">Vokri designs in Figma</a></p>
+            <a href="#forest">Return to forest</a></div>
+          <p class="static-artwork-attribution"><cite><a href="https://www.kansallisgalleria.fi/en/object/389906">The Fighting Capercaillies</a></cite> — Ferdinand von Wright, 1886</p>
         </section>
       </main>
     </noscript>

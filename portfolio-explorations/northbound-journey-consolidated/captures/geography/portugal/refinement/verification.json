@@ -1,0 +1,156 @@
+{
+  "base": "cb74e57",
+  "sourcePigment": "All RGB underneath non-zero alpha in garden.png matches the verified original reproduction.",
+  "settledMap": {
+    "1440": {
+      "mainlandHeight": 354.66894309277734,
+      "maxApertureRadius": 0.8612651551584811,
+      "lisboa": {
+        "x": 1016.1943712036364,
+        "y": 337.7576569542774,
+        "visible": true
+      },
+      "mapBounds": [
+        919.8,
+        40.5,
+        1225.8,
+        517.5
+      ],
+      "renderer": "webgl",
+      "maxOverlappingAlpha": {
+        "garden": 0,
+        "content": 0
+      }
+    },
+    "1280": {
+      "mainlandHeight": 315.26128274913526,
+      "maxApertureRadius": 0.8612651551584805,
+      "lisboa": {
+        "x": 903.2838855143435,
+        "y": 300.2290284038021,
+        "visible": true
+      },
+      "mapBounds": [
+        817.6,
+        36,
+        1089.6,
+        460
+      ],
+      "renderer": "webgl",
+      "maxOverlappingAlpha": {
+        "garden": 0,
+        "content": 0
+      }
+    },
+    "390": {
+      "mainlandHeight": 314.3656541049619,
+      "maxApertureRadius": 0.8649012782810408,
+      "lisboa": {
+        "x": 197.47682902140502,
+        "y": 297.78065048220043,
+        "visible": true
+      },
+      "mapBounds": [
+        118.94999999999999,
+        22.039999999999935,
+        376.35,
+        469.36
+      ],
+      "renderer": "webgl",
+      "maxOverlappingAlpha": {
+        "garden": 0,
+        "content": 0
+      }
+    },
+    "320": {
+      "mainlandHeight": 257.94104952201997,
+      "maxApertureRadius": 0.857863286515825,
+      "lisboa": {
+        "x": 162.03226996628104,
+        "y": 244.33284142129264,
+        "visible": true
+      },
+      "mapBounds": [
+        97.6,
+        14.399999999999977,
+        308.79999999999995,
+        388.8
+      ],
+      "renderer": "webgl",
+      "maxOverlappingAlpha": {
+        "garden": 0,
+        "content": 0
+      }
+    }
+  },
+  "otherChapterPixelComparisons": {
+    "1440": {
+      "before-world": "pixel-identical",
+      "world": "pixel-identical",
+      "europe": "pixel-identical",
+      "finland": "pixel-identical"
+    },
+    "390": {
+      "before-world": "pixel-identical",
+      "world": "pixel-identical",
+      "europe": "pixel-identical",
+      "finland": "pixel-identical"
+    }
+  },
+  "forwardReverse": {
+    "1440": {
+      "zoom-35": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "zoom-60": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "zoom-85": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "lisboa": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "widen-25": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "widen-55": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      }
+    },
+    "390": {
+      "zoom-35": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "zoom-60": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "zoom-85": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "lisboa": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "widen-25": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      },
+      "widen-55": {
+        "differenceBounds": null,
+        "maximumChannelDelta": 0
+      }
+    }
+  },
+  "matchedScrollState": "Camera center, aperture, flattening and terrace transforms match in both directions at every sampled position.",
+  "browserChecks": "Chromium and WebKit at 1440\u00d7900, 1280\u00d7800, 390\u00d7844, 320\u00d7740 and 844\u00d7390. Build, projection, keyboard navigation, reduced motion and artwork loading, plus no-JavaScript map decoding in the compiled preview."
+}
