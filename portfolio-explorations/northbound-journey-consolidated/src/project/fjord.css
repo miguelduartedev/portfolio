@@ -154,11 +154,10 @@
 .specimen figure {
   margin: 0;
 }
-.specimen h3,
 .country-reading :is(select, output) {
   font:
-    400 clamp(24px, 6.6cqi, 36px) / 1.07 Passage,
-    Georgia,
+    600 clamp(17px, 4cqi, 21px) / 1.2 DM,
+    Arial,
     serif;
   letter-spacing: -0.02em;
 }
@@ -174,11 +173,22 @@
   min-width: 0;
 }
 .editor-plate {
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 8px;
 }
-.editor-heading p {
-  margin-top: 3px;
+.atlas-plate:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.specimen .feature-heading h3 {
+  font: 600 clamp(19px, 5cqi, 25px)/1.16 DM, Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+.specimen .feature-heading p {
+  margin-top: 4px;
+  color: #505e51;
+  font: 400 13px/1.35 DM, Arial, sans-serif;
 }
 .editor-image {
   display: grid;
@@ -197,15 +207,12 @@
   align-items: baseline;
 }
 .print-source,
-.editor-heading p,
-.plate-heading p,
 .relief-scale,
 .print-legend,
 .country-reading label span {
   font: 500 12px/1.35 DM, Arial, sans-serif;
 }
-.print-source,
-.editor-heading p {
+.print-source {
   color: #505e51;
 }
 html[data-editor-lightbox-open] {
@@ -265,7 +272,7 @@ html[data-editor-lightbox-open] {
   outline-offset: -2px;
 }
 .relief-plate {
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 5px;
 }
 .personal-geography .terrain-print,
@@ -305,14 +312,8 @@ html[data-editor-lightbox-open] {
   text-underline-offset: 2px;
 }
 .data-plate {
-  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
   gap: 2px;
-}
-.plate-heading {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 2px 12px;
 }
 .world-print path:not(.selected-boundary) {
   cursor: pointer;
@@ -433,7 +434,7 @@ html[data-editor-lightbox-open] {
 }
 @container (max-width: 365px) {
   .atlas-plate {height:calc(44cqi + 162px)}
-  .plate-heading {column-gap:8px}
+  .feature-heading {min-height: 61px}
 }
 @media (max-width: 360px) {
   .stage header nav {
