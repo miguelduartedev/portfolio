@@ -43,8 +43,8 @@ export function createCpuPlate(canvas: HTMLCanvasElement) {
       const coveragePlate = plates[tile + 2]
       const extent = coverageTiles[tile]
       const regional = c.lisbon + c.finland
-      const maskX = c.maskX * factor
-      const maskY = c.maskY * factor
+      const maskX = c.maskX * c.contextScale * factor
+      const maskY = c.maskY * c.contextScale * factor
       const lowX = Math.max(0, Math.floor(sx - rad * limit)),
         highX = Math.min(width, Math.ceil(sx + rad * limit))
       for (

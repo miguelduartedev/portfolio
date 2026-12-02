@@ -193,7 +193,7 @@ export class GeographicInk {
     const finlandFocus = ease(5.42, 5.94, c.p)
     const finlandNames = c.w < c.h
       ? ['F I N L A N D', 'BALTIC SEA']
-      : ['F I N L A N D', 'Estonia']
+      : ['F I N L A N D']
     for (const [lon, lat, label, ocean] of names) {
       if (
         c.w < 580 &&

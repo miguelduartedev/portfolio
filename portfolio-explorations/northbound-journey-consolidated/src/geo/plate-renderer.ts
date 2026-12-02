@@ -39,7 +39,7 @@ void main(){ gl_Position=vec4(aPosition,0.,1.); }
 const fragment = `
 precision highp float;
 uniform vec2 uViewport, uCenter, uOrigin, uMaskRadius;
-uniform float uScale,uFlat,uDpr,uPlate,uRegional;
+uniform float uScale,uFlat,uDpr,uPlate,uRegional,uContextScale;
 uniform vec4 uCoverageExtent;
 uniform sampler2D uWorld,uEurope,uRadial,uCoverage;
 const float PI=3.141592653589793;
@@ -104,7 +104,7 @@ void main() {
     float land=coverage.r;
     float grain=(dot(relief,vec3(.25,.55,.20))-.72)*${regionalStyle.relief};
     vec3 fill=mix(vec3(${regionalStyle.water}),vec3(${regionalStyle.land})+grain,land);
-    float radius=length(mask);
+    float radius=length(mask)/uContextScale;
     float wash=mix(${regionalStyle.waterOpacity},${regionalStyle.landOpacity},land)*(1.-smoothstep(${regionalStyle.washPerimeter},1.,radius));
     float ink=max(grid*${regionalStyle.gridOpacity},coverage.g*${regionalStyle.shoreOpacity})*(1.-smoothstep(${regionalStyle.inkPerimeter},1.,radius));
     vec4 print=vec4(fill*wash*(1.-ink)+vec3(${regionalStyle.ink})*ink,wash*(1.-ink)+ink);
@@ -166,6 +166,7 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       'uEurope',
       'uRadial',
       'uRegional',
+      'uContextScale',
       'uCoverage',
       'uCoverageExtent',
     ].map((key) => [key, gl.getUniformLocation(program, key)]),
@@ -257,6 +258,7 @@ export function createGlPlate(canvas: HTMLCanvasElement) {
       gl.uniform1i(uniforms.uCoverage, textureSlots[tile + 2])
       gl.uniform4f(uniforms.uCoverageExtent, west, north, width, -height)
       gl.uniform1f(uniforms.uRegional, c.lisbon + c.finland)
+      gl.uniform1f(uniforms.uContextScale, c.contextScale)
       // Avoid running the inverse-projection shader over invisible landscape.
       const hemisphere = c.scale * (1 + (Math.SQRT2 - 1) * c.flatten)
       const rx = Math.min(hemisphere, c.maskX) + 1

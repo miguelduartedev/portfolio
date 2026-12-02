@@ -28,7 +28,7 @@ export function camera(
   const finland = portrait
     ? Math.min(h * 2.18, w * 2.54)
     : h * mix(1.75, 1.44, narrowLandscape)
-  const finlandX = portrait ? 0.30 : mix(0.558, 0.548, narrowLandscape)
+  const finlandX = portrait ? 0.30 : mix(0.532, 0.524, narrowLandscape)
   const finlandY = portrait ? 0.285 : mix(0.245, 0.29, 1 - ease(390, 600, h))
   const target = -8.1
   // Choose the shortest arc for a globe released at any longitude.
@@ -74,6 +74,7 @@ export function camera(
       h * 0.9,
       h * (portrait ? 0.25 : 0.262),
     ),
+    contextScale: mix(1, 0.85, north),
     lon: regional(start, target, 7.5, 26.1) * radians,
     lat: regional(latitude, 39.58, 50.2, 64.5) * radians,
     focus: unfold * (1 - widen),
