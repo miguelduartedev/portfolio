@@ -3,6 +3,7 @@ import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
 import { ChapterScene } from './ArtworkAttribution'
+import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
@@ -12,15 +13,6 @@ import './background-chapter.css'
 
 const PersonalGeography = lazy(() => import('./PersonalGeography'))
 export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
-const stops = [
-  'forest',
-  'lake',
-  'fells',
-  'world',
-  'portugal',
-  'northward',
-  'finland',
-]
 const names = [
   'Into the North',
   'Across the Water',
@@ -72,7 +64,6 @@ export function position(el: HTMLElement, p: number, still = false) {
 export default function Journey() {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const lisbonReadingEnd = useRef<HTMLSpanElement>(null)
   const [current, setCurrent] = useState(0)
   const [geoProgress, setGeoProgress] = useState<number | null>(null)
   const [reduced, setReduced] = useState(
@@ -84,11 +75,6 @@ export default function Journey() {
   )
   const skipOpening = opening.phase === 'loading' ? opening.skip : undefined
 
-  useLayoutEffect(() => {
-    const chapter = window.location.hash.slice(1)
-    if (stops.includes(chapter))
-      document.getElementById(chapter)?.scrollIntoView()
-  }, [])
   useLayoutEffect(() => {
     const q = matchMedia('(prefers-reduced-motion: reduce)')
     const change = () => setReduced(q.matches)
@@ -111,89 +97,92 @@ export default function Journey() {
     const anchors = Array.from(
       track.current!.querySelectorAll<HTMLElement>('.destination'),
     )
-    let offsets: number[] = []
-    let careerReadingDistance = 0
-    let readingEnd = 0
-    let finlandReadingDistance = 0
+    let timeline: Timeline | undefined
+    let roadTop = 0
+    let needsMeasure = true
+    let previousProgress: number | undefined
+    let previousScenery: number | undefined
     const shell = stage.current!
     const road = track.current!
     const career = shell.querySelector<HTMLElement>('.career-layout')!
     const careerWindow = career.parentElement!
     const measure = () => {
-      const previousTop = -road.getBoundingClientRect().top
-      const currentAnchor = anchors.find(
-        (anchor) =>
-          anchor.id === location.hash.slice(1) &&
-          Math.abs(anchor.offsetTop - previousTop) < 2,
-      )
-      careerReadingDistance = Math.max(
-        0,
-        career.offsetHeight - careerWindow.clientHeight,
-      )
-      road.style.setProperty('--career-reading-distance', careerReadingDistance + 'px')
-      offsets = anchors.map((anchor) => anchor.offsetTop)
-      if (currentAnchor && Math.abs(currentAnchor.offsetTop - previousTop) > 1)
-        currentAnchor.scrollIntoView({ behavior: 'instant' })
-      readingEnd = lisbonReadingEnd.current!.offsetTop
-      finlandReadingDistance =
-        track.current!.clientHeight - shell.clientHeight - offsets[6]
-      const lisbon = camera(shell.clientWidth, shell.clientHeight, 4, 0, 0)
-      const finland = camera(shell.clientWidth, shell.clientHeight, 6, 0, 0)
+      const currentY = window.scrollY
+      roadTop = road.getBoundingClientRect().top + currentY
+      const previousOffset = currentY - roadTop
+      const previousPosition = timeline && locate(timeline, previousOffset)
+      const width = shell.clientWidth
+      const height = shell.getBoundingClientRect().height
+      const styles = getComputedStyle(road)
+      const next = createTimeline(height, {
+        fells: Math.max(0, career.offsetHeight - careerWindow.clientHeight),
+        portugal: parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
+        finland: parseFloat(styles.getPropertyValue('--finland-reading-distance')),
+      })
+      road.style.setProperty('--road-height', next.scrollLength + height + 'px')
+      anchors.forEach((anchor, index) => {
+        anchor.style.top = next.windows[index].anchor + 'px'
+      })
+      const lisbon = camera(width, height, 4, 0, 0)
+      const finland = camera(width, height, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
       shell.style.setProperty('--finland-map-bottom', finland.y + finland.maskY + 'px')
+
+      if (previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
+        const offset = offsetAt(next, previousPosition)
+        if (Math.abs(offset - previousOffset) > 1) {
+          window.scrollTo({ top: roadTop + offset, behavior: 'instant' })
+        }
+      }
+      return next
     }
-    measure()
     const update = () => {
       frame = 0
-      const offset = Math.max(0, -road.getBoundingClientRect().top)
-      let segment = 2
-      while (segment < stops.length - 2 && offset > offsets[segment + 1])
-        segment++
-      const careerEnd = offsets[2] + careerReadingDistance
-      const segmentStart =
-        segment === 2 ? careerEnd : segment === 4 ? readingEnd : offsets[segment]
-      // Reading intervals hold the settled camera while the text moves.
-      // Preserve the approved 320svh timeline before entering the unequal atlas legs.
-      const p =
-        offset <= offsets[2]
-          ? (2 * offset) / offsets[2]
-          : Math.min(
-              6,
-              segment +
-                Math.max(0, offset - segmentStart) /
-                  (offsets[segment + 1] - segmentStart),
-            )
+      if (needsMeasure || !timeline) {
+        timeline = measure()
+        needsMeasure = false
+      }
+      const offset = window.scrollY - roadTop
+      const { progress: p } = locate(timeline, offset)
       const index = Math.round(p)
       const shown = reduced ? index : p
-      position(shell, Math.min(2, shown), reduced)
-      shell.dataset.geography = String(shown > 2)
-      shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
-      shell.style.setProperty('--journey-progress', String(p / 6))
+      const scenery = Math.min(2, shown)
+      if (scenery !== previousScenery) {
+        position(shell, scenery, reduced)
+        previousScenery = scenery
+      }
+      if (p !== previousProgress) {
+        previousProgress = p
+        shell.dataset.geography = String(shown > 2)
+        shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
+        shell.style.setProperty('--journey-progress', String(p / 6))
+        setGeoProgress((previous) =>
+          p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
+        )
+        setCurrent(index)
+      }
+      const [, fellsRestEnd, fellsReadingEnd] = timeline.windows[2].boundaries
+      const [, lisbonRestEnd, lisbonReadingEnd] = timeline.windows[4].boundaries
+      const [, finlandRestEnd, finlandReadingEnd] = timeline.windows[6].boundaries
       shell.style.setProperty(
         '--career-reading',
-        String(Math.max(0, Math.min(careerReadingDistance, offset - offsets[2]))),
+        String(Math.max(0, Math.min(fellsReadingEnd - fellsRestEnd, offset - fellsRestEnd))),
       )
       shell.style.setProperty(
         '--lisbon-reading',
-        String(readingProgress(offset, offsets[4], readingEnd - offsets[4])),
+        String(readingProgress(offset, lisbonRestEnd, lisbonReadingEnd - lisbonRestEnd)),
       )
       shell.style.setProperty(
         '--finland-reading',
-        String(readingProgress(offset, offsets[6], finlandReadingDistance)),
+        String(readingProgress(offset, finlandRestEnd, finlandReadingEnd - finlandRestEnd)),
       )
-      setGeoProgress((previous) =>
-        p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
-      )
-      setCurrent(index)
-      shell.dataset.sleep = String(
-        document.hidden || reduced || p >= 1.91,
-      )
+      shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
     const resize = () => {
-      measure()
+      needsMeasure = true
       request()
     }
     update()
@@ -202,13 +191,13 @@ export default function Journey() {
     readingObserver.observe(careerWindow)
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', resize)
-    document.addEventListener('visibilitychange', update)
+    document.addEventListener('visibilitychange', request)
     return () => {
       cancelAnimationFrame(frame)
       readingObserver.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', update)
+      document.removeEventListener('visibilitychange', request)
     }
   }, [reduced])
   return (
@@ -216,19 +205,14 @@ export default function Journey() {
       <a className="skip" href="#lake">
         Skip to about me
       </a>
-      {stops.map((id, i) => (
+      {stops.map((id) => (
         <span
           key={id}
           id={id}
           tabIndex={-1}
-          className={'destination stop-' + i}
+          className="destination"
         />
       ))}
-      <span
-        className="lisbon-reading-end"
-        ref={lisbonReadingEnd}
-        aria-hidden="true"
-      />
       <div className="stage" ref={stage} data-entry={opening.phase}>
         <Lake memoryVisible={current === 1} />
         <div className="wash" />

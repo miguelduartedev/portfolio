@@ -16,7 +16,7 @@ Open [the development server](http://127.0.0.1:4352/journey-consolidated/). For 
 
 ## Scroll and geography
 
-The sticky stage reads the absolute offsets of seven native chapter anchors. The forest, lake and fells still occupy the original 320svh of scroll. Their existing position function stops at 2. Subsequent legs have their own lengths of 160, 200, 220 and 180svh. Reduced motion selects the nearest resting composition. The chapter rail, onward link and progress line span the entire journey.
+The sticky stage maps native scroll onto a measured timeline. Each chapter holds its settled composition over a viewport-relative interval, followed by any responsive reading distance and then its outgoing transition. The original transition distances are 160, 160, 160, 200, 220 and 180svh. Native chapter anchors land inside the resting intervals, and the final chapter holds again after its reading interval. Reduced motion selects the nearest settled composition.
 
 The geographic bundle loads as the visitor approaches the fells. A single projected surface carries the orthographic globe into a flat regional map. The globe captures its actual orientation when scroll takes over, including after a drag. Labels, boundaries, Helsinki, Lisboa and the great-circle route use the same camera. The two relief textures come from Living Atlas. Terrain shading has its own raster budget, while lettering is rendered independently. [Projection, interaction and sources](docs/geography.md)
 

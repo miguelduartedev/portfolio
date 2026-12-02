@@ -1,0 +1,54 @@
+const chapters = [
+  { id: 'forest', rest: 0.22, transition: 1.6 },
+  { id: 'lake', rest: 0.35, transition: 1.6 },
+  { id: 'fells', rest: 0.35, transition: 1.6 },
+  { id: 'world', rest: 0.30, transition: 2 },
+  { id: 'portugal', rest: 0.40, transition: 2.2 },
+  { id: 'northward', rest: 0.20, transition: 1.8 },
+  { id: 'finland', rest: 0.27, transition: 0 },
+] as const
+
+const finalRest = 0.18
+export const stops = chapters.map(({ id }) => id)
+
+type Stop = (typeof stops)[number]
+type ReadingDistances = Partial<Record<Stop, number>>
+
+export function createTimeline(height: number, reading: ReadingDistances) {
+  let offset = 0
+  const windows = chapters.map(({ id, rest, transition }, index) => {
+    const start = offset
+    const restEnd = start + rest * height
+    const readingEnd = restEnd + (reading[id] ?? 0)
+    const end = readingEnd + (transition || finalRest) * height
+    offset = end
+    return {
+      // The four boundaries enclose rest, reading and travel (final rest in Finland).
+      boundaries: [start, restEnd, readingEnd, end] as const,
+      anchor: index === 0 ? 0 : (start + restEnd) / 2,
+    }
+  })
+  return { windows, scrollLength: offset }
+}
+
+export type Timeline = ReturnType<typeof createTimeline>
+
+export function locate(timeline: Timeline, offset: number) {
+  const { windows, scrollLength } = timeline
+  const y = Math.max(0, Math.min(scrollLength, offset))
+  let chapter = 0
+  while (chapter < windows.length - 1 && y >= windows[chapter].boundaries[3]) {
+    chapter++
+  }
+  const boundaries = windows[chapter].boundaries
+  const phase = y < boundaries[1] ? 0 : y < boundaries[2] ? 1 : 2
+  const fraction = (y - boundaries[phase]) / (boundaries[phase + 1] - boundaries[phase])
+  const progress = chapter + (phase === 2 && chapter < windows.length - 1 ? fraction : 0)
+  return { chapter, phase, fraction, progress }
+}
+
+export function offsetAt(timeline: Timeline, position: ReturnType<typeof locate>) {
+  const { chapter, phase, fraction } = position
+  const bounds = timeline.windows[chapter].boundaries
+  return bounds[phase] + (bounds[phase + 1] - bounds[phase]) * fraction
+}

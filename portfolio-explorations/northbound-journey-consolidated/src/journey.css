@@ -58,23 +58,13 @@ strong {
 }
 .road {
   position: relative;
-  height: 420vh;
-  height: 420svh;
+  height: var(--road-height, 100svh);
 }
 .destination {
   position: absolute;
   left: 0;
   width: 1px;
   height: 1px;
-}
-.stop-0 {
-  top: 0;
-}
-.stop-1 {
-  top: 160svh;
-}
-.stop-2 {
-  top: 320svh;
 }
 .stage {
   height: 100vh;
