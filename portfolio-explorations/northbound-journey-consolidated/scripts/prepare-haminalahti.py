@@ -65,68 +65,142 @@ def plate_underlap(rgb, boundary, depth):
     return Image.fromarray(np.asarray(rgb)[source_rows, np.arange(width)])
 
 
+def ramp(start, end, value):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def separate_pine(original):
+    """Separate the foreground pine from its own sky, shore and woodland."""
+    size = original.size
+    scale = size[0] / 900
+    rgb = np.asarray(original, dtype=np.float32)
+    rows = np.arange(size[1])[:, None] / scale
+    cols = np.arange(size[0])[None, :] / scale
+    canopy = [
+        (543,254),(542,220),(552,205),(552,186),(548,180),(554,164),(577,155),
+        (585,149),(572,149),(573,127),(588,121),(595,115),(586,115),(585,95),
+        (594,85),(624,80),(645,87),(672,88),(685,99),(699,112),(702,144),
+        (698,151),(715,158),(723,180),(716,192),(726,207),(743,209),(754,222),
+        (749,239),(733,242),(721,243),(711,249),(716,256),(726,259),(734,265),
+        (740,271),(744,283),(736,293),(737,301),(746,307),(743,318),(739,327),
+        (736,337),(727,340),(719,336),(716,331),(707,328),(695,322),(687,319),
+        (675,324),(669,320),(659,317),(651,325),(645,343),(634,351),(619,351),
+        (612,342),(606,337),(607,329),(600,323),(590,325),(578,326),(577,321),
+        (583,313),(588,306),(587,298),(590,291),(582,287),(578,296),(569,294),
+        (559,291),(553,282),(553,271),(564,262),(569,258),(563,260),(556,256),
+        (560,246),(554,250),
+    ]
+    edges = np.asarray(mask(size, canopy, .65), dtype=np.float32) / 255
+    # Compare against nearby open sky above the traced distant ridge. In the
+    # foreground boughs below it, use warm pigment to retain individual needles
+    # and branches without picking up the blue-grey shoreline through the gaps.
+    west = np.median(rgb[:, round(514 * scale):round(539 * scale), 2], axis=1)
+    sky_blue = west[:, None] - np.clip((cols - 535) * .087, 0, 19)
+    red, green, blue = rgb.transpose(2, 0, 1)
+    sky_key = ramp(7.5, 46, sky_blue - blue) * ramp(-7, 8, green - blue)
+    warm_key = (
+        ramp(5.5, 18, .42 * red + .58 * green - blue)
+        * (1 - ramp(97, 122, blue))
+    )
+    ridge = np.interp(cols, [550, 595, 650, 735, 750], [306, 305, 301, 299, 298])
+    ground = ramp(-3, 5, rows - ridge)
+    veil = edges * ((1 - ground) * sky_key + ground * warm_key)
+    trunk = [
+        (629,320),(635,316),(646,322),(650,331),(646,343),(645,362),(644,390),
+        (643,414),(642,442),(642,469),(643,495),(645,508),(649,515),(654,519),
+        (637,522),(620,522),(608,525),(602,524),(615,518),(620,511),(623,495),
+        (624,472),(626,445),(626,416),(627,389),(627,362),(629,340),
+    ]
+    bark = np.asarray(mask(size, trunk, .48), dtype=np.float32) / 255
+    alpha = np.maximum(veil, bark)
+
+    # Rebuild the exposed paint from the nearest clear samples along each row.
+    # Work horizontally so sky, shoreline and water retain their elevations.
+    # The patch follows the actual coverage, never the outer tracing polygon.
+    replacement = rgb.copy()
+    columns = np.arange(size[0])
+    for y in range(round(79 * scale), round(528 * scale)):
+        hidden = alpha[y] > .02
+        if not hidden.any():
+            continue
+        clear = ~hidden
+        for channel in range(3):
+            replacement[y, hidden, channel] = np.interp(
+                columns[hidden], columns[clear], rgb[y, clear, channel],
+            )
+    # Smooth interpolation endpoints to avoid thin colour streaks. Borrow
+    # the brush and canvas texture from undisturbed paint at the same height.
+    soft = Image.fromarray(np.uint8(replacement)).filter(ImageFilter.GaussianBlur(1.3 * scale))
+    grain = rgb - np.asarray(original.filter(ImageFilter.GaussianBlur(2.0 * scale)), dtype=np.float32)
+    sample_x = np.round((494 + 16 * np.cos(cols.ravel() / 14)) * scale).astype(int)
+    replacement = np.asarray(soft, dtype=np.float32)
+    # Constrain the row repair to open-sky colours where a neighbouring tree
+    # sits right against the mask. The lower shore keeps its own source samples.
+    sky_left = np.median(rgb[:, round(516 * scale):round(542 * scale)], axis=1)
+    sky_shift = np.array([
+        np.interp(rows.ravel(), [85, 145, 200, 245, 285, 303], values)
+        for values in (
+            [-8, -16, -5, -31, -27, -22],
+            [-7, -13, -7, -28, -25, -25],
+            [-4, -12, -9, -23, -20, -16],
+        )
+    ]).T
+    sky = sky_left[:, None, :] + np.clip((cols - 528) / 220, 0, 1)[:, :, None] * sky_shift[:, None, :]
+    sky_limit = (1 - ground)[:, :, None]
+    replacement += sky_limit * np.clip(sky - 9 - replacement, 0, 255)
+    replacement += .75 * grain[:, sample_x]
+    a = alpha[:, :, None]
+    repair = ramp(.01, .12 + .16 * ground[:, :, None], a) * (replacement - rgb)
+
+    # Unmix the old background colour out of the fractional edge pixels.
+    # Keep the decomposition in gamut so the registered layers recombine to
+    # the museum colours, including transparent branch gaps.
+    carry = repair * (1 - a) / np.maximum(a, 1 / 255)
+    room = np.where(carry > 0, rgb, 255 - rgb)
+    safe = np.minimum(1, np.min(room / np.maximum(np.abs(carry), .01), axis=2, keepdims=True))
+    background = np.clip(rgb + repair * safe, 0, 255)
+    # Transfer isolated dark needle remnants out of the clear sky plate.
+    # Only small dark deviations inside the canopy search area qualify.
+    top, bottom = round(79 * scale), round(309 * scale)
+    left, right = round(540 * scale), round(755 * scale)
+    crown_box = np.s_[top:bottom, left:right]
+    sky_patch = background[crown_box]
+    median = np.asarray(
+        Image.fromarray(np.uint8(sky_patch)).filter(ImageFilter.MedianFilter(9)),
+        dtype=np.float32,
+    )
+    deviation = (median - sky_patch).mean(axis=2)
+    specks = edges[crown_box] * (1 - ground[crown_box]) * ramp(3, 10, deviation)
+    background[crown_box] += (median - sky_patch) * specks[:, :, None]
+    difference = background - rgb
+    # Reserve enough alpha to carry any transferred pigment in gamut.
+    minimum_alpha = np.max(
+        np.where(
+            difference > 0,
+            difference / np.maximum(background, 1),
+            -difference / np.maximum(255 - background, 1),
+        ),
+        axis=2,
+    )
+    alpha = np.maximum(alpha, minimum_alpha)
+    a = alpha[:, :, None]
+    foreground = rgb - difference * (1 - a) / np.maximum(a, 1 / 255)
+    return (
+        alpha_image(
+            Image.fromarray(np.uint8(np.round(np.clip(foreground, 0, 255)))),
+            Image.fromarray(np.uint8(np.round(alpha * 255))),
+        ),
+        Image.fromarray(np.uint8(np.round(background))),
+    )
+
+
 def render(source):
     raw = Image.open(source)
     profile = ImageCms.ImageCmsProfile(io.BytesIO(raw.info["icc_profile"]))
     original = ImageCms.profileToProfile(raw, profile, ImageCms.createProfile("sRGB"), outputMode="RGB")
     size = original.size
-    # Colour-key only the crown against the daylight sky. The trunk against woods
-    # requires a hand-traced outline to exclude branches and water behind it.
-    crown_outline = [(547,254),(546,222),(555,207),(555,188),(552,180),(557,165),(578,157),
-                     (588,148),(575,147),(576,129),(590,123),(599,114),(589,114),(588,97),
-                     (596,87),(625,82),(644,89),(671,90),(682,101),(696,113),(699,144),
-                     (695,151),(712,159),(720,181),(713,192),(724,210),(742,211),(751,223),
-                     (746,238),(722,241),(712,248),(721,251),(727,262),(747,266),(744,286),
-                     (729,295),(733,306),(715,308),(702,294),(684,301),(676,314),(653,319),
-                     (620,321),(606,305),(579,310),(563,302),(566,292),(554,289),(557,272),
-                     (568,261),(573,251),(563,252)]
-    area = np.asarray(mask(size, crown_outline,.35), dtype=np.float32)/255
-    arr = np.asarray(original, dtype=np.float32)
-    row = np.arange(size[1])[:,None] / (size[0]/900)
-    scale = size[0] / 900
-    col = np.arange(size[0])[None,:] / scale
-    # Open sky immediately west of the tree gives a local blue-channel reference.
-    # Brown and ochre needles remain distinguishable from the blue-grey sky
-    # even where a distant cloud is darker than a sunlit branch.
-    west = np.median(arr[:,round(521*scale):round(542*scale),2],axis=1)[:,None]
-    sky_blue = west - np.clip((col-535)*.08,0,18)
-    edge = np.clip((sky_blue-arr[:,:,2]-17)/30,0,1)
-    pigment = np.clip((arr[:,:,1]-arr[:,:,2]+4)/13,0,1)
-    upper = edge * pigment
-    crown = np.uint8(255*area*upper)
-    trunk_outline = [(620,301),(642,299),(649,306),(661,302),(675,304),(684,310),
-                     (663,311),(653,319),(651,327),(646,333),(644,341),(644,374),
-                     (643,408),(642,439),(642,458),(642,488),(643,505),(648,514),
-                     (657,519),(635,523),(620,522),(610,526),(601,525),(613,519),
-                     (620,512),(623,500),(625,462),(626,416),(627,365),(628,334),
-                     (625,327),(617,329),(610,342),(606,341),(609,330),(607,325),
-                     (598,322),(588,325),(591,321),(597,315),(610,310)]
-    trunk = mask(size,trunk_outline,.28)
-    pine_mask = Image.fromarray(np.maximum(crown,np.asarray(trunk)))
-    pine = alpha_image(original,pine_mask)
-    # The upper crown conceals a broad patch of sky. Use the same height from
-    # the cloud bank immediately west. At the trunk use a close lateral sample
-    # so the distant shore and its reflections stay at their own elevations.
-    # Reconstruct only the hidden sky from unobstructed paint at the same
-    # height. Borrow the fine canvas grain from a nearby band of open sky.
-    left = np.median(arr[:,round(516*scale):round(536*scale)],axis=1)[:,None,:]
-    right = np.quantile(arr[:,round(756*scale):round(809*scale)],.90,axis=1)[:,None,:]
-    open_sky = np.clip((row-204)/37,0,1)[:,:,None]
-    right = (1-open_sky)*right + open_sky*(left-np.array([28,25,14]))
-    t = np.clip((col-525)/255,0,1)[:,:,None]
-    sky_base = left*(1-t) + right*t
-    grain_col = np.round((470 + 42*(1-np.cos((col-540)/42)))*scale).astype(int).ravel()
-    source = arr[:,grain_col,:]
-    blurred = np.asarray(original.filter(ImageFilter.GaussianBlur(2.2*scale)),dtype=np.float32)[:,grain_col,:]
-    sky_repair = Image.fromarray(np.uint8(np.clip(sky_base+source-blurred,0,255)))
-    shore_clone = clone(original,28,0)
-    mix = np.broadcast_to(np.uint8(255*np.clip((row-302)/20,0,1)),(size[1],size[0]))
-    replacement = Image.composite(shore_clone,sky_repair,Image.fromarray(mix))
-    broad = np.asarray(mask(size,crown_outline,2.4),dtype=np.float32)
-    broad *= np.clip((301-row)/8,0,1)
-    repair = Image.fromarray(np.uint8(np.maximum(broad,np.asarray(pine_mask))))
-    repair = repair.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2.2))
-    clean = Image.composite(replacement,original,repair)
+    pine, clean = separate_pine(original)
     # Keep a generous overlap below the terrace. The ridge crest winds among the
     # original sheep, blueberry scrub and granite, which move as one foreground.
     terrace_edge = [(0,476),(17,478),(34,479),(55,472),(89,472),(121,478),(140,494),

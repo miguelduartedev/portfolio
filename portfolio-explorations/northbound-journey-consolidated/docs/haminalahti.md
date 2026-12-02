@@ -14,7 +14,7 @@ fa49cb49656ef9ea570e91e36aa9df5df470ac2f68c7d0d2109493645bbbd910  229826.jpg
 
 ## Registered planes
 
-All four runtime planes share the same crop and registration. The opaque distance plane holds sky, open water and distant hills. The transparent woodland plane includes the middle pine and wooded headland. The transparent terrace plane carries sheep, granite and the near clearing. The separately traced tall pine stands in the foreground. Transparent edges follow the contours and pigment in the museum photograph. Narrow areas exposed by parallax use sampled colour and paint texture from the same reproduction. Larger movement than the prepared overlap can reveal sampling along the horizon.
+All four runtime planes share the same crop and registration. The opaque distance plane holds sky, open water and distant hills. The transparent woodland plane includes the middle pine and wooded headland. The transparent terrace plane carries sheep, granite and the near clearing. The separately traced tall pine stands in the foreground. The pine mask traces the canopy and bark separately and uses local pigment to retain fine branches. The distance plate is repaired around the actual coverage with same-height samples from the museum reproduction. The export removes the old background colour from partially transparent edge pixels so the pine can move across the separate sky and shore.
 
 The plates are composited in the order below. Use identical fitting, position and resting transform for all four plates. The flattened fallback is the cropped museum photograph. Every layer is served locally.
 
