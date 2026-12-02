@@ -3,6 +3,7 @@ import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
 import { ChapterScene } from './ArtworkAttribution'
+import { connectChapterNavigation } from './chapter-navigation'
 import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
@@ -90,6 +91,7 @@ export default function Journey() {
     )
     let timeline: Timeline | undefined
     let roadTop = 0
+    let viewportHeight = 0
     let needsMeasure = true
     let previousProgress: number | undefined
     let previousScenery: number | undefined
@@ -99,9 +101,11 @@ export default function Journey() {
     const careerWindow = career.parentElement!
     const measure = () => {
       const currentY = window.scrollY
+      const previousTop = roadTop
+      const previousTimeline = timeline
       roadTop = road.getBoundingClientRect().top + currentY
       const previousOffset = currentY - roadTop
-      const previousPosition = timeline && locate(timeline, previousOffset)
+      const previousPosition = previousTimeline && locate(previousTimeline, previousOffset)
       const width = shell.clientWidth
       const height = shell.getBoundingClientRect().height
       const styles = getComputedStyle(road)
@@ -110,6 +114,11 @@ export default function Journey() {
         portugal: parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
         finland: parseFloat(styles.getPropertyValue('--finland-reading-distance')),
       })
+      if (previousTimeline && (
+        previousTop !== roadTop || viewportHeight !== height ||
+        next.windows.some(({ boundaries }, i) => boundaries[2] !== previousTimeline.windows[i].boundaries[2])
+      )) navigation.cancel()
+      viewportHeight = height
       road.style.setProperty('--road-height', next.scrollLength + height + 'px')
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
@@ -127,12 +136,13 @@ export default function Journey() {
       }
       return next
     }
-    const update = () => {
+    const update = (now: number) => {
       frame = 0
       if (needsMeasure || !timeline) {
         timeline = measure()
         needsMeasure = false
       }
+      const travelling = navigation.advance(now)
       const offset = window.scrollY - roadTop
       const { progress: p } = locate(timeline, offset)
       const index = Math.round(p)
@@ -168,6 +178,7 @@ export default function Journey() {
         String(readingProgress(offset, finlandRestEnd, finlandReadingEnd - finlandRestEnd)),
       )
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
+      if (travelling) request()
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -176,7 +187,12 @@ export default function Journey() {
       needsMeasure = true
       request()
     }
-    update()
+    const navigation = connectChapterNavigation(
+      road,
+      () => timeline && { timeline, roadTop, height: viewportHeight },
+      request,
+    )
+    update(performance.now())
     const readingObserver = new ResizeObserver(resize)
     readingObserver.observe(career)
     readingObserver.observe(careerWindow)
@@ -185,6 +201,7 @@ export default function Journey() {
     document.addEventListener('visibilitychange', request)
     return () => {
       cancelAnimationFrame(frame)
+      navigation.disconnect()
       readingObserver.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
