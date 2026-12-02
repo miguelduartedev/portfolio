@@ -212,7 +212,7 @@ strong {
   pointer-events: none;
 }
 .intro {
-  z-index: 5;
+  z-index: 14;
   position: absolute;
   top: 43%;
   left: 50%;
