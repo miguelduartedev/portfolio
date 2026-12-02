@@ -20,6 +20,11 @@
   flex-direction: column;
   text-align: left;
 }
+@media (orientation: landscape) and (min-height: 651px) {
+  .about-copy {
+    justify-content: center;
+  }
+}
 .about-copy .eyebrow {
   justify-content: flex-start;
 }
