@@ -1,14 +1,14 @@
 const chapters = [
-  { id: 'forest', rest: 0.22, transition: 1.6 },
-  { id: 'lake', rest: 0.35, transition: 1.6 },
-  { id: 'fells', rest: 0.35, transition: 1.6 },
-  { id: 'world', rest: 0.30, transition: 2 },
-  { id: 'portugal', rest: 0.40, transition: 2.2 },
-  { id: 'northward', rest: 0.20, transition: 1.8 },
-  { id: 'finland', rest: 0.27, transition: 0 },
+  { id: 'forest', rest: 0.10, transition: 1.6 },
+  { id: 'lake', rest: 0.18, transition: 1.6 },
+  { id: 'fells', rest: 0.18, transition: 1.6 },
+  { id: 'world', rest: 0.15, transition: 2 },
+  { id: 'portugal', rest: 0.20, transition: 2.2 },
+  { id: 'northward', rest: 0.10, transition: 1.8 },
+  { id: 'finland', rest: 0.14, transition: 0 },
 ] as const
 
-const finalRest = 0.18
+const finalRest = 0.09
 export const stops = chapters.map(({ id }) => id)
 
 type Stop = (typeof stops)[number]
