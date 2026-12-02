@@ -1,14 +1,24 @@
+.career-window {
+  position: absolute;
+  inset: clamp(87px, 13svh, 150px) 0 100px;
+  overflow: clip;
+}
+@media (max-width: 680px) {
+  .career-window {
+    bottom: 132px;
+  }
+}
+
 .career-layout {
   --career-rule: #29443875;
   --career-column-gap: 18px;
-  position: absolute;
-  top: clamp(87px, 13svh, 150px);
-  inset-inline: max(var(--pad), 7.5vw);
+  margin-inline: max(var(--pad), 7.5vw);
+  transform: translateY(calc(-1px * var(--career-reading, 0)));
   display: grid;
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
   grid-template-areas:
     'heading figures'
-    'education expertise';
+    'background expertise';
   align-items: start;
   column-gap: clamp(45px, 8vw, 170px);
   row-gap: 22px;
@@ -34,8 +44,20 @@
   display: block;
   padding-left: 0.24em;
 }
+.career-background {
+  grid-area: background;
+}
+.career-narrative {
+  max-width: 56ch;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.42;
+  margin-bottom: clamp(14px, 2svh, 22px);
+  text-shadow: 0 1px 4px #fff2cc9c, 0 0 12px #fff2cc42;
+}
+.career-narrative p + p {
+  margin-top: 0.65em;
+}
 .career-education {
-  grid-area: education;
   position: relative;
   isolation: isolate;
   width: fit-content;
@@ -127,33 +149,39 @@
   background: radial-gradient(ellipse, #fff2ccbf, #f8edc96e 52%, transparent 76%);
 }
 
+.career-narrative,
 .career-education,
 .career-figures,
 .career-expertise {
-  opacity: clamp(0, calc((var(--end) - var(--career-entry)) * 1.5), 1);
+  opacity: clamp(0, calc((var(--end) - var(--career-entry)) * 1.6), 1);
   translate: 0 calc((1 - var(--end)) * var(--career-rise));
 }
+.career-narrative {
+  --career-entry: 0.08;
+  --career-rise: 1.5svh;
+}
 .career-education {
-  --career-entry: 0.11;
+  --career-entry: 0.16;
   --career-rise: 2svh;
 }
 .career-figures {
-  --career-entry: 0.19;
+  --career-entry: 0.25;
   --career-rise: 3svh;
 }
 .career-expertise {
-  --career-entry: 0.29;
+  --career-entry: 0.34;
   --career-rise: 4svh;
 }
 
 @media (max-width: 740px) and (orientation: portrait) {
+  .career-window {
+    top: clamp(73px, 10.4svh, 105px);
+  }
   .career-layout {
     --career-column-gap: 12px;
-    top: clamp(73px, 10.4svh, 105px);
-    left: max(var(--pad), 6.5vw);
-    right: max(45px, 11vw);
+    margin-inline: max(var(--pad), 6.5vw) max(45px, 11vw);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'heading' 'figures' 'education' 'expertise';
+    grid-template-areas: 'heading' 'background' 'figures' 'expertise';
     row-gap: clamp(11px, 2svh, 20px);
   }
   .career-heading #experience-title {
@@ -171,6 +199,10 @@
   }
   .career-figures p > span {
     margin-top: 3px;
+  }
+  .career-education,
+  .career-figures {
+    text-shadow: 0 1px 5px #fff2cca6;
   }
   .career-education::before {
     display: none;
@@ -194,8 +226,10 @@
   }
 }
 @media (max-height: 700px) and (max-width: 740px) and (orientation: portrait) {
-  .career-layout {
+  .career-window {
     top: 72px;
+  }
+  .career-layout {
     row-gap: 9px;
   }
   .career-heading #experience-title {
@@ -209,10 +243,13 @@
   }
 }
 @media (max-height: 580px) and (min-aspect-ratio: 4/3) {
+  .career-window {
+    top: max(62px, 16svh);
+    bottom: 72px;
+  }
   .career-layout {
     --career-column-gap: 10px;
-    top: max(70px, 16svh);
-    inset-inline: 8vw;
+    margin-inline: 8vw;
     column-gap: 7vw;
     row-gap: 10px;
   }

@@ -1,23 +1,24 @@
 .road {
+  --career-reading-distance: 0px;
   --lisbon-reading-distance: 0px;
   --finland-reading-distance: 0px;
-  height: calc(1180svh + var(--lisbon-reading-distance) + var(--finland-reading-distance));
+  height: calc(1180svh + var(--career-reading-distance) + var(--lisbon-reading-distance) + var(--finland-reading-distance));
 }
 .stop-3 {
-  top: 480svh;
+  top: calc(480svh + var(--career-reading-distance));
 }
 .stop-4 {
-  top: 680svh;
+  top: calc(680svh + var(--career-reading-distance));
 }
 .stop-5 {
-  top: calc(900svh + var(--lisbon-reading-distance));
+  top: calc(900svh + var(--career-reading-distance) + var(--lisbon-reading-distance));
 }
 .stop-6 {
-  top: calc(1080svh + var(--lisbon-reading-distance));
+  top: calc(1080svh + var(--career-reading-distance) + var(--lisbon-reading-distance));
 }
 .lisbon-reading-end {
   position: absolute;
-  top: calc(680svh + var(--lisbon-reading-distance));
+  top: calc(680svh + var(--career-reading-distance) + var(--lisbon-reading-distance));
 }
 @media (max-height: 640px) {
   .road {

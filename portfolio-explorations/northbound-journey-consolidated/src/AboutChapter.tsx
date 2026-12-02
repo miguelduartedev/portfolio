@@ -33,13 +33,6 @@ export default function AboutChapter({ active }: { active: boolean }) {
             for nature and colder climates.
           </p>
           <p>
-            Throughout my teens, I explored different forms of digital
-            creativity, from winning pixel art and video competitions on
-            Habbo Hotel to designing custom Tumblr themes, editing images in
-            Photoshop, creating animations in After Effects and
-            experimenting with music production in FL Studio.
-          </p>
-          <p>
             In many ways, my love for nature and technology grew alongside
             each other.
           </p>

@@ -112,12 +112,29 @@ export default function Journey() {
       track.current!.querySelectorAll<HTMLElement>('.destination'),
     )
     let offsets: number[] = []
+    let careerReadingDistance = 0
     let readingEnd = 0
     let finlandReadingDistance = 0
+    const shell = stage.current!
+    const road = track.current!
+    const career = shell.querySelector<HTMLElement>('.career-layout')!
+    const careerWindow = career.parentElement!
     const measure = () => {
+      const previousTop = -road.getBoundingClientRect().top
+      const currentAnchor = anchors.find(
+        (anchor) =>
+          anchor.id === location.hash.slice(1) &&
+          Math.abs(anchor.offsetTop - previousTop) < 2,
+      )
+      careerReadingDistance = Math.max(
+        0,
+        career.offsetHeight - careerWindow.clientHeight,
+      )
+      road.style.setProperty('--career-reading-distance', careerReadingDistance + 'px')
       offsets = anchors.map((anchor) => anchor.offsetTop)
+      if (currentAnchor && Math.abs(currentAnchor.offsetTop - previousTop) > 1)
+        currentAnchor.scrollIntoView({ behavior: 'instant' })
       readingEnd = lisbonReadingEnd.current!.offsetTop
-      const shell = stage.current!
       finlandReadingDistance =
         track.current!.clientHeight - shell.clientHeight - offsets[6]
       const lisbon = camera(shell.clientWidth, shell.clientHeight, 4, 0, 0)
@@ -128,14 +145,14 @@ export default function Journey() {
     measure()
     const update = () => {
       frame = 0
-      const shell = stage.current!,
-        road = track.current!
       const offset = Math.max(0, -road.getBoundingClientRect().top)
       let segment = 2
       while (segment < stops.length - 2 && offset > offsets[segment + 1])
         segment++
-      const segmentStart = segment === 4 ? readingEnd : offsets[segment]
-      // The compact Lisbon reading interval holds the settled camera at p = 4.
+      const careerEnd = offsets[2] + careerReadingDistance
+      const segmentStart =
+        segment === 2 ? careerEnd : segment === 4 ? readingEnd : offsets[segment]
+      // Reading intervals hold the settled camera while the text moves.
       // Preserve the approved 320svh timeline before entering the unequal atlas legs.
       const p =
         offset <= offsets[2]
@@ -152,6 +169,10 @@ export default function Journey() {
       shell.dataset.geography = String(shown > 2)
       shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
       shell.style.setProperty('--journey-progress', String(p / 6))
+      shell.style.setProperty(
+        '--career-reading',
+        String(Math.max(0, Math.min(careerReadingDistance, offset - offsets[2]))),
+      )
       shell.style.setProperty(
         '--lisbon-reading',
         String(readingProgress(offset, offsets[4], readingEnd - offsets[4])),
@@ -176,11 +197,15 @@ export default function Journey() {
       request()
     }
     update()
+    const readingObserver = new ResizeObserver(resize)
+    readingObserver.observe(career)
+    readingObserver.observe(careerWindow)
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', resize)
     document.addEventListener('visibilitychange', update)
     return () => {
       cancelAnimationFrame(frame)
+      readingObserver.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', update)
