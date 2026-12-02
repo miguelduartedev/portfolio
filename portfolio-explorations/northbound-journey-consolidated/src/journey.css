@@ -318,6 +318,42 @@ footer {
   padding-top: 17px;
   pointer-events: none;
 }
+.opening-invitation {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 0 4px 8px;
+  white-space: nowrap;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  visibility: hidden;
+}
+.opening-invitation::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+}
+.stage:not([data-entry='loading']) .opening-invitation[data-fits]:not([inert]) {
+  opacity: 0.65;
+  visibility: visible;
+  pointer-events: auto;
+}
+.opening-invitation:focus-visible {
+  outline-width: 1px;
+  outline-offset: 3px;
+}
+@media (max-height: 580px) {
+  .opening-invitation {
+    bottom: calc(100% + 6px);
+  }
+}
 .chapter {
   width: 33%;
   display: grid;
@@ -839,18 +875,43 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .stage {
+    --opening-reveal-duration: 1000ms;
+  }
+
   .stage[data-entry='loading'] {
     opacity: 0;
     translate: 0 min(2.5svh, 22px);
   }
 
   .stage[data-entry='reveal'] {
+    --invitation-delay: var(--opening-reveal-duration);
     transition:
       opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
-      translate 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+      translate var(--opening-reveal-duration) cubic-bezier(0.22, 1, 0.36, 1);
     opacity: 1;
     translate: 0 0;
   }
+
+  .stage:not([data-still='true']) .opening-invitation[data-fits] {
+    transition: opacity 280ms ease, visibility 0s 280ms;
+  }
+
+  .stage:not([data-entry='loading'], [data-still='true']) .opening-invitation[data-fits]:not([inert]) {
+    transition-delay: var(--invitation-delay, 0ms);
+  }
+
+  .stage:not([data-entry='loading'], [data-still='true']) .opening-invitation::after {
+    animation: opening-chevron 2.8s ease-in-out var(--invitation-delay, 0ms) infinite paused;
+  }
+
+  .stage:not([data-entry='loading'], [data-still='true']) .opening-invitation[data-fits]:not([inert])::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes opening-chevron {
+  50% { translate: 0 6px; }
 }
 
 .opening {

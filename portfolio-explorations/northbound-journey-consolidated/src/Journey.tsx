@@ -13,6 +13,7 @@ import './geographic-stage.css'
 import './background-chapter.css'
 
 const PersonalGeography = lazy(() => import('./PersonalGeography'))
+const openingScrollThreshold = 24
 export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
 const names = [
   'Into the North',
@@ -56,6 +57,11 @@ export function position(el: HTMLElement, p: number, still = false) {
 export default function Journey() {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const intro = useRef<HTMLDivElement>(null)
+  const invitation = useRef<HTMLAnchorElement>(null)
+  const [offerInvitation] = useState(
+    () => window.scrollY < openingScrollThreshold && ['', '#forest'].includes(location.hash),
+  )
   const [current, setCurrent] = useState(0)
   const [geoProgress, setGeoProgress] = useState<number | null>(null)
   const [reduced, setReduced] = useState(
@@ -83,6 +89,27 @@ export default function Journey() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [reduced, skipOpening])
+
+  useLayoutEffect(() => {
+    const link = invitation.current
+    if (!link) return
+
+    const checkClearance = () => {
+      if (link.inert) {
+        observer.disconnect()
+        return
+      }
+      const gap = link.getBoundingClientRect().top - intro.current!.getBoundingClientRect().bottom
+      link.toggleAttribute('data-fits', gap >= 6)
+    }
+    const observer = new ResizeObserver(checkClearance)
+    observer.observe(intro.current!)
+    observer.observe(link.parentElement!)
+    observer.observe(stage.current!)
+    observer.observe(link)
+    checkClearance()
+    return () => observer.disconnect()
+  }, [])
 
   useLayoutEffect(() => {
     let frame = 0
@@ -144,6 +171,8 @@ export default function Journey() {
       }
       const travelling = navigation.advance(now)
       const offset = window.scrollY - roadTop
+      const link = invitation.current
+      if (offset >= openingScrollThreshold && link && !link.inert) link.inert = true
       const { progress: p } = locate(timeline, offset)
       const index = Math.round(p)
       const shown = reduced ? index : p
@@ -226,7 +255,7 @@ export default function Journey() {
         <div className="wash" />
         <div className="wash fell-wash" />
         <ChapterScene titleId="intro-title" active={current === 0} art="forest">
-          <div className="intro">
+          <div className="intro" ref={intro}>
             <p className="eyebrow">
               <i />Personal Portfolio
               <i />
@@ -279,6 +308,11 @@ export default function Journey() {
           ))}
         </nav>
         <footer>
+          {offerInvitation && (
+            <a className="micro opening-invitation" href="#lake" ref={invitation}>
+              Scroll to explore
+            </a>
+          )}
           <div className="chapter">
             <span className="micro">
               Chapter 0{current + 1} <b>/</b> 07
