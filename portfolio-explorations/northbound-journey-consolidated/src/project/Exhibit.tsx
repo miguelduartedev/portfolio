@@ -13,11 +13,6 @@ const Explorer = lazy(() =>
   })),
 )
 const tabs = ['Map Editor', 'Elevation', 'Data Explorer'] as const
-const features = [
-  ['Custom choropleth maps', 'Colour regions, visualise data and create publication-ready maps.'],
-  ['Terrain and relief maps', 'Explore elevation through custom colours and shaded relief.'],
-  ['Geographic data exploration', 'Discover, visualise and compare real-world statistics.'],
-] as const
 const base = import.meta.env.BASE_URL + 'fjord/'
 
 export default function Exhibit() {
@@ -66,54 +61,48 @@ export default function Exhibit() {
           aria-labelledby={'plate-tab-' + i}
           hidden={tab !== i}
         >
-          {tab === i && (
-            <>
-              <div className="feature-heading">
-                <h3>{features[i][0]}</h3>
-                <p>{features[i][1]}</p>
-              </div>
-              {i === 0 ? (
-                <EditorPlate />
-              ) : i === 1 ? (
-                <figure className="relief-plate">
-                  <img
-                    className="terrain-print"
-                    src={base + 'swiss-relief.webp'}
-                    width="1024"
-                    height="649"
-                    alt="Swiss Alpine relief, from the green lowlands to pale mountain summits, with lakes in blue"
-                  />
-                  <figcaption>
-                    <div className="relief-scale">
-                      Metres above sea level
-                      <div className="relief-ramp" />
-                      <div className="relief-labels">
-                        <span>≤200</span>
-                        <span>2,300</span>
-                        <span>≥4,400</span>
-                      </div>
+          {tab === i &&
+            (i === 0 ? (
+              <EditorPlate />
+            ) : i === 1 ? (
+              <figure className="relief-plate">
+                <h3>Switzerland</h3>
+                <img
+                  className="terrain-print"
+                  src={base + 'swiss-relief.webp'}
+                  width="1024"
+                  height="649"
+                  alt="Swiss Alpine relief, from the green lowlands to pale mountain summits, with lakes in blue"
+                />
+                <figcaption>
+                  <div className="relief-scale">
+                    Metres above sea level
+                    <div className="relief-ramp" />
+                    <div className="relief-labels">
+                      <span>≤200</span>
+                      <span>2,300</span>
+                      <span>≥4,400</span>
                     </div>
-                    <p className="print-source">
-                      <a
-                        href="https://doi.org/10.25921/fd45-gt74"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        NOAA ETOPO 2022
-                      </a>{' '}
-                      · Natural Earth · MapSculpt
-                    </p>
-                  </figcaption>
-                </figure>
-              ) : (
-                <Suspense
-                  fallback={<p role="status">Loading statistical map…</p>}
-                >
-                  <Explorer country={country} select={setCountry} />
-                </Suspense>
-              )}
-            </>
-          )}
+                  </div>
+                  <p className="print-source">
+                    <a
+                      href="https://doi.org/10.25921/fd45-gt74"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      NOAA ETOPO 2022
+                    </a>{' '}
+                    · Natural Earth · MapSculpt
+                  </p>
+                </figcaption>
+              </figure>
+            ) : (
+              <Suspense
+                fallback={<p role="status">Loading statistical map…</p>}
+              >
+                <Explorer country={country} select={setCountry} />
+              </Suspense>
+            ))}
         </div>
       ))}
     </section>

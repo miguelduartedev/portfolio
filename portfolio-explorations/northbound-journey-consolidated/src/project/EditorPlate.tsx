@@ -79,6 +79,10 @@ export default function EditorPlate() {
 
   return (
     <div className="editor-plate">
+      <div className="editor-heading">
+        <h3>Nordic Regions.</h3>
+        <p>MapSculpt · Choropleth map maker</p>
+      </div>
       <button
         className="editor-image"
         type="button"

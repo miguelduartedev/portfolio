@@ -18,11 +18,15 @@ export default function Explorer({
   const area = countries.find((a) => a.id === country)!
   return (
     <div className="data-plate">
+      <div className="plate-heading">
+        <h3>GDP per capita</h3>
+        <p>2024 · Current US$ per person</p>
+      </div>
       <svg
         className="world-print"
         viewBox="0 0 1300 605.29"
         role="img"
-        aria-label="Select a country on the 2024 GDP per capita map (current US dollars per person) or use the country selector below."
+        aria-label="Select a country on the GDP per capita map or use the country selector below."
       >
         {countries.map((a) => (
           <path
