@@ -1,3 +1,4 @@
+import { narrowProject } from '../journey-assets'
 import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import SourcePopover, { ccBy, SourceLink } from '../SourcePopover'
@@ -89,14 +90,17 @@ function Gallery() {
   )
 }
 
-function Coast({ active }: { active: boolean }) {
+function Coast({ active, paint }: { active: boolean; paint: boolean }) {
   return <>
-    <div className="coast-paint" aria-hidden="true">
-      {['distance', 'cliff', 'shore'].map(layer => <picture key={layer}>
-        <source media="(max-width:680px)" srcSet={base + layer + '-small.webp'} />
-        <img src={base + layer + '.webp'} alt="" />
-      </picture>)}
-    </div>
+    {paint && (
+      <div className="coast-paint" aria-hidden="true">
+        {['distance', 'cliff', 'shore'].map(layer => <picture key={layer}>
+          <source media={narrowProject} srcSet={base + layer + '-small.webp'} />
+          <source srcSet={base + layer + '.webp'} />
+          <img alt="" />
+        </picture>)}
+      </div>
+    )}
     <ChapterScene titleId="swimcity-title" active={active} art="coast">
       <ProjectWindow name="swimcity">
         <div className="coast-story">

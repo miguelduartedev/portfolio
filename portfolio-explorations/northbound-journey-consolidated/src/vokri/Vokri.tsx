@@ -1,3 +1,4 @@
+import { narrowProject, vokriScreenSizes } from '../journey-assets'
 import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from '../project/ProjectWindow'
@@ -51,9 +52,8 @@ function Gallery() {
             >
               <img
                 key={name}
-                src={src + '-small.webp'}
                 srcSet={src + '-small.webp 390w, ' + src + '.webp 1170w'}
-                sizes="(max-width:680px) 174px, 210px"
+                sizes={vokriScreenSizes}
                 alt={desc}
                 width={390}
                 height={844}
@@ -67,23 +67,26 @@ function Gallery() {
     </div>
   )
 }
-function Vokri({ active }: { active: boolean }) {
+function Vokri({ active, paint }: { active: boolean; paint: boolean }) {
   const [playing, setPlaying] = useState(false)
   return (
     <>
-      <div className="vk-environment" aria-hidden="true">
-        <div className="vk-paint">
-          {['woodland', 'clearing', 'birch'].map((name) => (
-            <picture key={name}>
-              <source
-                media="(max-width:680px)"
-                srcSet={base + name + '-small.webp'}
-              />
-              <img src={base + name + '.webp'} alt="" />
-            </picture>
-          ))}
+      {paint && (
+        <div className="vk-environment" aria-hidden="true">
+          <div className="vk-paint">
+            {['woodland', 'clearing', 'birch'].map((name) => (
+              <picture key={name}>
+                <source
+                  media={narrowProject}
+                  srcSet={base + name + '-small.webp'}
+                />
+                <source srcSet={base + name + '.webp'} />
+                <img alt="" />
+              </picture>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
       <ChapterScene titleId="vokri-title" active={active} art="clearing">
         <ProjectWindow name="vokri">
           <div className="vk-story">

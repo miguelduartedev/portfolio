@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import CvLink from './CvLink'
 import { Experience } from './Fells'
 import './crossing.css'
@@ -9,11 +9,11 @@ import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapte
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
+import { geography } from './chapter-modules'
 
 import './geographic-stage.css'
 import './background-chapter.css'
 
-const PersonalGeography = lazy(() => import('./PersonalGeography'))
 const openingScrollThreshold = 24
 const names = [
   'Into the North',
@@ -58,9 +58,10 @@ export function position(el: HTMLElement, p: number, still = false) {
   el.dataset.still = String(still)
   el.dataset.crossing = p <= 1.16 ? 'lake' : p >= 1.72 ? 'fells' : 'passing'
 }
-export default function Journey() {
+export default function Journey({ fallback }: { fallback: (chapter: number) => void }) {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const positionedEntry = useRef(false)
   const intro = useRef<HTMLDivElement>(null)
   const invitation = useRef<HTMLAnchorElement>(null)
   const [offerInvitation] = useState(
@@ -71,11 +72,9 @@ export default function Journey() {
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  const opening = useOpening(
-    stage,
-    !reduced && window.scrollY === 0 && ['', '#forest'].includes(location.hash),
-  )
-  const skipOpening = opening.phase === 'loading' ? opening.skip : undefined
+  const [destination] = useState(() => Math.max(0, stops.indexOf(location.hash.slice(1) as typeof stops[number])))
+  const opening = useOpening(stage, destination, current, reduced, fallback)
+  const skipOpening = opening.phase === 'loading' && !destination ? opening.skip : undefined
 
   useLayoutEffect(() => {
     const q = matchMedia('(prefers-reduced-motion: reduce)')
@@ -171,6 +170,13 @@ export default function Journey() {
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
       shell.style.setProperty('--finland-map-bottom', finland.y + finland.maskY + 'px')
 
+      if (!positionedEntry.current) {
+        positionedEntry.current = true
+        // The entry module can arrive after native hash/scroll restoration.
+        if (destination && !currentY) {
+          window.scrollTo({ top: roadTop + next.windows[destination].anchor, behavior: 'instant' })
+        }
+      }
       if (previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
         const offset = offsetAt(next, previousPosition)
         if (Math.abs(offset - previousOffset) > 1) {
@@ -264,7 +270,8 @@ export default function Journey() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', request)
     }
-  }, [reduced])
+  }, [destination, reduced])
+  const PersonalGeography = geography.Component
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
       <a className="skip" href="#lake">
@@ -278,7 +285,7 @@ export default function Journey() {
           className="destination"
         />
       ))}
-      <div className="stage" ref={stage} data-entry={opening.phase}>
+      <div className="stage" ref={stage} data-entry={destination ? 'settled' : opening.phase}>
         <Lake memoryVisible={current === 1} />
         <div className="wash" />
         <div className="wash fell-wash" />

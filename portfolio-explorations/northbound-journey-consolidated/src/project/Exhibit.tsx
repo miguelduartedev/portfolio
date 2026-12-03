@@ -1,9 +1,10 @@
 import { lazy, Suspense, useState, type KeyboardEvent } from 'react'
 import EditorPlate from './EditorPlate'
+import { explorer } from '../chapter-modules'
 
 const indicator = 'https://data.worldbank.org/indicator/NY.GDP.PCAP.CD'
-const Explorer = lazy(() =>
-  import('./Explorer').catch(() => ({
+const DeferredExplorer = lazy(() =>
+  explorer.load().catch(() => ({
     default: () => (
       <p>
         The statistical map could not load.{' '}
@@ -16,6 +17,7 @@ const tabs = ['Map Editor', 'Elevation', 'Data Explorer'] as const
 const base = import.meta.env.BASE_URL + 'fjord/'
 
 export default function Exhibit() {
+  const Explorer = explorer.ready ?? DeferredExplorer
   const [tab, setTab] = useState(0)
   const [country, setCountry] = useState('FI')
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {

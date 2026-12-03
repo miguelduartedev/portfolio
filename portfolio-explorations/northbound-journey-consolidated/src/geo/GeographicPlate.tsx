@@ -4,6 +4,7 @@ import { createCpuPlate } from './cpu-plate'
 import { camera, ease, radians } from './projection'
 import { GeographicInk, routeReveal } from './ink'
 import './geography.css'
+import { portrait } from '../journey-assets'
 
 type Props = {
   progress: number
@@ -48,6 +49,7 @@ export default function GeographicPlate(props: Props) {
     let alive = true,
       frame = 0,
       isVisible = true
+    let releaseTimer: number | undefined
     let longitude = 8,
       latitude = 26,
       ready = false
@@ -71,6 +73,11 @@ export default function GeographicPlate(props: Props) {
     } | null = null
 
     function wake() {
+      window.clearTimeout(releaseTimer)
+      if (!state.current.active) {
+        if (attempted) releaseTimer = window.setTimeout(release, 2200)
+        return
+      }
       if (
         alive &&
         state.current.active &&
@@ -125,6 +132,31 @@ export default function GeographicPlate(props: Props) {
       host.dataset.renderer = kind
       if (kind === 'static') setPoster(true)
       wake()
+    }
+
+    function release() {
+      releaseTimer = undefined
+      if (!attempted) return
+      cancelAnimationFrame(frame)
+      frame = 0
+      textureCanvas?.removeEventListener('webglcontextlost', lost)
+      renderer?.destroy()
+      renderer = null
+      if (textureCanvas) {
+        textureCanvas.width = textureCanvas.height = 1
+        textureCanvas.remove()
+        textureCanvas = null
+      }
+      marks.width = marks.height = 1
+      marks.remove()
+      for (const img of images) img.onload = img.onerror = null
+      images.length = 0
+      ink = null
+      attempted = ready = drewAtlas = regionalFailed = false
+      coverageFailures.clear()
+      host.dataset.ready = 'false'
+      host.dataset.renderer = kind = 'static'
+      if (alive) setPoster(true)
     }
 
     function lost(event: Event) {
@@ -358,12 +390,8 @@ export default function GeographicPlate(props: Props) {
       hit.removeEventListener('pointercancel', end)
       hit.removeEventListener('lostpointercapture', end)
       hit.removeEventListener('keydown', key)
-      textureCanvas?.removeEventListener('webglcontextlost', lost)
-      images.forEach((img) => {
-        img.onload = img.onerror = null
-      })
-      renderer?.destroy()
-      mount.replaceChildren()
+      clearTimeout(releaseTimer)
+      release()
     }
   }, [])
 
@@ -378,10 +406,11 @@ export default function GeographicPlate(props: Props) {
       {props.active && poster && (
         <picture className="geo-static-plate">
           <source
-            media="(orientation: portrait)"
+            media={portrait}
             srcSet={base + 'static/' + scene + '-mobile.webp'}
           />
-          <img src={base + 'static/' + scene + '.webp'} alt="" />
+          <source srcSet={base + 'static/' + scene + '.webp'} />
+          <img alt="" />
         </picture>
       )}
       <div ref={surface} className="geo-print" aria-hidden="true" />

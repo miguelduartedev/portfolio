@@ -41,9 +41,9 @@ distance = cv2.inpaint(rgb, repair, 6, cv2.INPAINT_NS)
 a = alpha[:, :, None]
 ink = np.uint8(np.clip((rgb - (1 - a) * distance) / np.maximum(a, .01), 0, 255))
 
-def webp(image, name, size):
+def webp(image, name, size, quality=93):
     scaled = image.resize(size, Image.Resampling.LANCZOS)
-    scaled.save(runtime / (name + '.webp'), quality=93, method=6)
+    scaled.save(runtime / (name + '.webp'), quality=quality, method=6)
 
 for name, coverage, box in [
     ('western-trees', left, (0, height // 3, width * 42 // 100, height)),
@@ -57,7 +57,7 @@ for name, coverage, box in [
         webp(layer, name + suffix, tuple(round(v * scale) for v in layer.size))
 
 for scale, suffix in [(1, ''), (.45, '-small')]:
-    webp(Image.fromarray(distance), 'rondane' + suffix, (round(width * scale), round(height * scale)))
+    webp(Image.fromarray(distance), 'rondane' + suffix, (round(width * scale), round(height * scale)), quality=90)
 
 # Portrait needs more sky above the inscription. This quiet, star-free patch
 # of the original upper sky fills the backing above the full-width painting.

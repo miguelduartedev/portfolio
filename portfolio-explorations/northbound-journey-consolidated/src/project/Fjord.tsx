@@ -1,3 +1,4 @@
+import { narrowProject } from '../journey-assets'
 import { memo } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from './ProjectWindow'
@@ -22,25 +23,25 @@ const features = [
     'Compare countries and explore geographical patterns in statistical data.',
   ],
 ]
-function Fjord({ active }: { active: boolean }) {
+function Fjord({ active, paint }: { active: boolean; paint: boolean }) {
   return (
     <>
-      <div className="fjord-paint" aria-hidden="true">
-        {['distance', 'shore', 'rocks'].map((name) => (
-          <picture key={name}>
-            <source
-              media="(max-width:680px)"
-              srcSet={
-                import.meta.env.BASE_URL + 'fjord/' + name + '-small.webp'
-              }
-            />
-            <img
-              src={import.meta.env.BASE_URL + 'fjord/' + name + '.webp'}
-              alt=""
-            />
-          </picture>
-        ))}
-      </div>
+      {paint && (
+        <div className="fjord-paint" aria-hidden="true">
+          {['distance', 'shore', 'rocks'].map((name) => (
+            <picture key={name}>
+              <source
+                media={narrowProject}
+                srcSet={
+                  import.meta.env.BASE_URL + 'fjord/' + name + '-small.webp'
+                }
+              />
+              <source srcSet={import.meta.env.BASE_URL + 'fjord/' + name + '.webp'} />
+              <img alt="" />
+            </picture>
+          ))}
+        </div>
+      )}
       <ChapterScene titleId="project-title" active={active} art="fjord">
         <ProjectWindow name="fjord">
           <div className="fjord-story">

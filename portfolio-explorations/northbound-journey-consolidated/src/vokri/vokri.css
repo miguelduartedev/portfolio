@@ -1,12 +1,12 @@
 @font-face {
   font-family: VokriInter;
-  src: url('/vokri/fonts/inter.ttf');
+  src: url('/vokri/fonts/inter.woff2');
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: VokriNews;
-  src: url('/vokri/fonts/newsreader.ttf');
+  src: url('/vokri/fonts/newsreader.woff2');
   font-display: swap;
 }
 .vk-environment,

@@ -83,6 +83,7 @@ export function connectChapterNavigation(
     if (!travel) return
     const { anchor } = travel
     travel = undefined
+    delete road.dataset.navigatingTo
     const current = layout()
     if (!updateHash || !current || location.hash !== '#' + anchor.id) return
     const { progress } = locate(current.timeline, window.scrollY - current.roadTop)
@@ -124,6 +125,7 @@ export function connectChapterNavigation(
     if (travel) history.replaceState(history.state, '', target.hash)
     else if (location.hash !== target.hash) history.pushState(history.state, '', target.hash)
     const curve = travelCurve(timeline, from, end)
+    road.dataset.navigatingTo = anchor.id
     travel = {
       curve,
       anchor,
@@ -180,6 +182,7 @@ export function connectChapterNavigation(
       if (progress === 1) {
         const { anchor } = travel
         travel = undefined
+        delete road.dataset.navigatingTo
         anchor.focus({ preventScroll: true })
       }
       return Boolean(travel)

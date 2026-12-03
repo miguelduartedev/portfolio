@@ -1,3 +1,4 @@
+import { narrowProject } from '../journey-assets'
 import { memo } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import CvLink from '../CvLink'
@@ -11,8 +12,9 @@ function Rondane() {
     <div className="rondane-paint">
       {['rondane', 'western-trees', 'eastern-trees'].map(name =>
         <picture key={name} className={'plane-' + name}>
-          <source media="(max-width:680px)" srcSet={base + name + '-small.webp'} />
-          <img alt="" draggable="false" src={base + name + '.webp'} />
+          <source media={narrowProject} srcSet={base + name + '-small.webp'} />
+          <source srcSet={base + name + '.webp'} />
+          <img alt="" draggable="false" />
         </picture>,
       )}
     </div>

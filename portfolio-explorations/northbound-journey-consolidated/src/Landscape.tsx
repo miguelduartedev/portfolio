@@ -1,3 +1,6 @@
+import { memo } from 'react'
+import { narrowScene } from './journey-assets'
+
 type PlaneProps = { name: string; small?: boolean; className?: string }
 export function Plane({ name, small, className = '' }: PlaneProps) {
   return (
@@ -8,20 +11,17 @@ export function Plane({ name, small, className = '' }: PlaneProps) {
     >
       {small && (
         <source
-          media="(max-width: 640px)"
+          media={narrowScene}
           srcSet={import.meta.env.BASE_URL + 'scene/' + name + '-small.webp'}
         />
       )}
-      <img
-        draggable="false"
-        alt=""
-        src={import.meta.env.BASE_URL + 'scene/' + name + '.webp'}
-      />
+      <source srcSet={import.meta.env.BASE_URL + 'scene/' + name + '.webp'} />
+      <img draggable="false" alt="" />
     </picture>
   )
 }
 
-export function Lake({ memoryVisible }: { memoryVisible: boolean }) {
+export const Lake = memo(function Lake({ memoryVisible }: { memoryVisible: boolean }) {
   return (
     <div className="water-world" aria-hidden="true">
       {[
@@ -52,9 +52,9 @@ export function Lake({ memoryVisible }: { memoryVisible: boolean }) {
       </div>
     </div>
   )
-}
+})
 
-export function Forest() {
+export const Forest = memo(function Forest() {
   return (
     <>
       <Plane name="wooded-bank" small />
@@ -69,4 +69,4 @@ export function Forest() {
       <Plane name="pine-near" small />
     </>
   )
-}
+})
