@@ -7,8 +7,6 @@
   overflow: clip;
   visibility: hidden;
   isolation: isolate;
-  --coast-waterline: calc(62.42svh + .119 * max(100svh, 73.1vw));
-  --arctic-waterline: calc(50svh + .18 * max(100.75svh, 64.81vw));
 }
 [data-leaving-coast] .greenland { visibility: visible; }
 .greenland-paint {
@@ -18,42 +16,20 @@
   left: 50%;
   translate: -50% -50%;
 }
-.personal-geography .open-water {
-  position: absolute;
-  top: calc(var(--coast-waterline) + var(--horizon-align) * (var(--arctic-waterline) - var(--coast-waterline)));
-  left: 50%;
-  width: max(101vw, 125svh);
-  height: auto;
-  translate: -50% -76.6%;
-}
-.greenland-paint { opacity: var(--arctic-reveal); }
 .greenland-paint .plane-distance { inset: 0; }
 .plane-ice {
   left: 0;
   top: 33.3333%;
   width: 42.9762%;
   bottom: 0;
-  translate: calc((var(--arctic-arrival) - 1) * .8%) 0;
+  translate: calc((var(--horizon-arrival) - 1) * .8%) 0;
 }
 .plane-rocks {
   inset: 73.9641% 0 0;
-  translate: 0 calc((1 - var(--arctic-arrival)) * 2.8%);
+  translate: 0 calc((1 - var(--horizon-arrival)) * 2.8%);
 }
 .personal-geography .greenland-paint img { object-fit: fill; }
 
-/* The offshore plate shares the coast's waterline while the cliff clears.
-   Greenland's solid silhouettes develop only once the coast has passed. */
-[data-leaving-coast] .coast-paint picture:first-child {
-  opacity: calc(1 - var(--coast-sky-out));
-}
-[data-leaving-coast] .coast-paint picture:nth-child(2) {
-  translate: calc(9% * var(--coast-cliff-out)) 0;
-  opacity: calc(1 - var(--coast-cliff-out));
-}
-[data-leaving-coast] .coast-paint picture:last-child {
-  translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
-  opacity: calc(1 - var(--shore-fade));
-}
 .contact-window {
   position: absolute;
   z-index: 2;
@@ -102,21 +78,15 @@
 .contact-return { position: absolute; left: 50%; translate: -50% 0; padding: 10px 4px; font-size: 12px; }
 /* Keep the rowers above the footer when the wide crop trims the canvas. */
 @media (min-aspect-ratio: 2/1) {
-  .greenland { --arctic-waterline: calc(75svh - .07 * 64.81vw); }
   .greenland-paint { top: 75%; translate: -50% -75%; }
 }
 @media (orientation: portrait) {
-  .greenland {
-    --coast-waterline: 74.3svh;
-    --arctic-waterline: calc(91svh - .32 * max(82.14vw, 42.35svh));
-  }
   .greenland::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     background: url('/greenland/upper-sky.webp') center top / cover;
-    opacity: var(--arctic-reveal);
   }
   .greenland-paint {
     z-index: 2;
@@ -135,7 +105,6 @@
     width: max(128%, 66svh);
     translate: -50% 0;
     z-index: 2;
-    opacity: var(--arctic-reveal);
     height: calc(9svh + 2px);
     background: #29373b url('/greenland/lower-bank.webp') center / 100% 100%;
   }

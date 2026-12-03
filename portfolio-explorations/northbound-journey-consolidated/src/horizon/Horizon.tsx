@@ -8,7 +8,6 @@ const base = import.meta.env.BASE_URL + 'greenland/'
 
 function Greenland() {
   return <div className="greenland" aria-hidden="true">
-    <img className="open-water" alt="" src={base + 'offshore.webp'} />
     <div className="greenland-paint">
       {['distance', 'ice', 'rocks'].map(name =>
         <picture key={name} className={'plane-' + name}>

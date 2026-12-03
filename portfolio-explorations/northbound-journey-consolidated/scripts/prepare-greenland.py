@@ -1,5 +1,5 @@
 """Prepare the registered KMS993 plates. Run from the journey directory with
-Pillow, NumPy and OpenCV, passing the original KMS993 and KMS412 Commons JPEGs, in that order.
+Pillow, NumPy and OpenCV, passing the original KMS993 Commons JPEG.
 """
 import hashlib
 import io
@@ -93,16 +93,6 @@ for name,alpha,box in [('ice',ice,(0, h//3, w*43//100, h)), ('rocks',rocks,(0,h*
     layer.save(masters/(name+'.png'),optimize=True)
     write_pair(layer,name)
 
-# KMS412's far-left edge contains a complete offshore view, including its
-# own painted sky, distant headland and water. Use a single photographic crop
-# as the intermediate vista so brushstrokes remain continuous at the horizon.
-coast_source = Path(sys.argv[2])
-assert hashlib.sha256(coast_source.read_bytes()).hexdigest() == '8794211a34c286f6c0f1f6d98d14065496bff95a160e72ce8d26a0ea9058f8de'
-coast = Image.open(coast_source)
-assert coast.size == (7292, 5329)
-unit = coast.width / 900
-offshore = coast.crop(tuple(round(n*unit) for n in (5,375,145,516)))
-offshore.save(runtime/'offshore.webp',quality=92,method=5)
 plate.resize((1250,802),Image.Resampling.LANCZOS).save(runtime/'still.webp',quality=91)
 plate.crop((int(w*.30),0,int(w*.7),int(h*.32))).resize((720,375),Image.Resampling.LANCZOS).save(runtime/'upper-sky.webp',quality=88)
 
