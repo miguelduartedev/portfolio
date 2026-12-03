@@ -63,8 +63,9 @@
 .contact-actions, .contact-profiles { display: flex; justify-content: center; align-items: center; }
 .contact-actions { gap: 10px; margin-top: 15px; }
 .contact-actions a {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   min-height: 44px;
   padding: 8px 22px;
   border: 1px solid #fff7e5a8;

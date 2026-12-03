@@ -318,6 +318,21 @@ header nav a:not(.cv)::after {
 header nav a:not(.cv):focus-visible::after {
   opacity: 0.14;
 }
+.cv-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.cv-link svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 425px) {
+  .cv-link svg { width: 14px; height: 14px; }
+}
 .cv {
   border: 1px solid #fff8;
   padding: 7px 15px !important;

@@ -37,10 +37,8 @@ function travelCurve(timeline: Timeline, from: number, to: number) {
     cursor = end
   }
 
-  for (const { boundaries: [start, restEnd, readingEnd] } of timeline.windows) {
-    // Keep room for the easing at the departure and destination anchors.
-    const endpointInRest = [from, to].some((y) => y >= start && y <= restEnd)
-    passThrough(endpointInRest ? restEnd : start, readingEnd)
+  for (const { boundaries: [start, readingEnd] } of timeline.windows) {
+    passThrough(start, readingEnd)
   }
   add(cursor, high)
 

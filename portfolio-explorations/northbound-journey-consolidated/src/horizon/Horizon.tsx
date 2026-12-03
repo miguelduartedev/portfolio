@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
-import { cv } from '../Journey'
+import CvLink from '../CvLink'
 import { ProjectWindow } from '../project/ProjectWindow'
 import './horizon.css'
 
@@ -34,7 +34,7 @@ function Horizon({ active }: { active: boolean }) {
           <p>Based in Helsinki, I'm open to new opportunities across the Nordics and remote teams in Europe.</p>
           <div className="contact-actions">
             <a href="mailto:miguelduarte.contact@gmail.com">Get in touch</a>
-            <a href={cv} target="_blank" rel="noreferrer">View CV</a>
+            <CvLink label="View CV" />
           </div>
           <div className="contact-profiles">
             <a href="https://www.linkedin.com/in/miguelduartedev/" target="_blank" rel="noreferrer">LinkedIn</a>

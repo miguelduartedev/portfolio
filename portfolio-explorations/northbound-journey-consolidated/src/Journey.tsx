@@ -1,4 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import CvLink from './CvLink'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
@@ -14,7 +15,6 @@ import './background-chapter.css'
 
 const PersonalGeography = lazy(() => import('./PersonalGeography'))
 const openingScrollThreshold = 24
-export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
 const names = [
   'Into the North',
   'Across the Water',
@@ -162,10 +162,10 @@ export default function Journey() {
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
-      shell.style.setProperty('--contact-reading-start', String(roadTop + next.windows[10].boundaries[1]))
-      shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].boundaries[1]))
-      shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].boundaries[1]))
-      shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
+      shell.style.setProperty('--contact-reading-start', String(roadTop + next.windows[10].anchor))
+      shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].anchor))
+      shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].anchor))
+      shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].anchor))
       const lisbon = camera(width, height, 4, 0, 0)
       const finland = camera(width, height, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
@@ -209,29 +209,29 @@ export default function Journey() {
         )
         setCurrent(index)
       }
-      const [, fellsRestEnd, fellsReadingEnd] = timeline.windows[2].boundaries
-      const [, lisbonRestEnd, lisbonReadingEnd] = timeline.windows[4].boundaries
-      const [, finlandRestEnd] = timeline.windows[6].boundaries
+      const [fellsReadingStart, fellsReadingEnd] = timeline.windows[2].boundaries
+      const [lisbonReadingStart, lisbonReadingEnd] = timeline.windows[4].boundaries
+      const [finlandReadingStart] = timeline.windows[6].boundaries
       shell.style.setProperty(
         '--career-reading',
-        String(Math.max(0, Math.min(fellsReadingEnd - fellsRestEnd, offset - fellsRestEnd))),
+        String(Math.max(0, Math.min(fellsReadingEnd - fellsReadingStart, offset - fellsReadingStart))),
       )
       shell.style.setProperty(
         '--lisbon-reading',
-        String(readingProgress(offset, lisbonRestEnd, lisbonReadingEnd - lisbonRestEnd)),
+        String(readingProgress(offset, lisbonReadingStart, lisbonReadingEnd - lisbonReadingStart)),
       )
       shell.style.setProperty(
         '--finland-reading',
-        String(readingProgress(offset, finlandRestEnd, timeline.windows[6].readingDistance)),
+        String(readingProgress(offset, finlandReadingStart, timeline.windows[6].readingDistance)),
       )
-      const [, projectRest] = timeline.windows[7].boundaries
-      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, timeline.windows[7].readingDistance)) + 'px')
-      const [, contactRest] = timeline.windows[10].boundaries
-      shell.style.setProperty('--contact-reading', Math.max(0, Math.min(offset - contactRest, timeline.windows[10].readingDistance)) + 'px')
-      const [, coastRest] = timeline.windows[9].boundaries
-      shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastRest, timeline.windows[9].readingDistance)) + 'px')
-      const [, vokriRest] = timeline.windows[8].boundaries
-      shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriRest, timeline.windows[8].readingDistance)) + 'px')
+      const projectReadingStart = timeline.windows[7].anchor
+      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectReadingStart, timeline.windows[7].readingDistance)) + 'px')
+      const contactReadingStart = timeline.windows[10].anchor
+      shell.style.setProperty('--contact-reading', Math.max(0, Math.min(offset - contactReadingStart, timeline.windows[10].readingDistance)) + 'px')
+      const coastReadingStart = timeline.windows[9].anchor
+      shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastReadingStart, timeline.windows[9].readingDistance)) + 'px')
+      const vokriReadingStart = timeline.windows[8].anchor
+      shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriReadingStart, timeline.windows[8].readingDistance)) + 'px')
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
       if (travelling) request()
     }
@@ -319,9 +319,7 @@ export default function Journey() {
             <a href="#fells">Experience</a>
             <a href="#mapsculpt">Projects</a>
             <a href="#contact">Contact</a>
-            <a className="cv" href={cv} target="_blank" rel="noreferrer">
-              CV ↗
-            </a>
+            <CvLink className="cv" />
           </nav>
         </header>
         <nav className="route" aria-label="Jump to chapter">
