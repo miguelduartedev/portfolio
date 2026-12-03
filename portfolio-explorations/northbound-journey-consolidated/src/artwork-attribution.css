@@ -79,6 +79,3 @@
     max-width: calc((100vw - 2 * var(--pad)) * 0.67 - 12px);
   }
 }
-
-.artwork-attribution[data-scene="coast"] { --artwork-exit: var(--coast-caption, 1); }
-.artwork-attribution[data-scene="horizon"] { --artwork-enter: var(--contact-in, 1); }

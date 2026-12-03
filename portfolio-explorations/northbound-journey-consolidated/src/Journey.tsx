@@ -4,7 +4,7 @@ import './crossing.css'
 import AboutChapter from './AboutChapter'
 import { ChapterScene } from './ArtworkAttribution'
 import { connectChapterNavigation } from './chapter-navigation'
-import { activeChapter, createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
+import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
@@ -191,7 +191,7 @@ export default function Journey() {
       const link = invitation.current
       if (offset >= openingScrollThreshold && link && !link.inert) link.inert = true
       const { progress: p } = locate(timeline, offset)
-      const index = reduced ? Math.round(p) : activeChapter(p)
+      const index = Math.round(p)
       const shown = reduced ? index : p
       const scenery = Math.min(2, shown)
       if (scenery !== previousScenery) {
@@ -200,7 +200,6 @@ export default function Journey() {
       }
       if (p !== previousProgress) {
         previousProgress = p
-        shell.dataset.contactReady = String(shown >= 9.94)
         shell.dataset.geography = String(shown > 2)
         shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
         shell.style.setProperty('--chapter-position', String(p))

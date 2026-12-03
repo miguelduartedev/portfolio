@@ -1,4 +1,4 @@
-import { activeChapter, locate, stops, type Timeline } from './chapter-timeline'
+import { locate, stops, type Timeline } from './chapter-timeline'
 
 const scrollKeys = new Set([
   'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Escape',
@@ -88,7 +88,7 @@ export function connectChapterNavigation(
     const current = layout()
     if (!updateHash || !current || location.hash !== '#' + anchor.id) return
     const { progress } = locate(current.timeline, window.scrollY - current.roadTop)
-    history.replaceState(history.state, '', '#' + stops[activeChapter(progress)])
+    history.replaceState(history.state, '', '#' + stops[Math.round(progress)])
   }
 
   const chapterLink = (target: EventTarget | null) => {

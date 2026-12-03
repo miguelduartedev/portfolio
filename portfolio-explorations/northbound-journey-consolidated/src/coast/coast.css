@@ -5,11 +5,6 @@
   pointer-events: none;
 }
 .coast-paint {
-  opacity: calc(var(--coast-visible) * (1 - var(--coast-exit)));
-}
-/* If the close plates are still downloading, keep one complete landscape
-   on screen while the native scroll position continues uninterrupted. */
-[data-passing-coast]:not(:has(.horizon-passage[data-ready='true'])) .coast-paint {
   opacity: var(--coast-visible);
 }
 .coast-paint img {
@@ -22,12 +17,11 @@
   translate: calc((1 - var(--coast-arrival)) * -.7%) 0;
 }
 .coast-paint picture:nth-child(2) {
-  translate: calc((1 - var(--coast-arrival)) * 1.6% - 1.2% * var(--coast-near)) 0;
+  translate: calc((1 - var(--coast-arrival)) * 1.6%) 0;
 }
 .coast-paint picture:last-child {
   scale: 1.055;
-  translate: calc((1 - var(--coast-arrival)) * -2.2% - 2% * var(--coast-near))
-    calc((1 - var(--coast-arrival)) * -1.6% - 1.8% * var(--coast-near));
+  translate: calc((1 - var(--coast-arrival)) * -2.2%) calc((1 - var(--coast-arrival)) * -1.6%);
 }
 .swimcity-window {
   position: absolute;
