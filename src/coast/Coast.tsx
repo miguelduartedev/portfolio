@@ -111,7 +111,9 @@ function Coast({ active, paint }: { active: boolean; paint: boolean }) {
           <p>It brings the city’s open data into one place, with native maps on mobile, Leaflet on the web and directions from your location.</p>
           <dl>{features.map(([heading, detail]) => <div key={heading}><dt>{heading}</dt><dd>{detail}</dd></div>)}</dl>
           <p className="coast-stack">React Native · Expo · TypeScript · TanStack Query · Zustand</p>
-          <div className="coast-links"><a href={appUrl} target="_blank" rel="noreferrer">Visit SwimCity</a><a href="https://github.com/miguelduartedev/SwimCity" target="_blank" rel="noreferrer">GitHub</a></div>
+          <div className="project-links">
+            <a href="https://github.com/miguelduartedev/SwimCity" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
         </div>
         <Gallery />
       </ProjectWindow>

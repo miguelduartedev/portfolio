@@ -512,3 +512,21 @@
   left: auto;
   right: 0;
 }
+
+.project-links {
+  display: flex;
+  margin-top: .7em;
+  font: 650 clamp(14px, 1.08vw, 18px)/1.44 DM, sans-serif;
+}
+.project-links a {
+  padding-block: 4px;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.project-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .project-links a:hover { text-decoration-thickness: 2px; }
+}
