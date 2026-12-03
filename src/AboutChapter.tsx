@@ -19,16 +19,19 @@ export default function AboutChapter({ active }: { active: boolean }) {
           >
             <p>
               Growing up in Lisbon, I developed an early fascination with
-              geography, technology and the Nordic countries.
+              geography, technology and the world beyond Portugal, particularly
+              the Nordic countries.
             </p>
             <p>
-              Some of my favourite childhood memories are of summers spent with
-              my cousins in my grandparents' village in the Douro region of
-              northern Portugal, where my love for nature and colder climates began.
+              Some of my favourite childhood memories are of summers spent with my
+              cousins in my grandparents' village in the Douro region of northern
+              Portugal. Those years nurtured my love for nature, the outdoors and
+              colder climates.
             </p>
             <p>
-              In many ways, my love for nature and technology grew alongside
-              each other.
+              Alongside this grew a fascination with technology and digital
+              creativity, interests that would eventually shape both my
+              professional career and my decision to move north.
             </p>
           </div>
         </div>
