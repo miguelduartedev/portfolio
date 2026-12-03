@@ -43,7 +43,7 @@ function arrivalProgress(fraction: number) {
 
   // Ease the last few pixels into the settled frame at the same scroll offset.
   const arrival = (fraction - arrivalStart) / (1 - arrivalStart)
-  return fraction + 0.015 * arrival ** 2 * (1 - arrival)
+  return fraction + 0.01575 * arrival ** 2 * (1 - arrival)
 }
 
 export function locate(timeline: Timeline, offset: number) {
