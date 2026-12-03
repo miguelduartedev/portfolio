@@ -27,6 +27,11 @@
       "source": "/journey-consolidated",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/journey-consolidated/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
