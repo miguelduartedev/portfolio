@@ -25,30 +25,15 @@
 .plane-western-trees {
   left: 0;
   width: 42%;
-  translate: calc((1 - var(--night-arrival)) * 3%) 0;
+  translate: calc((1 - var(--horizon-arrival)) * 3%) 0;
 }
 .plane-eastern-trees {
   right: 0;
   width: 34%;
-  translate: calc((var(--night-arrival) - 1) * 4%) 0;
+  translate: calc((var(--horizon-arrival) - 1) * 4%) 0;
 }
 .personal-geography .rondane-paint img { object-fit: fill; }
 
-/* The coast's sky opens first. Its right cliff and near shore pass in front
-   of the night plate at successively greater depths. */
-[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
-  mask-image: linear-gradient(128deg,
-    transparent calc(-32% + 132% * var(--pass)), black calc(132% * var(--pass)));
-}
-[data-leaving-coast] .coast-paint picture:first-child { --pass: var(--coast-sky-out); }
-[data-leaving-coast] .coast-paint picture:nth-child(2) {
-  --pass: var(--coast-cliff-out);
-  translate: calc(3% * var(--coast-cliff-out)) 0;
-}
-[data-leaving-coast] .coast-paint picture:last-child {
-  translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
-  opacity: calc(1 - var(--shore-fade));
-}
 .contact-window {
   position: absolute;
   z-index: 2;

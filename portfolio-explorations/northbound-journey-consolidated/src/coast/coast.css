@@ -23,6 +23,29 @@
   scale: 1.055;
   translate: calc((1 - var(--coast-arrival)) * -2.2%) calc((1 - var(--coast-arrival)) * -1.6%);
 }
+/* Keep the cliff and its backing registered as they move past the near
+   shore. Carry one soft reveal across the composite so the painted coast
+   stays intact at the join. */
+[data-leaving-coast] .coast-paint {
+  --coast-edge: calc(-20% + 140% * var(--cliff-pass));
+  --coast-blend: 13%;
+  --coast-angle: 118deg;
+  mask-image: linear-gradient(var(--coast-angle),
+    transparent calc(var(--coast-edge) - var(--coast-blend)),
+    #000 calc(var(--coast-edge) + var(--coast-blend)));
+}
+[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
+  translate: calc(3vw * var(--cliff-pass)) 0;
+}
+[data-leaving-coast] .coast-paint picture:last-child {
+  translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
+}
+@media (orientation: portrait) {
+  [data-leaving-coast] .coast-paint {
+    --coast-angle: 102deg;
+    --coast-blend: 17%;
+  }
+}
 .swimcity-window {
   position: absolute;
   inset: var(--project-exhibit-top) var(--project-exhibit-right) max(88px, 13svh) max(7vw, 52px);
