@@ -135,6 +135,7 @@ export default function PersonalGeography({
   const madeiraVisible = p > 2.65 && p < 4.91
   const paper = rise(p, 4.11, 4.91),
     finn = rise(p, 5.04, 5.99)
+  const shoreOut = rise(p, 9.04, 9.76)
   const vars: Record<string, number> = {
     '--fjord-in': rise(p, 6.26, 6.77),
     '--fjord-pass': rise(p, 6.08, 6.86),
@@ -149,7 +150,8 @@ export default function PersonalGeography({
     '--coast-copy': rise(p, 8.65, 8.98) * (1 - rise(p, 9.02, 9.29)),
     '--coast-sky-out': rise(p, 9.12, 9.64),
     '--coast-cliff-out': rise(p, 9.18, 9.72),
-    '--shore-out': rise(p, 9.04, 9.76),
+    '--shore-out': shoreOut,
+    '--shore-registration': 1 - rise(shoreOut, 0, .4),
     '--shore-fade': rise(p, 9.43, 9.73),
     '--night-arrival': rise(p, 9.28, 9.95),
     '--contact-in': rise(p, 9.62, 9.99),
