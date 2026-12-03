@@ -174,28 +174,10 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.coast-source-panel {
-  position: absolute;
-  bottom: 100%;
+.coast-sources .source-popover-panel {
   left: 50%;
-  width: max-content;
   max-width: min(75vw, 300px);
-  padding-bottom: 5px;
   transform: translateX(-50%);
-  pointer-events: auto;
-}
-.coast-source-panel > div {
-  padding: 8px 11px;
-  background: var(--gallery-ivory);
-  border-radius: 9px;
-  box-shadow: 0 5px 16px #17251e45;
-  color: var(--gallery-green);
-  text-align: center;
-  font: 500 12px/1.55 DM, sans-serif;
-}
-.coast-source-panel a {
-  text-decoration: underline;
-  text-underline-offset: .17em;
 }
 .chapter-scene:not([inert]) .swimcity-layout :is(a,button) { pointer-events: auto; }
 .swimcity-layout :is(a,button):focus-visible {
@@ -204,7 +186,7 @@
 }
 .swimcity-layout :is(.coast-phone, .coast-gallery-cta, .screenshot-pager button, .coast-sources button):focus-visible { outline-color: #fff3cc; }
 @media (hover: hover) {
-  .coast-links a:hover, .coast-source-panel a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
+  .coast-links a:hover, .coast-sources .source-popover-note a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
   .coast-gallery-cta:hover { color: #ffd99c; }
   .coast-phone:hover { box-shadow: 0 0 0 2px #faf2d5, 0 4px 11px #272a253b; }
 }

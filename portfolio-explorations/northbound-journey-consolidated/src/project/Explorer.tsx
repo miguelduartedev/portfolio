@@ -1,3 +1,4 @@
+import SourcePopover, { ccBy, SourceLink } from '../SourcePopover'
 import countries from './world.json'
 
 const breaks = [2500, 10000, 30000, 60000]
@@ -86,13 +87,14 @@ export default function Explorer({
         </output>
       </div>
       <p className="print-source">
-        <a
-          href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"
-          target="_blank"
-          rel="noreferrer"
-        >
-          World Bank · World Development Indicators
-        </a>
+        <SourcePopover label="Source: World Bank">
+          <SourceLink href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">World Development Indicators</SourceLink>
+          <br />GDP per capita, 2024 · Adapted
+          <br />National statistical offices and central banks, OECD national accounts and World Bank staff estimates.
+          <br />
+          <SourceLink href={ccBy}>CC BY 4.0</SourceLink>
+          {' · '}<SourceLink href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">Data providers and terms</SourceLink>
+        </SourcePopover>
       </p>
     </div>
   )

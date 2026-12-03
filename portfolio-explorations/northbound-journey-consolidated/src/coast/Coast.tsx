@@ -1,5 +1,6 @@
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
+import SourcePopover, { ccBy, SourceLink } from '../SourcePopover'
 import { ProjectWindow } from '../project/ProjectWindow'
 import { useScreenshotLightbox } from '../project/ScreenshotLightbox'
 import { ScreenshotPager } from '../project/ScreenshotPager'
@@ -22,73 +23,22 @@ const features = [
 ]
 
 function Sources() {
-  const box = useRef<HTMLDivElement>(null)
-  const trigger = useRef<HTMLButtonElement>(null)
-  const [open, setOpen] = useState(false)
-  const pinned = useRef(false)
-
-  function dismiss() {
-    pinned.current = false
-    setOpen(false)
-  }
-
-  useEffect(() => {
-    if (!open) return
-    const listeners = new AbortController()
-    const { signal } = listeners
-    document.addEventListener('pointerdown', event => {
-      if (!box.current?.contains(event.target as Node)) dismiss()
-    }, { signal })
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return
-      if (box.current?.contains(document.activeElement) && document.activeElement !== trigger.current) {
-        trigger.current?.focus({ preventScroll: true })
-      }
-      dismiss()
-    }, { signal })
-    return () => listeners.abort()
-  }, [open])
-
   return (
-    <div
-      className="coast-sources"
-      ref={box}
-      onPointerEnter={event => {
-        if (event.pointerType === 'mouse') setOpen(true)
-      }}
-      onPointerLeave={() => {
-        if (!pinned.current && !box.current?.querySelector(':focus-visible')) dismiss()
-      }}
-      onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) dismiss()
-      }}
-    >
-      <button
-        type="button"
-        ref={trigger}
-        aria-expanded={open}
-        aria-controls="swimcity-sources"
-        onFocus={event => {
-          if (event.currentTarget.matches(':focus-visible')) setOpen(true)
-        }}
-        onClick={() => {
-          if (pinned.current) dismiss()
-          else {
-            pinned.current = true
-            setOpen(true)
-          }
-        }}
-      >
-        Sources
-      </button>
-      <div className="coast-source-panel" id="swimcity-sources" hidden={!open}>
-        <div>
-          <a href="https://www.hel.fi/palvelukarttaws/restpages/index_en.html" target="_blank" rel="noreferrer">City of Helsinki Service Map</a> · CC BY 4.0
-          <br />
-          <a href={import.meta.env.BASE_URL + 'credits.html#swimcity'} target="_blank" rel="noreferrer">Photos · JIP, KopterCam, Jani Karlsson and Aki Rask</a>
-        </div>
-      </div>
-    </div>
+    <SourcePopover label="Sources" className="coast-sources">
+      Data administrator: <SourceLink href="https://www.hel.fi/palvelukarttaws/restpages/index_en.html">City of Helsinki Service Map</SourceLink>
+      {' · '}<SourceLink href={ccBy}>CC BY 4.0</SourceLink>
+      <br />
+      <SourceLink href="https://commons.wikimedia.org/wiki/File:Lifebuoy_at_Mustikkamaa_beach.jpg">JIP</SourceLink>
+      {' · '}<SourceLink href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</SourceLink>
+      {' · '}<a href={base + 'mustikkamaa-adapted.jpg'} download>Adapted photo</a>
+      <br />
+      City of Helsinki photos · <SourceLink href={ccBy}>CC BY 4.0</SourceLink>
+      <br />
+      <SourceLink href="https://palvelukartta.hel.fi/en/unit/40142">KopterCam</SourceLink>
+      {' · '}<SourceLink href="https://palvelukartta.hel.fi/en/unit/40258">Jani Karlsson</SourceLink>
+      {' · '}<SourceLink href="https://palvelukartta.hel.fi/en/unit/41960">Aki Rask</SourceLink>
+      <br />Adapted photos · Sample conditions
+    </SourcePopover>
   )
 }
 

@@ -244,6 +244,9 @@
   margin-top: 6px;
   border-top: 1px solid #c6c6b6;
 }
+.data-plate .source-popover-panel {
+  max-width: min(275px, calc(100vw - 72px));
+}
 .print-source a {
   text-decoration: underline;
   text-underline-offset: 2px;

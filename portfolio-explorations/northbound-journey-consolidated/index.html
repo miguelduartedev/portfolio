@@ -149,6 +149,10 @@
         .static-artwork-attribution span {
           display: block;
         }
+        .static-source-credit {
+          margin: .6em 0;
+          font: 400 12px/1.45 system-ui, sans-serif;
+        }
         .static-artwork-attribution a {
           text-decoration: none;
         }
@@ -263,6 +267,7 @@
             <p>My career began in Lisbon and continued in Helsinki.</p>
             <p><small>38°43′ N — 60°10′ N</small></p>
             <a href="#portugal">Towards Lisbon</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
           </div>
           <p class="static-artwork-attribution">
             <span>
@@ -304,6 +309,7 @@
               integral part of my work.
             </p>
             <a href="#northward">Follow the route</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
           </div>
           <p class="static-artwork-attribution">
             <span>
@@ -326,6 +332,7 @@
             <p>April 2023</p>
             <p>I moved from Lisbon to Helsinki.</p>
             <a href="#finland">Arrive in Finland</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
           </div>
         </section>
         <section id="finland" class="static-geo">
@@ -368,6 +375,7 @@
               refactoring, testing and code review.
             </p>
             <a href="#mapsculpt">Across the Fjord</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
           </div>
           <p class="static-artwork-attribution">
             <span>
@@ -383,7 +391,12 @@
             <p><em>Create, explore and share maps.</em></p>
             <p>I independently design, develop and maintain MapSculpt, a browser-based platform for custom cartography and geographical data visualisation.</p>
             <p>Create and publish interactive maps, explore statistical indicators, colour terrain by elevation or export a map as PNG, JPEG, WebP, PDF or PowerPoint.</p>
-            <p><a href="https://mapsculpt.net/">Visit MapSculpt</a> · <a href="%BASE_URL%fjord/nordic-regions.webp">Nordic Regions editor screenshot</a> · <a href="%BASE_URL%fjord/swiss-relief.webp">Swiss elevation map</a> · <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">GDP per capita, World Bank</a></p>
+            <p><a href="https://mapsculpt.net/">Visit MapSculpt</a> · <a href="%BASE_URL%fjord/nordic-regions.webp">Nordic Regions editor screenshot</a> · <a href="%BASE_URL%fjord/swiss-relief.webp">Swiss elevation map</a></p>
+            <p class="static-source-credit">Switzerland elevation: <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> · Natural Earth · MapSculpt.</p>
+            <p class="static-source-credit"><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">World Bank · World Development Indicators</a><br />
+              GDP per capita, 2024 · Adapted<br />
+              National statistical offices and central banks, OECD national accounts and World Bank staff estimates.<br />
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">Data providers and terms</a></p>
             <a href="#vokri">A Common Language</a>
           </div>
           <p class="static-artwork-attribution"><span><cite><a href="https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Balestrand_-_NMK.2021.0108_-_National_Museum_of_Art,_Architecture_and_Design.jpg">Balestrand</a></cite> — Hans Gude, 1848<br />Photo: Børre Høstland / Nasjonalmuseet<br />Adapted · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></p>
@@ -400,7 +413,16 @@
         <section id="swimcity" class="static-geo">
           <div class="inscription"><p>Chapter 10 · Along the Coast</p><p>Personal projects</p><h2>SwimCity.</h2><p><em>Find your next swimming spot.</em></p><p>I built SwimCity to find Helsinki beaches, see water temperatures and check when algae was last reported. It combines municipal open data with location-aware discovery on iOS, Android and web.</p>
             <p><a href="%BASE_URL%coast/screens/details.webp">Mustikkamaa details</a> · <a href="%BASE_URL%coast/screens/explore.webp">Explore map</a> · <a href="%BASE_URL%coast/screens/list.webp">Beach list</a></p><p>SwimCity screenshots show sample conditions.</p>
-            <p><a href="https://swimcity-web.vercel.app/">Visit SwimCity</a> · <a href="https://github.com/miguelduartedev/SwimCity">GitHub</a> · <a href="%BASE_URL%credits.html#swimcity">Sources</a></p><a href="#contact">Beyond the Horizon</a>
+            <p><a href="https://swimcity-web.vercel.app/">Visit SwimCity</a> · <a href="https://github.com/miguelduartedev/SwimCity">GitHub</a></p>
+            <details class="static-source-credit">
+              <summary>Sources</summary>
+              Data administrator: <a href="https://www.hel.fi/palvelukarttaws/restpages/index_en.html">City of Helsinki Service Map</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://commons.wikimedia.org/wiki/File:Lifebuoy_at_Mustikkamaa_beach.jpg">JIP</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="%BASE_URL%coast/mustikkamaa-adapted.jpg" download>Adapted photo</a><br />
+              City of Helsinki photos · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://palvelukartta.hel.fi/en/unit/40142">KopterCam</a> · <a href="https://palvelukartta.hel.fi/en/unit/40258">Jani Karlsson</a> · <a href="https://palvelukartta.hel.fi/en/unit/41960">Aki Rask</a><br />
+              Adapted photos · Sample conditions
+            </details>
+            <a href="#contact">Beyond the Horizon</a>
           </div><p class="static-artwork-attribution"><cite><a href="https://open.smk.dk/en/artwork/image/KMS412">A Danish Coast</a></cite> — Johan Thomas Lundbye, 1843 · Statens Museum for Kunst</p>
         </section>
         <section id="contact">
