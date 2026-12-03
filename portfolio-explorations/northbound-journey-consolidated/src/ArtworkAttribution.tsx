@@ -81,10 +81,11 @@ const sceneArt = {
 
 type PaintedScene = keyof typeof sceneArt
 
-function PhotographCredit({ label, photographer }: { label: string; photographer: string }) {
+function PhotographCredit({ title, label, photographer }: { title: ReactNode; label: string; photographer: string }) {
   const panelId = useId()
   const wrapper = useRef<HTMLSpanElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLSpanElement>(null)
   const pinned = useRef(false)
   const [open, setOpen] = useState(false)
 
@@ -103,8 +104,7 @@ function PhotographCredit({ label, photographer }: { label: string; photographer
     }, { signal })
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return
-      const focused = document.activeElement
-      if (focused !== trigger.current && wrapper.current?.contains(focused)) {
+      if (panel.current?.contains(document.activeElement)) {
         trigger.current?.focus({ preventScroll: true })
       }
       dismiss()
@@ -126,6 +126,7 @@ function PhotographCredit({ label, photographer }: { label: string; photographer
         if (!event.currentTarget.contains(event.relatedTarget)) dismiss()
       }}
     >
+      {title}{' — '}
       <button
         ref={trigger}
         type="button"
@@ -144,7 +145,7 @@ function PhotographCredit({ label, photographer }: { label: string; photographer
           }
         }}
       >{label}</button>
-      <span className="artwork-credit-panel" id={panelId} hidden={!open}>
+      <span ref={panel} className="artwork-credit-panel" id={panelId} hidden={!open}>
         <span className="artwork-credit-note">
           Photo: {photographer} / Nasjonalmuseet
           <br />
@@ -168,17 +169,20 @@ function ArtworkAttribution({ scene, active }: { scene: PaintedScene; active: bo
         const { artist, title, year, source } = works[id]
         const label = artist + ', ' + year
         const photographer = photographers[id]
+        const titleLink = (
+          <cite>
+            <a href={source} target="_blank" rel="noopener noreferrer">{title}</a>
+          </cite>
+        )
+        if (active && photographer) {
+          return <PhotographCredit key={id} title={titleLink} label={label} photographer={photographer} />
+        }
         return (
           <span
             key={id}
             className={scene === 'fells' && id === 'koli' ? 'portrait-pine-credit' : undefined}
           >
-            <cite>
-              <a href={source} target="_blank" rel="noopener noreferrer">{title}</a>
-            </cite>
-            {' — '}{active && photographer
-              ? <PhotographCredit label={label} photographer={photographer} />
-              : <span>{label}</span>}
+            {titleLink}{' — '}<span>{label}</span>
             {id === 'danishCoast' && ' · Statens Museum for Kunst'}
           </span>
         )
