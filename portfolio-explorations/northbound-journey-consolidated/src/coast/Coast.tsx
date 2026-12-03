@@ -7,7 +7,7 @@ import './coast.css'
 const base = import.meta.env.BASE_URL + 'coast/'
 const screens = {
   details: { title: 'Mustikkamaa', description: 'Mustikkamaa on SwimCity, with sample swimming conditions' },
-  explore: { title: 'Explore', description: 'SwimCity iOS map of water temperatures around Helsinki' },
+  explore: { title: 'Explore', description: 'SwimCity iOS map with sample summer water temperatures around Helsinki' },
   list: { title: 'Beach list', description: 'SwimCity beach list with example temperatures, algae observations and update times' },
 } as const
 const screenIds = ['details', 'explore', 'list'] as const
@@ -116,7 +116,7 @@ function Gallery() {
               type="button"
               className={'coast-phone ' + positions[id]}
               aria-haspopup="dialog"
-              aria-label={'Enlarge ' + title + ' screenshot' + (id === 'explore' ? '' : ' with sample conditions')}
+              aria-label={'Enlarge ' + title + ' screenshot' + ' with sample conditions'}
               onClick={event => open(event.currentTarget, {
                 src: path + '.webp', width: 1179, height: 2556, alt: description, label: description,
               })}
