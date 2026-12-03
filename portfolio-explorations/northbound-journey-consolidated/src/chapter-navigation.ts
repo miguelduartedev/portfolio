@@ -130,7 +130,7 @@ export function connectChapterNavigation(
       curve,
       anchor,
       start: performance.now(),
-      duration: Math.min(2300, Math.max(280, 240 + 330 * curve.distance / height)),
+      duration: Math.min(2150, Math.max(280, 240 + 315 * curve.distance / height)),
       roadTop,
       expectedY: window.scrollY,
     }

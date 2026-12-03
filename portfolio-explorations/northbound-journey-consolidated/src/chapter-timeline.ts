@@ -11,7 +11,10 @@ const chapters = [
   { id: 'swimcity', rest: 0.12, transition: 0 },
 ] as const
 
-const finalRest = 0.09
+const restScale = 0.75
+const transitionScale = 0.96
+const finalRest = 0.09 * restScale
+const transitionRamp = 0.04
 export const stops = chapters.map(({ id }) => id)
 
 type Stop = (typeof stops)[number]
@@ -21,10 +24,10 @@ export function createTimeline(height: number, reading: ReadingDistances) {
   let offset = 0
   const windows = chapters.map(({ id, rest, transition }, index) => {
     const start = offset
-    const restEnd = start + rest * height
+    const restEnd = start + rest * restScale * height
     const readingDistance = reading[id] ?? 0
     const readingEnd = restEnd + readingDistance + (id === 'finland' || id === 'mapsculpt' || id === 'vokri' ? finalRest * height : 0)
-    const end = readingEnd + (transition || finalRest) * height
+    const end = readingEnd + (transition ? transition * transitionScale : finalRest) * height
     offset = end
     return {
       // The four boundaries enclose rest, reading and travel (final rest on the coast).
@@ -38,6 +41,14 @@ export function createTimeline(height: number, reading: ReadingDistances) {
 
 export type Timeline = ReturnType<typeof createTimeline>
 
+// Taper the animation velocity into and out of each resting interval.
+function transitionProgress(fraction: number) {
+  const scale = 1 - transitionRamp
+  if (fraction < transitionRamp) return fraction ** 2 / (2 * transitionRamp * scale)
+  if (fraction > 1 - transitionRamp) return 1 - (1 - fraction) ** 2 / (2 * transitionRamp * scale)
+  return (fraction - transitionRamp / 2) / scale
+}
+
 export function locate(timeline: Timeline, offset: number) {
   const { windows, scrollLength } = timeline
   const y = Math.max(0, Math.min(scrollLength, offset))
@@ -48,7 +59,7 @@ export function locate(timeline: Timeline, offset: number) {
   const boundaries = windows[chapter].boundaries
   const phase = y < boundaries[1] ? 0 : y < boundaries[2] ? 1 : 2
   const fraction = (y - boundaries[phase]) / (boundaries[phase + 1] - boundaries[phase])
-  const progress = chapter + (phase === 2 && chapter < windows.length - 1 ? fraction : 0)
+  const progress = chapter + (phase === 2 && chapter < windows.length - 1 ? transitionProgress(fraction) : 0)
   return { chapter, phase, fraction, progress }
 }
 
