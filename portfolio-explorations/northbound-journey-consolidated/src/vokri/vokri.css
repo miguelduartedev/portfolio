@@ -147,8 +147,7 @@
 .vk-exhibit .vk-phone {
   cursor: zoom-in;
 }
-.vk-switch,
-.vk-controls {
+.vk-switch {
   border-radius: 24px;
   color: #fff7e5;
   background: #233d32;
@@ -185,23 +184,8 @@
 .vk-phone.right {
   transform: translate(19%, -50%) scale(0.83) rotate(4deg);
 }
-.vk-controls {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  max-width: 100%;
+.vk-gallery .screenshot-pager {
   margin: 12px auto 0;
-  font:
-    500 13px DM,
-    sans-serif;
-  text-align: center;
-}
-.vk-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  font:
-    26px/1 Georgia,
-    serif;
 }
 .vk-match {
   background: #f7f5ef;
@@ -270,8 +254,7 @@
   outline-offset: 1px;
 }
 @media (hover: hover) {
-  .vk-switch:hover,
-  .vk-controls button:hover {
+  .vk-switch:hover {
     color: #ffe0ac;
   }
   .vk-pairs button:enabled:hover {

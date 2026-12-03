@@ -2,6 +2,7 @@ import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from '../project/ProjectWindow'
 import { useScreenshotLightbox } from '../project/ScreenshotLightbox'
+import { ScreenshotPager } from '../project/ScreenshotPager'
 import { Challenge } from './Challenge'
 import './vokri.css'
 
@@ -61,18 +62,7 @@ function Gallery() {
           )
         })}
       </div>
-      <div className="vk-controls">
-        <button
-          onClick={() => setIndex(at(-1))}
-          aria-label="Previous app design"
-        >
-          ‹
-        </button>
-        <span aria-live="polite">{title}</span>
-        <button onClick={() => setIndex(at(1))} aria-label="Next app design">
-          ›
-        </button>
-      </div>
+      <ScreenshotPager title={title} onStep={step => setIndex(at(step))} />
       {lightbox}
     </div>
   )

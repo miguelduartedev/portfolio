@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from '../project/ProjectWindow'
 import { useScreenshotLightbox } from '../project/ScreenshotLightbox'
+import { ScreenshotPager } from '../project/ScreenshotPager'
 import './coast.css'
 
 const base = import.meta.env.BASE_URL + 'coast/'
@@ -11,7 +12,6 @@ const screens = {
   list: { title: 'Beach list', description: 'SwimCity beach list with example temperatures, algae observations and update times' },
 } as const
 const screenIds = ['details', 'explore', 'list'] as const
-type ScreenId = (typeof screenIds)[number]
 const appUrl = 'https://swimcity-web.vercel.app/'
 
 const features = [
@@ -93,7 +93,8 @@ function Sources() {
 }
 
 function Gallery() {
-  const [selected, setSelected] = useState<ScreenId>('details')
+  const [index, setIndex] = useState(0)
+  const selected = screenIds[index]
   const { open, lightbox } = useScreenshotLightbox()
   const positions = selected === 'explore'
     ? { details: 'left', explore: 'front', list: 'right' }
@@ -127,13 +128,10 @@ function Gallery() {
         })}
       </div>
       <div className="coast-gallery-controls">
-        <div className="coast-selector" role="group" aria-label="Featured screenshot">
-          {screenIds.map(id => (
-            <button key={id} type="button" aria-pressed={selected === id} onClick={() => setSelected(id)}>
-              {screens[id].title}
-            </button>
-          ))}
-        </div>
+        <ScreenshotPager
+          title={screens[selected].title}
+          onStep={step => setIndex(current => (current + step + screenIds.length) % screenIds.length)}
+        />
         <Sources />
       </div>
       {lightbox}
