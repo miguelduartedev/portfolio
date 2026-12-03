@@ -6,7 +6,8 @@ if [ "${VERCEL_ENV:-}" = preview ] && {
   [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/northbound-personal-geography ] ||
   [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/northbound-personal-background ] ||
   [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/northbound-along-the-coast ] ||
-  [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/portfolio-chapter-11-sohlberg ]
+  [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/portfolio-chapter-11-sohlberg ] ||
+  [ "${VERCEL_GIT_COMMIT_REF:-}" = codex/portfolio-chapter-11-rasmussen ]
 }; then
   journey_dir=portfolio-explorations/northbound-journey-consolidated
   npm --prefix "$journey_dir" ci

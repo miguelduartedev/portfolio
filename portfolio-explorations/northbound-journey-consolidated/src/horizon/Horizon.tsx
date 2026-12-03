@@ -4,12 +4,13 @@ import { cv } from '../Journey'
 import { ProjectWindow } from '../project/ProjectWindow'
 import './horizon.css'
 
-const base = import.meta.env.BASE_URL + 'horizon/'
+const base = import.meta.env.BASE_URL + 'greenland/'
 
-function Rondane() {
-  return <div className="rondane" aria-hidden="true">
-    <div className="rondane-paint">
-      {['rondane', 'western-trees', 'eastern-trees'].map(name =>
+function Greenland() {
+  return <div className="greenland" aria-hidden="true">
+    <img className="open-water" alt="" src={base + 'offshore.webp'} />
+    <div className="greenland-paint">
+      {['distance', 'ice', 'rocks'].map(name =>
         <picture key={name} className={'plane-' + name}>
           <source media="(max-width:680px)" srcSet={base + name + '-small.webp'} />
           <img alt="" draggable="false" src={base + name + '.webp'} />
@@ -21,7 +22,7 @@ function Rondane() {
 
 function Horizon({ active }: { active: boolean }) {
   return <>
-    <Rondane />
+    <Greenland />
     <ChapterScene titleId="contact-title" active={active} art="horizon">
       <ProjectWindow name="contact">
         <div className="contact-heading">

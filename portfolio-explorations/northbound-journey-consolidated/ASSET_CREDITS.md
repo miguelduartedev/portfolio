@@ -92,10 +92,10 @@ SwimCity by Miguel Duarte. Mustikkamaa and Beach list are dark-mode iOS simulato
 
 The municipal photographs were resized and cropped for the list thumbnails. The [City of Helsinki Service Map terms](https://www.hel.fi/palvelukarttaws/restpages/index_en.html) cover API material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Example observations are app fixtures.
 
-## Beyond the Horizon · Version A
+## Beyond the Horizon · Version B
 
-Harald Sohlberg, *Winter Night in the Mountains* (*Vinternatt i Rondane*), 1914. Oil on canvas, Nasjonalmuseet, NG.M.01185. [Museum collection](https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185).
+Carl Rasmussen, *Midnight at the Coast of Greenland* (*Midnatsstemning ved den grønlandske kyst*), 1872. Oil on canvas, Statens Museum for Kunst, KMS993. [Museum collection](https://open.smk.dk/artwork/image/KMS993).
 
-The archived 6,402 × 5,638 JPEG is the Google Art Project / Google Cultural Institute reproduction. Commons marks the work and its faithful reproduction as public domain (PD-Art, Public Domain Mark 1.0). The museum's own catalogue image has a separate photo credit. [Exact reproduction and rights statement](https://commons.wikimedia.org/wiki/File:Harald_Sohlberg_-_Winter_Night_in_the_Mountains_-_Google_Art_Project.jpg).
+SMK supplied the 14,566 × 9,388 reproduction under CC0 1.0. The source JPEG carries an Adobe RGB colour profile. [Original file and reproduction rights](https://commons.wikimedia.org/wiki/File:Carl_Rasmussen,_Midnatsstemning_ved_den_gr%C3%B8nlandske_kyst,_1872,_KMS993,_Statens_Museum_for_Kunst.jpg).
 
-The original JPEG and two cropped transparent PNG masters are in `artwork/horizon/`. Run `python scripts/prepare-horizon.py` from the journey directory to reproduce the runtime WebPs. The script checks the original file's SHA-1, isolates the near trees by colour within traced envelopes, and interpolates the narrow concealed strips from surrounding paint. Stars, snowy peaks and valley retain their original registration. A crop of upper sky backs the portrait composition.
+To reproduce the registered plates, run `python scripts/prepare-greenland.py /path/to/KMS993.jpg /path/to/KMS412.jpg` from the journey directory. The script verifies the source digest, converts its colour profile to sRGB and crops the canvas edge. Transparent iceberg and near-shore masters are in `artwork/greenland/`. The rowers, hulls and reflections stay in the distance plate. The offshore passage is one uninterrupted detail from the left edge of Lundbye’s KMS412 reproduction.
