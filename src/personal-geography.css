@@ -590,7 +590,7 @@
   font-size: clamp(14px, 3.8vw, 16px);
   line-height: 1.46;
 }
-.stage[data-phone] .geographic-depth {
+.stage[data-phone] .geographic-surface {
   /* Let the map leave with its introductory space as the visitor reads. Fade
      each offset with the same progress that opens the next atlas view. */
   translate: 0 calc(-1 * (
@@ -614,5 +614,5 @@
     --geo-story-top: calc(var(--phone-content-top) + 8svh);
   }
   .stage[data-phone] .geo-profile { margin-right: 12px; }
-  .stage[data-phone] .geographic-depth { translate: none; }
+  .stage[data-phone] .geographic-surface { translate: none; }
 }

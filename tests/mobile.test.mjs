@@ -21,7 +21,16 @@ async function settled(page, id) {
 
 async function go(page, id) {
   await page.locator('.route a[href="#' + id + '"]').tap()
-  await settled(page, id)
+  try {
+    await settled(page, id)
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      hash: location.hash, active: document.querySelector('.route [aria-current]')?.hash,
+      target: document.querySelector('.road')?.dataset.navigatingTo, y: scrollY,
+      anchors: [...document.querySelectorAll('.destination')].map(el => el.offsetTop),
+    }))
+    throw new Error('Chapter tap failed for ' + id + ' ' + JSON.stringify(state), { cause: error })
+  }
 }
 
 // Move the outer document until the control is visible in the reading aperture.
