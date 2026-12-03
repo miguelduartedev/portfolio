@@ -37,6 +37,15 @@ export function createTimeline(height: number, reading: ReadingDistances) {
 
 export type Timeline = ReturnType<typeof createTimeline>
 
+function arrivalProgress(fraction: number) {
+  const arrivalStart = 0.95
+  if (fraction <= arrivalStart) return fraction
+
+  // Ease the last few pixels into the settled frame at the same scroll offset.
+  const arrival = (fraction - arrivalStart) / (1 - arrivalStart)
+  return fraction + 0.01 * arrival ** 2 * (1 - arrival)
+}
+
 export function locate(timeline: Timeline, offset: number) {
   const { windows, scrollLength } = timeline
   const y = Math.max(0, Math.min(scrollLength, offset))
@@ -47,7 +56,7 @@ export function locate(timeline: Timeline, offset: number) {
   const boundaries = windows[chapter].boundaries
   const phase = y < boundaries[1] ? 0 : 1
   const fraction = (y - boundaries[phase]) / (boundaries[phase + 1] - boundaries[phase])
-  const progress = chapter + (phase === 1 && chapter < windows.length - 1 ? fraction : 0)
+  const progress = chapter + (phase === 1 && chapter < windows.length - 1 ? arrivalProgress(fraction) : 0)
   return { chapter, phase, fraction, progress }
 }
 
