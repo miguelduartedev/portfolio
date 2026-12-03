@@ -21,6 +21,10 @@
   opacity: var(--woodland-in);
   overflow: clip;
 }
+.personal-geography[data-leaving-clearing] .vk-paint {
+  transform-origin: 78% 92%;
+  scale: calc(1 + .18 * var(--birch-pass));
+}
 .vk-paint picture {
   transform: scale(1.025);
 }
@@ -28,18 +32,26 @@
   transform: translateY(calc((1 - var(--woodland-in)) * 2.2%)) scale(1.025);
 }
 .vk-paint picture:last-child {
+  scale: calc(1 + .035 * var(--birch-pass, 0));
+  translate: 0 calc(-1% * var(--birch-pass, 0));
   transform: translate(
       calc((1 - var(--woodland-in)) * -2%),
       calc((1 - var(--woodland-in)) * 4%)
     )
     scale(1.025);
 }
+.personal-geography[data-leaving-clearing] .vk-environment {
+  /* Open the sky from the seaward side while the near birch still crosses the slope. */
+  mask-image: linear-gradient(104deg,
+    transparent calc(-32% + 132% * var(--woodland-out)),
+    black calc(132% * var(--woodland-out)));
+}
 .vk-paint img {
   object-position: center top;
 }
 .vokri-window {
   position: absolute;
-  inset: max(64px, 9svh) max(6.7vw, 55px) max(90px, 13svh);
+  inset: var(--project-exhibit-top) var(--project-exhibit-right) max(90px, 13svh);
   overflow: clip;
   opacity: var(--vokri-in);
 }
@@ -103,8 +115,8 @@
   font-size: 14px;
 }
 .vk-exhibit {
-  width: min(36vw, 475px);
-  margin-block-start: clamp(18px, calc(16svh - 64px), 8svh);
+  width: var(--project-exhibit-width);
+  margin-block-start: var(--project-exhibit-offset);
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -135,8 +147,7 @@
 .vk-exhibit .vk-phone {
   cursor: zoom-in;
 }
-.vk-switch,
-.vk-controls {
+.vk-switch {
   border-radius: 24px;
   color: #fff7e5;
   background: #233d32;
@@ -148,7 +159,7 @@
   padding: 11px 20px;
 }
 .vk-phones {
-  height: clamp(255px, 37svh, 396px);
+  height: var(--project-phone-height);
   position: relative;
 }
 .vk-phone {
@@ -173,23 +184,8 @@
 .vk-phone.right {
   transform: translate(19%, -50%) scale(0.83) rotate(4deg);
 }
-.vk-controls {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  max-width: 100%;
+.vk-gallery .screenshot-pager {
   margin: 12px auto 0;
-  font:
-    500 13px DM,
-    sans-serif;
-  text-align: center;
-}
-.vk-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  font:
-    26px/1 Georgia,
-    serif;
 }
 .vk-match {
   background: #f7f5ef;
@@ -258,8 +254,7 @@
   outline-offset: 1px;
 }
 @media (hover: hover) {
-  .vk-switch:hover,
-  .vk-controls button:hover {
+  .vk-switch:hover {
     color: #ffe0ac;
   }
   .vk-pairs button:enabled:hover {

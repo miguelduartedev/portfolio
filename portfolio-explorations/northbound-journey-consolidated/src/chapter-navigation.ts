@@ -130,7 +130,7 @@ export function connectChapterNavigation(
       curve,
       anchor,
       start: performance.now(),
-      duration: Math.min(2300, Math.max(280, 240 + 330 * curve.distance / height)),
+      duration: Math.min(2150, Math.max(280, 240 + 315 * curve.distance / height)),
       roadTop,
       expectedY: window.scrollY,
     }
@@ -156,9 +156,11 @@ export function connectChapterNavigation(
 
   return {
     refreshDestination(timeline: Timeline) {
-      if (!travel || travel.anchor.id !== 'vokri') return
+      if (!travel) return
+      const { anchor } = travel
+      const index = stops.findIndex(id => id === anchor.id)
       const now = performance.now()
-      travel.curve = travelCurve(timeline, window.scrollY - travel.roadTop, timeline.windows[8].anchor)
+      travel.curve = travelCurve(timeline, window.scrollY - travel.roadTop, timeline.windows[index].anchor)
       travel.expectedY = window.scrollY
       travel.duration = Math.max(200, travel.start + travel.duration - now)
       travel.start = now

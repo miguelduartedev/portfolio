@@ -25,6 +25,7 @@ const names = [
   'A New Home',
   'Across the Fjord',
   'A Common Language',
+  'Along the Coast',
 ]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
@@ -140,7 +141,9 @@ export default function Journey() {
       const styles = getComputedStyle(road)
       const project = shell.querySelector<HTMLElement>('.fjord-layout')
       const clearing = shell.querySelector<HTMLElement>('.vokri-layout')
+      const coast = shell.querySelector<HTMLElement>('.swimcity-layout')
       const next = createTimeline(height, {
+        swimcity: coast ? Math.max(0, coast.offsetHeight - coast.parentElement!.clientHeight) : 0,
         vokri: clearing ? Math.max(0, clearing.offsetHeight - clearing.parentElement!.clientHeight) : 0,
         mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
         fells: Math.max(0, career.offsetHeight - careerWindow.clientHeight),
@@ -156,6 +159,7 @@ export default function Journey() {
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
+      shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].boundaries[1]))
       shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].boundaries[1]))
       shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
       const lisbon = camera(width, height, 4, 0, 0)
@@ -169,7 +173,7 @@ export default function Journey() {
           window.scrollTo({ top: roadTop + offset, behavior: 'instant' })
         }
       }
-      if (previousTimeline && previousTimeline.windows[8].anchor !== next.windows[8].anchor) navigation.refreshDestination(next)
+      if (previousTimeline && next.windows.some((window, i) => previousTimeline.windows[i].anchor !== window.anchor)) navigation.refreshDestination(next)
       return next
     }
     const update = (now: number) => {
@@ -194,6 +198,7 @@ export default function Journey() {
         previousProgress = p
         shell.dataset.geography = String(shown > 2)
         shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
+        shell.style.setProperty('--chapter-position', String(p))
         shell.style.setProperty('--journey-progress', String(p / (stops.length - 1)))
         setGeoProgress((previous) =>
           p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
@@ -217,6 +222,8 @@ export default function Journey() {
       )
       const [, projectRest] = timeline.windows[7].boundaries
       shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, timeline.windows[7].readingDistance)) + 'px')
+      const [, coastRest] = timeline.windows[9].boundaries
+      shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastRest, timeline.windows[9].readingDistance)) + 'px')
       const [, vokriRest] = timeline.windows[8].boundaries
       shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriRest, timeline.windows[8].readingDistance)) + 'px')
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
@@ -318,7 +325,7 @@ export default function Journey() {
               aria-label={names[i]}
               aria-current={current === i ? 'step' : undefined}
             >
-              <span>0{i + 1}</span>
+              <span>{String(i + 1).padStart(2, '0')}</span>
               <i />
             </a>
           ))}
@@ -331,7 +338,7 @@ export default function Journey() {
           )}
           <div className="chapter">
             <span className="micro">
-              Chapter 0{current + 1} <b>/</b> 0{stops.length}
+              Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
             </span>
             <strong>{names[current]}</strong>
           </div>

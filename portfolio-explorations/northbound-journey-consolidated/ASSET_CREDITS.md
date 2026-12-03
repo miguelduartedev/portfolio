@@ -78,3 +78,16 @@ All seven gallery designs are direct **3×, 1,170 × 2,532** renders of individu
 | Home in dark appearance | 593:3856 |
 
 The standalone React sample follows the matching tile, progress and type treatments of 551:1961. Its pairs use the curated Finnish catalogue entries for näkökulma (perspective), perustella (to justify), tavoitella (to pursue), harkita (to consider) and neuvotella (to negotiate). The gallery presents product designs. The exercise uses no personal study records. [Vokri catalogue](https://github.com/miguelduartedev/vokri/blob/e266657ef13d4df63b68e0d5bcc033a43efbeb0c/docs/curriculum/vocabulary/finnish_2000_curated.csv).
+
+## Chapter 10 · Along the Coast
+
+Johan Thomas Lundbye, *A Danish Coast. View from Kitnæs on Roskilde Fjord* (1843), Statens Museum for Kunst, KMS412. The [museum object](https://open.smk.dk/en/artwork/image/KMS412) and [object API](https://api.smk.dk/api/v1/art?object_number=KMS412) identify the work. The API marks it public domain and specifies [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/). The [supplied Commons reproduction](https://commons.wikimedia.org/wiki/File:Johan_Thomas_Lundbye,_En_dansk_kyst_Motiv_fra_Kitn%C3%A6s_ved_Roskilde_Fjord,_1843,_KMS412,_Statens_Museum_for_Kunst.jpg) measures 7292 × 5329. The source colours are preserved. The register-aligned distant sky, cliff and shore use colour-refined silhouette masks and reflected source pixels along concealed margins. Figures and cart remain attached to the beach. The two transparent PNG masters are under `artwork/coast`; responsive WebPs are under `public/coast`. Run `scripts/prepare-coast.py` with the original JPEG to recreate the plates.
+
+SwimCity by Miguel Duarte. Mustikkamaa and Beach list are dark-mode iOS simulator captures of the native app using the repository’s built-in demo observations. The app rendered the values, timestamps and status badges. Photos were supplied in a disposable capture checkout. Explore uses the broader [original iOS capture](https://github.com/miguelduartedev/SwimCity/blob/main/screenshots/ios-explore-temperature-overview.png). Only its numbered markers were retouched, using the native demo capture’s 18–20°C marker labels and colours to show illustrative summer conditions. Marker positions, the no-reading marker and the embedded Apple Maps attribution are preserved. The image is included on the basis of the portfolio owner’s permission for the Apple Maps imagery.
+
+- *Lifebuoy at Mustikkamaa beach*, [JIP / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lifebuoy_at_Mustikkamaa_beach.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The cropped and resized rendition in the detail and list screens is shared under the same licence.
+- [Hietaranta](https://palvelukartta.hel.fi/en/unit/40142), © City of Helsinki / KopterCam.
+- [Aurinkolahti](https://palvelukartta.hel.fi/en/unit/40258), © Jani Karlsson / City of Helsinki.
+- [Pikkukoski](https://palvelukartta.hel.fi/en/unit/41960), © Aki Rask / City of Helsinki.
+
+The municipal photographs were resized and cropped for the list thumbnails. The [City of Helsinki Service Map terms](https://www.hel.fi/palvelukarttaws/restpages/index_en.html) cover API material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Example observations are app fixtures.
