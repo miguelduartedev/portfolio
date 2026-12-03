@@ -52,14 +52,15 @@ function Fjord({ active, paint }: { active: boolean; paint: boolean }) {
             <h2 id="project-title">MapSculpt.</h2>
             <p className="fjord-sub">Create, explore and share maps.</p>
             <p>
-              Born from my interest in geography, MapSculpt is a browser-based
+              Born from my interest in geography, MapSculpt is a multilingual web
               platform for creating custom maps, visualising geographical data
               and exploring the world through cartography.
             </p>
             <p>
-              I design, develop and maintain the platform independently,
-              combining software engineering, cartography, data visualisation
-              and product design.
+              Designed, developed and maintained independently, it offers over
+              100 interactive map editors, advanced export tools, interactive map
+              publishing and geographic data exploration, with a growing
+              audience of over 5,000 monthly visitors.
             </p>
             <dl>
               {features.map(([title, copy]) => (
