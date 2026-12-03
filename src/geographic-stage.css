@@ -66,3 +66,7 @@
   .stage .route { top: max(66px, calc(50% - 115px)); gap: 1px; }
   .stage .route a { height: min(20px, 4.7svh); }
 }
+
+.stage[data-phone] .intro {
+  top: calc(var(--phone-content-top) + .47 * (var(--phone-height) - var(--phone-content-top) - var(--phone-content-bottom)));
+}

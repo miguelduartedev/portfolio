@@ -398,3 +398,47 @@
   .editor-image { max-height: calc(100cqh - 12px); align-self: center; }
   .personal-geography .editor-image img { max-height: calc(100cqh - 12px); }
 }
+
+.stage[data-phone] .fjord-story dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.stage[data-phone] .specimen {
+  max-width: 560px;
+  justify-self: center;
+}
+.stage[data-phone] .specimen-modes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 6px;
+}
+.stage[data-phone] .atlas-plate,
+.stage[data-phone] :is(.editor-plate, .relief-plate, .data-plate) {
+  height: auto;
+}
+.stage[data-phone] :is(.editor-plate, .relief-plate, .data-plate) {
+  grid-template-rows: none;
+  gap: 8px;
+}
+.stage[data-phone] :is(.editor-image, .editor-image img, .terrain-print, .world-print) {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.stage[data-phone] .editor-links {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.stage[data-phone] .data-plate .source-popover-panel {
+  max-width: min(275px, calc(100vw - var(--phone-content-left) - var(--phone-content-right) - 30px));
+}
+@media (orientation: landscape) {
+  .stage[data-phone] .specimen {
+    max-width: 460px;
+  }
+  .stage[data-phone] :is(.editor-image img, .terrain-print) {
+    max-height: max(115px, 100svh - 263px);
+    object-fit: contain;
+  }
+}

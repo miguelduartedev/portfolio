@@ -1,4 +1,4 @@
-import { narrowProject, vokriScreenSizes } from '../journey-assets'
+import { narrowProject, vokriPortrait, vokriScreenSizes } from '../journey-assets'
 import { memo, useState } from 'react'
 import { ChapterScene } from '../ArtworkAttribution'
 import { ProjectWindow } from '../project/ProjectWindow'
@@ -76,6 +76,7 @@ function Vokri({ active, paint }: { active: boolean; paint: boolean }) {
           <div className="vk-paint">
             {['woodland', 'clearing', 'birch'].map((name) => (
               <picture key={name}>
+                <source media={vokriPortrait} srcSet={base + name + '-portrait.webp'} />
                 <source
                   media={narrowProject}
                   srcSet={base + name + '-small.webp'}

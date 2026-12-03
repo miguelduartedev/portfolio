@@ -529,3 +529,90 @@
 @media (hover: hover) {
   .project-links a:hover { text-decoration-thickness: 2px; }
 }
+
+/* These wrappers add a reading interval to the two shorter atlas chapters on phones. */
+:is(.entry-3, .entry-5) :is(.geo-profile-window, .geo-profile) {
+  display: contents;
+}
+
+.stage[data-phone] .geo-entry {
+  inset: var(--phone-content-top) 0 auto;
+  width: 100%;
+  max-width: none;
+  height: calc(var(--phone-height) - var(--phone-content-top) - var(--phone-content-bottom));
+}
+/* Let the soft ink support extend beyond the reading window. Only the text
+   is clipped at the header and footer as the reader moves through it. */
+.stage[data-phone] .geo-entry::before {
+  top: max(-36px, calc(var(--geo-story-top) - var(--phone-content-top) - var(--geo-reading) - 38px));
+  right: -14%;
+  bottom: -34px;
+  left: -20%;
+  background: radial-gradient(ellipse at 42% 52%, #182320da 5%, #182320a8 40%, transparent 76%);
+}
+.stage[data-phone] .entry-5::before {
+  background: radial-gradient(ellipse at 40% 53%, #ede3cb 7%, #ede3cbc9 37%, transparent 73%);
+}
+.stage[data-phone] .geo-profile-window {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.stage[data-phone] .geo-profile {
+  display: flow-root;
+  position: relative;
+  margin-inline: var(--phone-content-left) var(--phone-content-right);
+  padding-block: max(0px, var(--geo-story-top) - var(--phone-content-top)) 6px;
+  transform: translateY(calc(-1 * var(--geo-reading, 0px)));
+}
+.stage[data-phone] .entry-3 {
+  --geo-story-top: calc(40svh + .94 * min(43vw, 25svh) + clamp(0.5svh, 25.5svh - 43vw, 7.5svh) + 14px - var(--phone-atlas-rise));
+  --geo-reading: var(--world-reading-px, 0px);
+}
+.stage[data-phone] .entry-4 {
+  --geo-story-top: calc(var(--lisbon-map-bottom) + 6px - var(--phone-atlas-rise));
+  --geo-reading: var(--lisbon-reading-px, 0px);
+}
+.stage[data-phone] .entry-5 {
+  --geo-story-top: 60svh;
+  --geo-reading: var(--northward-reading-px, 0px);
+}
+.stage[data-phone] .entry-6 {
+  --geo-story-top: calc(var(--finland-map-bottom) + 6px - var(--phone-atlas-rise));
+  --geo-reading: var(--finland-reading-px, 0px);
+}
+.stage[data-phone] .geo-entry h2 {
+  font-size: clamp(44px, 12.6vw, 62px);
+  margin: .13em 0 .22em;
+}
+.stage[data-phone] .geo-entry p:not(.geo-kicker, .geo-employment, .geo-dateline) {
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.46;
+}
+.stage[data-phone] .geographic-depth {
+  /* Let the map leave with its introductory space as the visitor reads. Fade
+     each offset with the same progress that opens the next atlas view. */
+  translate: 0 calc(-1 * (
+    var(--phone-atlas-rise) * var(--world-in) * (1 - var(--paper) + var(--fin)) +
+    min(70svh, var(--world-reading-px, 0px)) * (1 - var(--city)) +
+    min(65svh, var(--lisbon-reading-px, 0px)) * var(--madeira-map) +
+    min(65svh, var(--northward-reading-px, 0px)) * var(--paper) * (1 - var(--fin)) +
+    min(65svh, var(--finland-reading-px, 0px)) * var(--fin) * (1 - var(--map-exit))
+  ));
+}
+
+.stage[data-phone] .personal-geography {
+  --phone-atlas-rise: clamp(18px, 8svh, 54px);
+}
+@media (orientation: landscape) {
+  .stage[data-phone] .geo-entry {
+    --geo-story-top: var(--phone-content-top);
+    width: 47%;
+  }
+  .stage[data-phone] :is(.entry-3, .entry-5) {
+    --geo-story-top: calc(var(--phone-content-top) + 8svh);
+  }
+  .stage[data-phone] .geo-profile { margin-right: 12px; }
+  .stage[data-phone] .geographic-depth { translate: none; }
+}

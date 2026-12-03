@@ -147,3 +147,36 @@
     --shore-width: min(43vw, 72svh);
   }
 }
+
+.about-window { display: contents; }
+
+.stage[data-phone] .about-window {
+  display: block;
+  position: absolute;
+  top: var(--phone-content-top);
+  left: var(--phone-content-left);
+  right: var(--phone-content-right);
+  height: calc(var(--phone-height) - var(--phone-content-top) - var(--phone-content-bottom) - min(8svh, 64px));
+  overflow: clip;
+}
+.stage[data-phone] .about-copy {
+  position: static;
+  width: auto;
+  display: flow-root;
+  transform: translateY(calc(-1 * var(--about-reading, 0px)));
+}
+.stage[data-phone] .about-body {
+  padding: 0;
+  overflow: visible;
+  font-size: clamp(14px, 3.8vw, 16px);
+  line-height: 1.46;
+}
+.stage[data-phone] .edelfelt-shore {
+  --shore-width: min(80vw, 35svh);
+  bottom: calc(var(--footer-bottom) + 10px);
+}
+
+@media (orientation: landscape) {
+  .stage[data-phone] .about-window { right: 45%; }
+  .stage[data-phone] .edelfelt-shore { --shore-width: min(41vw, 72svh); }
+}

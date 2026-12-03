@@ -121,3 +121,26 @@
 @media (max-height: 530px) and (orientation: landscape) {
   .contact-window { top: 65px; }
 }
+
+.stage[data-phone] .contact-layout {
+  min-height: 0;
+}
+.stage[data-phone] .contact-actions a {
+  padding-inline: clamp(12px, 4vw, 22px);
+  white-space: nowrap;
+}
+
+@media (orientation: portrait) {
+  .stage[data-phone] .contact-window {
+    /* Centre the closing words within the sky, independently of the rail. */
+    inset-inline: max(var(--phone-content-left), var(--phone-content-right));
+  }
+  .stage[data-phone] .contact-layout {
+    justify-content: flex-start;
+    padding-block: clamp(4px, 1.6svh, 16px) 5px;
+    gap: clamp(12px, 2.8svh, 24px);
+  }
+  .stage[data-phone] .rondane-paint {
+    width: max(111%, 52lvh);
+  }
+}

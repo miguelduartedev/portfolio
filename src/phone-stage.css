@@ -1,0 +1,85 @@
+/* Only the painting needs the full, toolbar-retracted screen. The sticky pin
+   has no intrinsic height, so the last chapter can fill either toolbar state. */
+.stage-pin { display: contents; }
+.viewport-ruler { display: none; }
+.road[data-phone] {
+  --phone-height: 100dvh;
+  --phone-small-height: 100svh;
+  height: calc(var(--scroll-length, 0px) + var(--phone-height));
+  overflow: clip;
+  overflow-anchor: none;
+}
+.road[data-phone] .viewport-ruler {
+  display: block;
+  position: absolute;
+  width: 0;
+  height: var(--phone-small-height);
+  visibility: hidden;
+  pointer-events: none;
+}
+.road[data-phone] .stage-pin {
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 0;
+}
+.stage[data-phone] {
+  position: relative;
+  height: 100lvh;
+  --phone-header-top: max(10px, env(safe-area-inset-top));
+  --phone-foot-inset: max(10px, env(safe-area-inset-bottom));
+  --footer-bottom: calc(100lvh - var(--phone-height) + var(--phone-foot-inset));
+  --phone-content-top: calc(var(--phone-header-top) + 48px);
+  --phone-content-bottom: calc(var(--phone-foot-inset) + 82px);
+  --phone-content-left: max(5.5vw, env(safe-area-inset-left));
+  --phone-content-right: max(38px, env(safe-area-inset-right));
+}
+.stage[data-phone] > header {
+  top: var(--phone-header-top);
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+}
+.stage[data-phone] > footer,
+.stage[data-phone] > .stage-attributions {
+  --pad: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+.stage[data-phone] > .route {
+  right: max(4px, env(safe-area-inset-right));
+  top: calc((var(--phone-height) + var(--phone-content-top) - var(--phone-content-bottom)) / 2);
+  translate: 0 -50%;
+  gap: 0;
+}
+.stage[data-phone] .route a {
+  height: clamp(12px, calc((var(--phone-height) - var(--phone-content-top) - var(--phone-content-bottom)) / 11), 24px);
+  gap: 3px;
+  min-width: 28px;
+}
+.stage[data-phone] .route i { width: 6px; }
+.stage[data-phone] .route [aria-current] i { width: 12px; }
+.stage[data-phone] .route span { font-size: 8px; }
+@media (orientation: landscape) {
+  .stage[data-phone] {
+    --phone-header-top: max(6px, env(safe-area-inset-top));
+    --phone-foot-inset: max(6px, env(safe-area-inset-bottom));
+    --phone-content-bottom: calc(var(--phone-foot-inset) + 61px);
+    --phone-content-right: max(42px, calc(env(safe-area-inset-right) + 35px));
+  }
+}
+
+.stage[data-phone] .intro {
+  --phone-content-bottom: calc(var(--phone-foot-inset) + 128px);
+}
+@media (max-width: 359px) {
+  .stage[data-phone] > header {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+  .stage[data-phone] .signature { font-size: 28px; }
+  .stage[data-phone] > header nav,
+  .stage[data-phone]:not([data-crossing='lake']) > header nav { gap: 4px; }
+  /* Both of these chapter titles wrap to a second footer line at 320px. */
+  .stage[data-phone] :is(.entry-3, .contact-window) {
+    --phone-content-bottom: calc(var(--phone-foot-inset) + 107px);
+  }
+}
