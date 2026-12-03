@@ -3,7 +3,7 @@ import CvLink from './CvLink'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
-import { AttributionHost, ChapterScene } from './ArtworkAttribution'
+import { AttributionHost, ChapterScene, OpeningArtworkCredits } from './ArtworkAttribution'
 import { connectChapterNavigation } from './chapter-navigation'
 import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
@@ -75,6 +75,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
     () => window.scrollY < openingScrollThreshold && ['', '#forest'].includes(location.hash),
   )
   const [current, setCurrent] = useState(0)
+  const [isPhone, setIsPhone] = useState(() => matchMedia(phoneLayout).matches)
   const [geoProgress, setGeoProgress] = useState<number | null>(null)
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -323,7 +324,11 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
     readingObserver.observe(ruler)
     const toolbarResize = () => { if (phone.matches) fitPhone() }
     visible?.addEventListener('resize', toolbarResize)
-    phone.addEventListener('change', resize)
+    const changePhoneLayout = () => {
+      setIsPhone(phone.matches)
+      resize()
+    }
+    phone.addEventListener('change', changePhoneLayout)
     window.addEventListener('projectlayout', resize)
     readingObserver.observe(career)
     readingObserver.observe(careerWindow)
@@ -336,7 +341,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       window.removeEventListener('projectlayout', resize)
       readingObserver.disconnect()
       visible?.removeEventListener('resize', toolbarResize)
-      phone.removeEventListener('change', resize)
+      phone.removeEventListener('change', changePhoneLayout)
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', request)
@@ -363,7 +368,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           <div className="wash" />
           <div className="wash fell-wash" />
           <AttributionHost value={attributionHost}>
-            <ChapterScene titleId="intro-title" active={current === 0} art="forest">
+            <ChapterScene titleId="intro-title" active={current === 0} art={isPhone ? undefined : 'forest'}>
               <div className="intro" ref={intro}>
                 <p className="eyebrow">
                   <i />Personal Portfolio
@@ -429,6 +434,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
                 Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
               </span>
               <strong>{names[current]}</strong>
+              {isPhone && current === 0 && <OpeningArtworkCredits />}
               {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
             </div>
           </footer>

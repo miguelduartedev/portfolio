@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import SourcePopover, { SourceLink } from './SourcePopover'
 import './artwork-attribution.css'
 
 export const AttributionHost = createContext<HTMLDivElement | null>(null)
@@ -88,6 +89,23 @@ const sceneArt = {
 } as const satisfies Record<string, { stop: number; works: readonly Work[] }>
 
 type PaintedScene = keyof typeof sceneArt
+
+export function OpeningArtworkCredits() {
+  return (
+    <p className="artwork-attribution opening-credits">
+      <SourcePopover label="Artwork credits">
+        {sceneArt.forest.works.map(id => {
+          const { title, artist, year, source } = works[id]
+          return (
+            <span key={id}>
+              <cite><SourceLink href={source}>{title}</SourceLink></cite> — {artist}, {year}
+            </span>
+          )
+        })}
+      </SourcePopover>
+    </p>
+  )
+}
 
 function PhotographCredit({ title, label, photographer }: { title: ReactNode; label: string; photographer: string }) {
   const panelId = useId()
