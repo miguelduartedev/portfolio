@@ -1,0 +1,121 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.4",
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "renderer": "webgl",
+      "initialGeographyRequests": 0,
+      "selected": [
+        "26.9 people/km²"
+      ],
+      "links": [
+        "https://mapsculpt.net/",
+        "http://127.0.0.1:4353/journey-consolidated/maps/mapsculpt-density.webp",
+        "http://127.0.0.1:4353/journey-consolidated/#lake",
+        "http://127.0.0.1:4353/journey-consolidated/#fells",
+        "https://flowcv.com/resume/ufj2gfikvl",
+        "http://127.0.0.1:4353/journey-consolidated/credits.html"
+      ],
+      "finlandTextBottom": 747,
+      "toolsTop": 841
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "renderer": "webgl",
+      "initialGeographyRequests": 0,
+      "selected": [
+        "26.9 people/km²"
+      ],
+      "links": [
+        "https://mapsculpt.net/",
+        "http://127.0.0.1:4353/journey-consolidated/maps/mapsculpt-density.webp",
+        "http://127.0.0.1:4353/journey-consolidated/#lake",
+        "http://127.0.0.1:4353/journey-consolidated/#fells",
+        "https://flowcv.com/resume/ufj2gfikvl",
+        "http://127.0.0.1:4353/journey-consolidated/credits.html"
+      ],
+      "finlandTextBottom": 664,
+      "toolsTop": 741
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "renderer": "webgl",
+      "initialGeographyRequests": 0,
+      "selected": [
+        "26.9 people/km²"
+      ],
+      "links": [
+        "https://mapsculpt.net/",
+        "http://127.0.0.1:4353/journey-consolidated/maps/mapsculpt-density.webp",
+        "http://127.0.0.1:4353/journey-consolidated/#lake",
+        "http://127.0.0.1:4353/journey-consolidated/#fells",
+        "https://flowcv.com/resume/ufj2gfikvl",
+        "http://127.0.0.1:4353/journey-consolidated/credits.html"
+      ],
+      "finlandTextBottom": 701,
+      "toolsTop": 723
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "renderer": "webgl",
+      "initialGeographyRequests": 0,
+      "selected": [
+        "26.9 people/km²"
+      ],
+      "links": [
+        "https://mapsculpt.net/",
+        "http://127.0.0.1:4353/journey-consolidated/maps/mapsculpt-density.webp",
+        "http://127.0.0.1:4353/journey-consolidated/#lake",
+        "http://127.0.0.1:4353/journey-consolidated/#fells",
+        "https://flowcv.com/resume/ufj2gfikvl",
+        "http://127.0.0.1:4353/journey-consolidated/credits.html"
+      ],
+      "finlandTextBottom": 612,
+      "toolsTop": 619
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "renderer": "webgl",
+      "initialGeographyRequests": 0,
+      "selected": [
+        "26.9 people/km²"
+      ],
+      "links": [
+        "https://mapsculpt.net/",
+        "http://127.0.0.1:4353/journey-consolidated/maps/mapsculpt-density.webp",
+        "http://127.0.0.1:4353/journey-consolidated/#lake",
+        "http://127.0.0.1:4353/journey-consolidated/#fells",
+        "https://flowcv.com/resume/ufj2gfikvl",
+        "http://127.0.0.1:4353/journey-consolidated/credits.html"
+      ],
+      "finlandTextBottom": 324,
+      "toolsTop": 334
+    }
+  ],
+  "errors": [],
+  "noScript": [
+    [
+      "http://127.0.0.1:4353/journey-consolidated/geography/static/world-mobile.webp",
+      390
+    ],
+    [
+      "http://127.0.0.1:4353/journey-consolidated/geography/static/lisboa-mobile.webp",
+      390
+    ],
+    [
+      "http://127.0.0.1:4353/journey-consolidated/geography/static/northward-mobile.webp",
+      390
+    ],
+    [
+      "http://127.0.0.1:4353/journey-consolidated/geography/static/finland-mobile.webp",
+      390
+    ]
+  ],
+  "canvasDisabled": true
+}

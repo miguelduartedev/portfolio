@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 4342 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 4352 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4343 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 4353 --strictPort"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "^5.2.0",

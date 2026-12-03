@@ -1,0 +1,32 @@
+{
+  "touch": {
+    "longitudeBefore": 6.4832,
+    "longitudeAfter": -55.7798,
+    "horizontalDragScrollDelta": 0,
+    "verticalSwipeScrollDelta": 125
+  },
+  "axe": {
+    "forest": [],
+    "lake": [],
+    "fells": [],
+    "world": [],
+    "portugal": [],
+    "northward": [],
+    "finland": []
+  },
+  "credits": true,
+  "fonts": [
+    [
+      "Passage",
+      "loaded"
+    ],
+    [
+      "Passage",
+      "loaded"
+    ],
+    [
+      "DM",
+      "loaded"
+    ]
+  ]
+}

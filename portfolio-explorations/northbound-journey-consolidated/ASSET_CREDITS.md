@@ -27,3 +27,16 @@ DM Sans and Instrument Serif are self-hosted, with unmodified Latin WOFF2 subset
 The descriptions of Miguel’s work draw on his [portfolio](https://miguelduartedev.github.io/portfolio/) and [CV](https://flowcv.com/resume/ufj2gfikvl).
 
 Consolidation uses the exact V1 runtime plates for the forest and lake. The passing pine and V2 highland plates are byte-identical across the reviewed commits. The static fells images come from V2.
+
+## A Personal Geography
+
+The globe foreground includes a small transparent repair traced from the same Nasjonalmuseet photograph of Gude’s *Norwegian Highlands*. The original brushwork restores the pointing hand. [Preparation script](scripts/prepare-pointing-hand.py)
+
+Johan Fredrik Eckersberg’s *View of Funchal, Madeira* (1854) and Ferdinand von Wright’s *View from Haminalahti* supply the architecture and environmental layers. The terrestrial globe uses geographic data. The highlands behind it reuse the credited Gude composition. The divided compass circle is original vector linework.
+
+- [Funchal source, rights and layer preparation](docs/funchal.md)
+- [Finnish National Gallery reproduction and layer preparation](docs/haminalahti.md)
+- [Geographic datasets, texture preparation and projections](docs/geography.md)
+- [Career source](https://flowcv.com/resume/ufj2gfikvl). The move date comes from Miguel’s brief.
+
+All runtime imagery is local. No generative imagery was used.

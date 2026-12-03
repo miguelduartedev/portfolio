@@ -1,13 +1,41 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { Experience } from './Fells'
 import './crossing.css'
 import MapChapter from './MapChapter'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
 
+import './geographic-stage.css'
+
+const PersonalGeography = lazy(() => import('./PersonalGeography'))
 export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
-const stops = ['forest', 'lake', 'fells']
-const names = ['Into the North', 'Across the Water', 'Beyond the Fells']
+const stops = [
+  'forest',
+  'lake',
+  'fells',
+  'world',
+  'portugal',
+  'northward',
+  'finland',
+]
+const names = [
+  'Into the North',
+  'Across the Water',
+  'Beyond the Fells',
+  'Two Places. One Journey.',
+  'Lisboa',
+  'Northward',
+  'A New Home',
+]
+const onwards = [
+  'Scroll to travel',
+  'On to the fells',
+  'Discover the globe',
+  'Towards Lisboa',
+  'Follow the route',
+  'Arrive in Finland',
+  'Return to forest',
+]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
   return t * t * (3 - 2 * t)
@@ -38,6 +66,7 @@ export default function Journey() {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
+  const [geoProgress, setGeoProgress] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -72,20 +101,41 @@ export default function Journey() {
 
   useLayoutEffect(() => {
     let frame = 0
+    const anchors = Array.from(
+      track.current!.querySelectorAll<HTMLElement>('.destination'),
+    )
+    let offsets: number[] = []
+    const measure = () => {
+      offsets = anchors.map((anchor) => anchor.offsetTop)
+    }
+    measure()
     const update = () => {
       frame = 0
       const shell = stage.current!,
         road = track.current!
-      const p = Math.max(
-        0,
-        Math.min(
-          2,
-          (2 * -road.getBoundingClientRect().top) /
-            (road.offsetHeight - shell.offsetHeight),
-        ),
-      )
+      const offset = Math.max(0, -road.getBoundingClientRect().top)
+      let segment = 2
+      while (segment < stops.length - 2 && offset > offsets[segment + 1])
+        segment++
+      // Preserve the approved 320svh timeline before entering the unequal atlas legs.
+      const p =
+        offset <= offsets[2]
+          ? (2 * offset) / offsets[2]
+          : Math.min(
+              6,
+              segment +
+                (offset - offsets[segment]) /
+                  (offsets[segment + 1] - offsets[segment]),
+            )
       const index = Math.round(p)
-      position(shell, reduced ? index : p, reduced)
+      const shown = reduced ? index : p
+      position(shell, Math.min(2, shown), reduced)
+      shell.dataset.geography = String(shown > 2)
+      shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
+      shell.style.setProperty('--journey-progress', String(p / 6))
+      setGeoProgress((previous) =>
+        p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
+      )
       setCurrent(index)
       shell.dataset.sleep = String(
         document.hidden || paused || reduced || p >= 1.91,
@@ -94,14 +144,18 @@ export default function Journey() {
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update)
     }
+    const resize = () => {
+      measure()
+      request()
+    }
     update()
     window.addEventListener('scroll', request, { passive: true })
-    window.addEventListener('resize', request)
+    window.addEventListener('resize', resize)
     document.addEventListener('visibilitychange', update)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', request)
-      window.removeEventListener('resize', request)
+      window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', update)
     }
   }, [paused, reduced])
@@ -139,6 +193,11 @@ export default function Journey() {
         <Forest />
         <div className="edges" />
         <div className="edges fell-edges" />
+        {geoProgress !== null && (
+          <Suspense fallback={null}>
+            <PersonalGeography progress={geoProgress} />
+          </Suspense>
+        )}
         <header>
           <a
             className="signature"
@@ -171,17 +230,16 @@ export default function Journey() {
         <footer>
           <div className="chapter">
             <span className="micro">
-              Chapter 0{current + 1} <b>/</b> 03
+              Chapter 0{current + 1} <b>/</b> 07
             </span>
             <strong>{names[current]}</strong>
           </div>
-          <a className="travel micro" href={'#' + stops[(current + 1) % 3]}>
-            <i>{current === 2 ? '↑' : '↓'}</i>
-            {current === 0
-              ? 'Scroll to travel'
-              : current === 1
-                ? 'On to the fells'
-                : 'Return to forest'}
+          <a
+            className="travel micro"
+            href={'#' + stops[(current + 1) % stops.length]}
+          >
+            <i>{current === 6 ? '↑' : '↓'}</i>
+            {onwards[current]}
           </a>
           <div className="tools">
             <a

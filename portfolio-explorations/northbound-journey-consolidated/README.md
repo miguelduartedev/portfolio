@@ -1,10 +1,10 @@
-# Northbound Journey · Consolidation 01
+# Northbound — A Personal Geography
 
-The forest, opening readout, lake and interactive MapSculpt exhibit come from the reviewed [Journey V1](https://github.com/miguelduartedev/portfolio/pull/23). The passing-tree crossing and highlands come from the reviewed [Journey V2](https://github.com/miguelduartedev/portfolio/pull/24).
+Miguel Duarte’s seven-chapter portfolio extends Consolidation 01 at `4cd17a45eb65e1607b8907dcaeb412190250c452`. The branch preview is served at `/journey-consolidated/` on the existing Vercel project.
 
 ## Run locally
 
-From the repository root in the consolidation worktree:
+From the repository root:
 
 ```sh
 cd portfolio-explorations/northbound-journey-consolidated
@@ -12,9 +12,28 @@ npm ci
 npm run dev
 ```
 
-Open [the Vite development route on port 4342](http://127.0.0.1:4342/journey-consolidated/). Run `npm run build` and `npm run preview` to serve the [compiled build on port 4343](http://127.0.0.1:4343/journey-consolidated/).
+Open [the development server](http://127.0.0.1:4352/journey-consolidated/). For the compiled preview, run `npm run build` and `npm run preview`, then open [the production bundle locally](http://127.0.0.1:4353/journey-consolidated/).
 
-## Integration
+## Scroll and geography
+
+The sticky stage reads the absolute offsets of seven native chapter anchors. The forest, lake and fells still occupy the original 320svh of scroll. Their existing position function stops at 2. Subsequent legs have their own lengths of 160, 200, 220 and 180svh. Reduced motion selects the nearest resting composition. The chapter rail, onward link and progress line span the entire journey.
+
+The geographic bundle loads as the visitor approaches the fells. A single projected surface carries the orthographic globe into a flat regional map. The globe captures its actual orientation when scroll takes over, including after a drag. Labels, boundaries, Helsinki, Lisboa and the great-circle route use the same camera. The two relief textures come from Living Atlas. Terrain shading has its own raster budget, while lettering is rendered independently. [Projection, interaction and sources](docs/geography.md)
+
+The fells’ registered foreground rock passes in front of the sphere. Eckersberg’s Funchal sky, hillside, villas and foreground garden move on separate planes. The map and career entry are anchored to Lisboa. The European view opens between the Madeira garden and the Finnish woodland. The final environment uses four registered layers of the Haminalahti painting. The Finland camera keeps the Helsinki marker clear of its foreground pine. Static illustrated chapters provide the same professional narrative with JavaScript disabled.
+
+## Review
+
+- [Review gallery including recordings](captures/geography/index.html)
+- [Portugal artwork review](captures/geography/portugal/index.html)
+- [Forest, lake, passing pine and highlands regression](captures/geography/regression/README.md)
+- [Rendering performance](captures/geography/performance.md)
+- [Sources and licences](ASSET_CREDITS.md)
+- [Desktop chapter sheet](captures/geography/desktop-chapters.jpg) · [Mobile chapter sheet](captures/geography/mobile-chapters.jpg)
+- [Desktop transitions](captures/geography/desktop-transitions.jpg) · [Mobile transitions](captures/geography/mobile-transitions.jpg)
+- [Browser results in Chromium](captures/geography/chromium.json) · [WebKit](captures/geography/webkit.json) · [Accessibility and touch](captures/geography/accessibility.json) · [Globe handoff](captures/geography/globe-interaction.json)
+
+## Original consolidation
 
 V1 reads native scroll into one progress value from 0 to 2. Its `--out` and `--intro` phases, lake arrival envelope, opening decode list and reveal delays stay in place. After the resting lake, the V2 `--shore` curve adds departure movement to V1's settled island positions. V2's original `--ascent`, `--climb` and `--end` govern the passing pine, incoming artwork and career entrance. MapSculpt keeps its V1 markup, data and selection state and leaves on V2's departure curve.
 

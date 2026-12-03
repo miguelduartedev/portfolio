@@ -1,0 +1,981 @@
+{
+  "browser": "156.0.8078.4",
+  "gpuFlag": "--use-angle=swiftshader",
+  "runs": [
+    {
+      "which": "consolidation",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "phases": [
+        {
+          "name": "forest–lake",
+          "elapsedMs": 1200,
+          "raf": {
+            "samples": 11,
+            "p50Ms": 116.6,
+            "p95Ms": 266.5,
+            "maxMs": 266.5,
+            "over33ms": 7,
+            "over50ms": 7
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "lake–fells",
+          "elapsedMs": 2717,
+          "raf": {
+            "samples": 1,
+            "p50Ms": 2716.5,
+            "p95Ms": 2716.5,
+            "maxMs": 2716.5,
+            "over33ms": 1,
+            "over50ms": 1
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        }
+      ],
+      "revealObservedMs": 930,
+      "cold": {
+        "dclMs": 43,
+        "loadMs": 43,
+        "fcpMs": 512
+      },
+      "initial": {
+        "requests": 18,
+        "bytes": 2660734,
+        "js": 102001,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-Cr-8ggAM.js",
+            102001
+          ]
+        ],
+        "heapUsed": 4598965
+      },
+      "traversed": {
+        "requests": 18,
+        "bytes": 2660734,
+        "js": 102001,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-Cr-8ggAM.js",
+            102001
+          ]
+        ],
+        "heapUsed": 5283777
+      }
+    },
+    {
+      "which": "atlas",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "phases": [
+        {
+          "name": "idle globe rotation",
+          "elapsedMs": 1483,
+          "raf": {
+            "samples": 28,
+            "p50Ms": 49.9,
+            "p95Ms": 100,
+            "maxMs": 150,
+            "over33ms": 22,
+            "over50ms": 7
+          },
+          "webglDrawIntervals": {
+            "samples": 27,
+            "p50Ms": 42.6,
+            "p95Ms": 98.7,
+            "maxMs": 144.5,
+            "over33ms": 27,
+            "over50ms": 6
+          },
+          "drawCalls": 28
+        },
+        {
+          "name": "globe drag",
+          "elapsedMs": 2383,
+          "raf": {
+            "samples": 28,
+            "p50Ms": 66.6,
+            "p95Ms": 266.6,
+            "maxMs": 549.9,
+            "over33ms": 25,
+            "over50ms": 15
+          },
+          "webglDrawIntervals": {
+            "samples": 27,
+            "p50Ms": 59.8,
+            "p95Ms": 257.9,
+            "maxMs": 548.6,
+            "over33ms": 27,
+            "over50ms": 19
+          },
+          "drawCalls": 28
+        },
+        {
+          "name": "world–work",
+          "elapsedMs": 2350,
+          "raf": {
+            "samples": 10,
+            "p50Ms": 50,
+            "p95Ms": 899.9,
+            "maxMs": 899.9,
+            "over33ms": 6,
+            "over50ms": 5
+          },
+          "webglDrawIntervals": {
+            "samples": 7,
+            "p50Ms": 52.3,
+            "p95Ms": 834,
+            "maxMs": 834,
+            "over33ms": 4,
+            "over50ms": 4
+          },
+          "drawCalls": 8
+        },
+        {
+          "name": "work–experience",
+          "elapsedMs": 1550,
+          "raf": {
+            "samples": 8,
+            "p50Ms": 166.7,
+            "p95Ms": 483.4,
+            "maxMs": 483.4,
+            "over33ms": 7,
+            "over50ms": 6
+          },
+          "webglDrawIntervals": {
+            "samples": 6,
+            "p50Ms": 169.5,
+            "p95Ms": 784.9,
+            "maxMs": 784.9,
+            "over33ms": 5,
+            "over50ms": 5
+          },
+          "drawCalls": 7
+        }
+      ],
+      "cold": {
+        "dclMs": 36,
+        "loadMs": 36
+      },
+      "initial": {
+        "requests": 8,
+        "bytes": 1420258,
+        "js": 94168,
+        "atlasTextures": 1074448,
+        "newPaintings": 0,
+        "geographicRequests": [
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ]
+        ],
+        "scripts": [
+          [
+            "/living-atlas/assets/index-gA0-o7Lg.js",
+            94168
+          ]
+        ],
+        "heapUsed": 2861878
+      },
+      "renderer": {
+        "kind": "webgl",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "canvas": [
+          [
+            1440,
+            900
+          ],
+          [
+            1440,
+            900
+          ]
+        ],
+        "dpr": 1
+      },
+      "traversed": {
+        "requests": 8,
+        "bytes": 1420258,
+        "js": 94168,
+        "atlasTextures": 1074448,
+        "newPaintings": 0,
+        "geographicRequests": [
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ]
+        ],
+        "scripts": [
+          [
+            "/living-atlas/assets/index-gA0-o7Lg.js",
+            94168
+          ]
+        ],
+        "heapUsed": 5648197
+      }
+    },
+    {
+      "which": "consolidation",
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phases": [
+        {
+          "name": "forest–lake",
+          "elapsedMs": 1217,
+          "raf": {
+            "samples": 7,
+            "p50Ms": 150.1,
+            "p95Ms": 366.8,
+            "maxMs": 366.8,
+            "over33ms": 5,
+            "over50ms": 4
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "lake–fells",
+          "elapsedMs": 1483,
+          "raf": {
+            "samples": 1,
+            "p50Ms": 1483.2,
+            "p95Ms": 1483.2,
+            "maxMs": 1483.2,
+            "over33ms": 1,
+            "over50ms": 1
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        }
+      ],
+      "revealObservedMs": 953,
+      "cold": {
+        "dclMs": 46,
+        "loadMs": 46,
+        "fcpMs": 164
+      },
+      "initial": {
+        "requests": 18,
+        "bytes": 784480,
+        "js": 102001,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-Cr-8ggAM.js",
+            102001
+          ]
+        ],
+        "heapUsed": 4510383
+      },
+      "traversed": {
+        "requests": 18,
+        "bytes": 784480,
+        "js": 102001,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-Cr-8ggAM.js",
+            102001
+          ]
+        ],
+        "heapUsed": 5187403
+      }
+    },
+    {
+      "which": "atlas",
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phases": [
+        {
+          "name": "idle globe rotation",
+          "elapsedMs": 1417,
+          "raf": {
+            "samples": 43,
+            "p50Ms": 33.3,
+            "p95Ms": 50,
+            "maxMs": 149.9,
+            "over33ms": 13,
+            "over50ms": 1
+          },
+          "webglDrawIntervals": {
+            "samples": 42,
+            "p50Ms": 29,
+            "p95Ms": 39.9,
+            "maxMs": 147.5,
+            "over33ms": 6,
+            "over50ms": 2
+          },
+          "drawCalls": 43
+        },
+        {
+          "name": "globe drag",
+          "elapsedMs": 967,
+          "raf": {
+            "samples": 52,
+            "p50Ms": 16.7,
+            "p95Ms": 33.3,
+            "maxMs": 50,
+            "over33ms": 2,
+            "over50ms": 0
+          },
+          "webglDrawIntervals": {
+            "samples": 29,
+            "p50Ms": 33.3,
+            "p95Ms": 43.8,
+            "maxMs": 73.2,
+            "over33ms": 12,
+            "over50ms": 1
+          },
+          "drawCalls": 30
+        },
+        {
+          "name": "world–work",
+          "elapsedMs": 1650,
+          "raf": {
+            "samples": 44,
+            "p50Ms": 16.7,
+            "p95Ms": 166.7,
+            "maxMs": 183.4,
+            "over33ms": 8,
+            "over50ms": 4
+          },
+          "webglDrawIntervals": {
+            "samples": 41,
+            "p50Ms": 30.6,
+            "p95Ms": 168.6,
+            "maxMs": 182.8,
+            "over33ms": 11,
+            "over50ms": 3
+          },
+          "drawCalls": 42
+        },
+        {
+          "name": "work–experience",
+          "elapsedMs": 1517,
+          "raf": {
+            "samples": 20,
+            "p50Ms": 33.3,
+            "p95Ms": 166.6,
+            "maxMs": 166.7,
+            "over33ms": 10,
+            "over50ms": 8
+          },
+          "webglDrawIntervals": {
+            "samples": 18,
+            "p50Ms": 28.5,
+            "p95Ms": 323.3,
+            "maxMs": 323.3,
+            "over33ms": 7,
+            "over50ms": 7
+          },
+          "drawCalls": 19
+        }
+      ],
+      "cold": {
+        "dclMs": 34,
+        "loadMs": 34,
+        "fcpMs": 228
+      },
+      "initial": {
+        "requests": 8,
+        "bytes": 1420258,
+        "js": 94168,
+        "atlasTextures": 1074448,
+        "newPaintings": 0,
+        "geographicRequests": [
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ]
+        ],
+        "scripts": [
+          [
+            "/living-atlas/assets/index-gA0-o7Lg.js",
+            94168
+          ]
+        ],
+        "heapUsed": 2841071
+      },
+      "renderer": {
+        "kind": "webgl",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "canvas": [
+          [
+            585,
+            1266
+          ],
+          [
+            585,
+            1266
+          ]
+        ],
+        "dpr": 2
+      },
+      "traversed": {
+        "requests": 8,
+        "bytes": 1420258,
+        "js": 94168,
+        "atlasTextures": 1074448,
+        "newPaintings": 0,
+        "geographicRequests": [
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ]
+        ],
+        "scripts": [
+          [
+            "/living-atlas/assets/index-gA0-o7Lg.js",
+            94168
+          ]
+        ],
+        "heapUsed": 6478249
+      }
+    },
+    {
+      "which": "integrated",
+      "device": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "phases": [
+        {
+          "name": "forest–lake",
+          "elapsedMs": 3100,
+          "raf": {
+            "samples": 14,
+            "p50Ms": 83.4,
+            "p95Ms": 2149.9,
+            "maxMs": 2149.9,
+            "over33ms": 10,
+            "over50ms": 10
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "lake–fells",
+          "elapsedMs": 1367,
+          "raf": {
+            "samples": 2,
+            "p50Ms": 683.3,
+            "p95Ms": 683.3,
+            "maxMs": 683.3,
+            "over33ms": 2,
+            "over50ms": 2
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "idle globe rotation",
+          "elapsedMs": 2033,
+          "raf": {
+            "samples": 44,
+            "p50Ms": 50,
+            "p95Ms": 50.1,
+            "maxMs": 50.1,
+            "over33ms": 38,
+            "over50ms": 0
+          },
+          "webglDrawIntervals": {
+            "samples": 39,
+            "p50Ms": 50.7,
+            "p95Ms": 52.3,
+            "maxMs": 52.6,
+            "over33ms": 39,
+            "over50ms": 32
+          },
+          "drawCalls": 40
+        },
+        {
+          "name": "globe drag",
+          "elapsedMs": 1467,
+          "raf": {
+            "samples": 33,
+            "p50Ms": 50,
+            "p95Ms": 50.1,
+            "maxMs": 66.7,
+            "over33ms": 26,
+            "over50ms": 1
+          },
+          "webglDrawIntervals": {
+            "samples": 27,
+            "p50Ms": 52.1,
+            "p95Ms": 55.3,
+            "maxMs": 59.2,
+            "over33ms": 27,
+            "over50ms": 26
+          },
+          "drawCalls": 28
+        },
+        {
+          "name": "world–portugal",
+          "elapsedMs": 2483,
+          "raf": {
+            "samples": 14,
+            "p50Ms": 99.9,
+            "p95Ms": 1033.3,
+            "maxMs": 1033.3,
+            "over33ms": 12,
+            "over50ms": 10
+          },
+          "webglDrawIntervals": {
+            "samples": 13,
+            "p50Ms": 99.2,
+            "p95Ms": 1032.4,
+            "maxMs": 1032.4,
+            "over33ms": 11,
+            "over50ms": 11
+          },
+          "drawCalls": 14
+        },
+        {
+          "name": "portugal–northward",
+          "elapsedMs": 2683,
+          "raf": {
+            "samples": 9,
+            "p50Ms": 300,
+            "p95Ms": 649.9,
+            "maxMs": 649.9,
+            "over33ms": 7,
+            "over50ms": 7
+          },
+          "webglDrawIntervals": {
+            "samples": 6,
+            "p50Ms": 259.2,
+            "p95Ms": 903.6,
+            "maxMs": 903.6,
+            "over33ms": 5,
+            "over50ms": 4
+          },
+          "drawCalls": 7
+        },
+        {
+          "name": "northward–finland",
+          "elapsedMs": 2750,
+          "raf": {
+            "samples": 9,
+            "p50Ms": 366.6,
+            "p95Ms": 533.4,
+            "maxMs": 533.4,
+            "over33ms": 9,
+            "over50ms": 7
+          },
+          "webglDrawIntervals": {
+            "samples": 6,
+            "p50Ms": 100.5,
+            "p95Ms": 1140.9,
+            "maxMs": 1140.9,
+            "over33ms": 6,
+            "over50ms": 4
+          },
+          "drawCalls": 7
+        }
+      ],
+      "browserErrors": [],
+      "revealObservedMs": 942,
+      "cold": {
+        "dclMs": 56,
+        "loadMs": 56,
+        "fcpMs": 772
+      },
+      "initial": {
+        "requests": 18,
+        "bytes": 2661758,
+        "js": 102902,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-CYugdlba.js",
+            102902
+          ]
+        ],
+        "heapUsed": 4678205
+      },
+      "renderer": {
+        "kind": "webgl",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "canvas": [
+          [
+            1440,
+            900
+          ],
+          [
+            1440,
+            900
+          ]
+        ],
+        "dpr": 1
+      },
+      "traversed": {
+        "requests": 31,
+        "bytes": 4895347,
+        "js": 117386,
+        "atlasTextures": 1074448,
+        "newPaintings": 1062166,
+        "geographicRequests": [
+          [
+            "assets/PersonalGeography-BaMTRPgI.js",
+            14484
+          ],
+          [
+            "assets/PersonalGeography-Bp27g7jy.css",
+            2049
+          ],
+          [
+            "geography/lisboa/panorama.webp",
+            84814
+          ],
+          [
+            "geography/lisboa/rooftops.webp",
+            145674
+          ],
+          [
+            "geography/static/world.webp",
+            80442
+          ],
+          [
+            "geography/lisboa/colonnade.webp",
+            36198
+          ],
+          [
+            "geography/lisboa/stairs.webp",
+            126262
+          ],
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ],
+          [
+            "geography/haminalahti/distance.webp",
+            247264
+          ],
+          [
+            "geography/haminalahti/terrace.webp",
+            80376
+          ],
+          [
+            "geography/haminalahti/woodland.webp",
+            230314
+          ],
+          [
+            "geography/haminalahti/pine.webp",
+            111264
+          ]
+        ],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-CYugdlba.js",
+            102902
+          ],
+          [
+            "/journey-consolidated/assets/PersonalGeography-BaMTRPgI.js",
+            14484
+          ]
+        ],
+        "heapUsed": 6454993
+      }
+    },
+    {
+      "which": "integrated",
+      "device": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "phases": [
+        {
+          "name": "forest–lake",
+          "elapsedMs": 2167,
+          "raf": {
+            "samples": 11,
+            "p50Ms": 100.1,
+            "p95Ms": 1083.2,
+            "maxMs": 1083.2,
+            "over33ms": 7,
+            "over50ms": 6
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "lake–fells",
+          "elapsedMs": 1450,
+          "raf": {
+            "samples": 2,
+            "p50Ms": 683.3,
+            "p95Ms": 766.7,
+            "maxMs": 766.7,
+            "over33ms": 2,
+            "over50ms": 2
+          },
+          "webglDrawIntervals": null,
+          "drawCalls": 0
+        },
+        {
+          "name": "idle globe rotation",
+          "elapsedMs": 2017,
+          "raf": {
+            "samples": 52,
+            "p50Ms": 33.4,
+            "p95Ms": 50.1,
+            "maxMs": 50.1,
+            "over33ms": 24,
+            "over50ms": 0
+          },
+          "webglDrawIntervals": {
+            "samples": 49,
+            "p50Ms": 39.1,
+            "p95Ms": 47.9,
+            "maxMs": 55.8,
+            "over33ms": 47,
+            "over50ms": 2
+          },
+          "drawCalls": 50
+        },
+        {
+          "name": "globe drag",
+          "elapsedMs": 1133,
+          "raf": {
+            "samples": 56,
+            "p50Ms": 16.7,
+            "p95Ms": 33.4,
+            "maxMs": 50,
+            "over33ms": 2,
+            "over50ms": 0
+          },
+          "webglDrawIntervals": {
+            "samples": 28,
+            "p50Ms": 33.4,
+            "p95Ms": 72.5,
+            "maxMs": 80.1,
+            "over33ms": 16,
+            "over50ms": 2
+          },
+          "drawCalls": 29
+        },
+        {
+          "name": "world–portugal",
+          "elapsedMs": 2417,
+          "raf": {
+            "samples": 27,
+            "p50Ms": 66.7,
+            "p95Ms": 166.7,
+            "maxMs": 166.7,
+            "over33ms": 22,
+            "over50ms": 18
+          },
+          "webglDrawIntervals": {
+            "samples": 25,
+            "p50Ms": 68.7,
+            "p95Ms": 165.9,
+            "maxMs": 166.4,
+            "over33ms": 24,
+            "over50ms": 19
+          },
+          "drawCalls": 26
+        },
+        {
+          "name": "portugal–northward",
+          "elapsedMs": 2517,
+          "raf": {
+            "samples": 21,
+            "p50Ms": 133.3,
+            "p95Ms": 150,
+            "maxMs": 150.1,
+            "over33ms": 19,
+            "over50ms": 19
+          },
+          "webglDrawIntervals": {
+            "samples": 18,
+            "p50Ms": 128.7,
+            "p95Ms": 396.5,
+            "maxMs": 396.5,
+            "over33ms": 16,
+            "over50ms": 16
+          },
+          "drawCalls": 19
+        },
+        {
+          "name": "northward–finland",
+          "elapsedMs": 2500,
+          "raf": {
+            "samples": 22,
+            "p50Ms": 133.3,
+            "p95Ms": 150,
+            "maxMs": 150,
+            "over33ms": 20,
+            "over50ms": 18
+          },
+          "webglDrawIntervals": {
+            "samples": 19,
+            "p50Ms": 130.2,
+            "p95Ms": 301.2,
+            "maxMs": 301.2,
+            "over33ms": 17,
+            "over50ms": 17
+          },
+          "drawCalls": 20
+        }
+      ],
+      "browserErrors": [],
+      "revealObservedMs": 1003,
+      "cold": {
+        "dclMs": 66,
+        "loadMs": 66,
+        "fcpMs": 160
+      },
+      "initial": {
+        "requests": 18,
+        "bytes": 785504,
+        "js": 102902,
+        "atlasTextures": 0,
+        "newPaintings": 0,
+        "geographicRequests": [],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-CYugdlba.js",
+            102902
+          ]
+        ],
+        "heapUsed": 4638015
+      },
+      "renderer": {
+        "kind": "webgl",
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "canvas": [
+          [
+            527,
+            1139
+          ],
+          [
+            527,
+            1139
+          ]
+        ],
+        "dpr": 2
+      },
+      "traversed": {
+        "requests": 31,
+        "bytes": 2384205,
+        "js": 117386,
+        "atlasTextures": 1074448,
+        "newPaintings": 475716,
+        "geographicRequests": [
+          [
+            "assets/PersonalGeography-BaMTRPgI.js",
+            14484
+          ],
+          [
+            "assets/PersonalGeography-Bp27g7jy.css",
+            2049
+          ],
+          [
+            "geography/lisboa/panorama-mobile.webp",
+            36598
+          ],
+          [
+            "geography/lisboa/rooftops-mobile.webp",
+            77678
+          ],
+          [
+            "geography/static/world-mobile.webp",
+            32004
+          ],
+          [
+            "geography/lisboa/stairs-mobile.webp",
+            54224
+          ],
+          [
+            "geography/lisboa/colonnade-mobile.webp",
+            25616
+          ],
+          [
+            "geography/world.webp",
+            538508
+          ],
+          [
+            "geography/europe.webp",
+            535940
+          ],
+          [
+            "geography/haminalahti/distance-mobile.webp",
+            74788
+          ],
+          [
+            "geography/haminalahti/woodland-mobile.webp",
+            63386
+          ],
+          [
+            "geography/haminalahti/terrace-mobile.webp",
+            29174
+          ],
+          [
+            "geography/haminalahti/pine-mobile.webp",
+            114252
+          ]
+        ],
+        "scripts": [
+          [
+            "/journey-consolidated/assets/index-CYugdlba.js",
+            102902
+          ],
+          [
+            "/journey-consolidated/assets/PersonalGeography-BaMTRPgI.js",
+            14484
+          ]
+        ],
+        "heapUsed": 5768403
+      }
+    }
+  ]
+}

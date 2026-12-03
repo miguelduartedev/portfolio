@@ -1,0 +1,487 @@
+{
+  "1440x900": {
+    "jsAndHTTPErrors": {
+      "approved": [],
+      "extended": []
+    },
+    "differingProperties": {},
+    "reverseDifferences": {
+      "approved": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      },
+      "extended": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      }
+    },
+    "maximums": {
+      "opening": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reveal": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "selected": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "settled-fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      }
+    },
+    "openingTransitionsMatch": true
+  },
+  "1280x800": {
+    "jsAndHTTPErrors": {
+      "approved": [],
+      "extended": []
+    },
+    "differingProperties": {},
+    "reverseDifferences": {
+      "approved": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      },
+      "extended": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      }
+    },
+    "maximums": {
+      "forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "selected": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "settled-fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      }
+    },
+    "openingTransitionsMatch": null
+  },
+  "390x844": {
+    "jsAndHTTPErrors": {
+      "approved": [],
+      "extended": []
+    },
+    "differingProperties": {
+      "fells": [
+        ".intro rect",
+        ".map-chapter rect",
+        ".chart rect",
+        ".water-world rect",
+        ".lake-atmosphere rect",
+        ".lake-ridge rect",
+        ".lake-east-island rect",
+        ".lake-west-island rect",
+        ".fell-wash rect",
+        ".fell-edges rect",
+        ".passing-tree rect",
+        ".highlands rect",
+        ".fells-sky rect",
+        ".fells-summits rect",
+        ".fells-slope rect",
+        ".fells-rock rect",
+        ".fell-content rect",
+        ".fell-title rect",
+        ".work-stops rect",
+        ".wash rect",
+        ".edges rect",
+        ".pine-east rect",
+        ".granite rect",
+        ".wooded-bank rect",
+        ".pine-near:not(.passing-tree) rect",
+        ".pine-west rect"
+      ]
+    },
+    "reverseDifferences": {
+      "approved": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      },
+      "extended": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      }
+    },
+    "maximums": {
+      "opening": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reveal": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "selected": {
+        "absChannelDeltaOutsideUI": 1,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "settled-fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells": {
+        "absChannelDeltaOutsideUI": 229,
+        "pixelsAbove2OutsideUI": 7135
+      },
+      "reverse-pine": {
+        "absChannelDeltaOutsideUI": 1,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-lake": {
+        "absChannelDeltaOutsideUI": 1,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest50": {
+        "absChannelDeltaOutsideUI": 5,
+        "pixelsAbove2OutsideUI": 28
+      },
+      "reverse-forest": {
+        "absChannelDeltaOutsideUI": 15,
+        "pixelsAbove2OutsideUI": 921
+      }
+    },
+    "openingTransitionsMatch": true
+  },
+  "320x740": {
+    "jsAndHTTPErrors": {
+      "approved": [],
+      "extended": []
+    },
+    "differingProperties": {},
+    "reverseDifferences": {
+      "approved": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      },
+      "extended": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      }
+    },
+    "maximums": {
+      "forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "selected": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "settled-fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      }
+    },
+    "openingTransitionsMatch": null
+  },
+  "844x390": {
+    "jsAndHTTPErrors": {
+      "approved": [],
+      "extended": []
+    },
+    "differingProperties": {},
+    "reverseDifferences": {
+      "approved": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      },
+      "extended": {
+        "pine": [],
+        "lake": [],
+        "forest": [],
+        "forest50": []
+      }
+    },
+    "maximums": {
+      "forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "forest75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "selected": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells25": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells75": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "settled-fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "fells": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-pine": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-lake": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest50": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      },
+      "reverse-forest": {
+        "absChannelDeltaOutsideUI": 0,
+        "pixelsAbove2OutsideUI": 0
+      }
+    },
+    "openingTransitionsMatch": null
+  }
+}
