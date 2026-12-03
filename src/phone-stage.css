@@ -76,9 +76,6 @@
   }
 }
 
-.stage[data-phone] .intro {
-  --phone-content-bottom: calc(var(--phone-foot-inset) + 128px);
-}
 @media (max-width: 359px) {
   .stage[data-phone] > header {
     left: max(8px, env(safe-area-inset-left));
