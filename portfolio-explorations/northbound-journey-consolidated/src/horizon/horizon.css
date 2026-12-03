@@ -50,7 +50,9 @@
   transform: translate(-2%, 0) scale(calc(1 + .16 * var(--shore-out)));
   /* Align the first departure frame with the centred, 1.055× resting plane.
      Moving the pivot adds 2.09% on x and -2.75% on y. The two x translations
-     add a net -0.11% because the inner translation is scaled. */
+     add a net -0.11% because the inner translation is scaled.
+     Remove that correction at the same constant rate as the shore moves. */
+  --shore-registration: calc(1 - var(--shore-out));
   translate:
     calc(2% - 10% * var(--shore-out) - 1.98% * var(--shore-registration))
     calc(13% * var(--shore-out) + 2.75% * var(--shore-registration));
