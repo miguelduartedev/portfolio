@@ -1,49 +1,54 @@
-.rondane, .rondane-paint, .rondane-paint picture {
+.greenland, .greenland-paint, .greenland-paint picture {
   position: absolute;
   pointer-events: none;
 }
-.rondane {
+.greenland {
   inset: 0;
   overflow: clip;
   visibility: hidden;
-  background-color: #063554;
+  isolation: isolate;
+  --coast-waterline: calc(62.42svh + .119 * max(100svh, 73.1vw));
+  --arctic-waterline: calc(50svh + .18 * max(100.75svh, 64.81vw));
 }
-[data-leaving-coast] .rondane { visibility: visible; }
-.rondane-paint {
-  --focal-y: 24%;
+[data-leaving-coast] .greenland { visibility: visible; }
+.greenland-paint {
+  width: max(101vw, 157svh);
+  aspect-ratio: 2520 / 1617;
+  top: 50%;
   left: 50%;
-  top: var(--focal-y);
-  width: max(100%, 113.56svh);
-  aspect-ratio: 6402 / 5638;
-  translate: -50% calc(-1 * var(--focal-y));
+  translate: -50% -50%;
 }
-.rondane-paint picture:first-child { inset: 0; }
-.rondane-paint picture:not(:first-child) {
-  height: 66.667%;
-  bottom: 0;
+.personal-geography .open-water {
+  position: absolute;
+  top: calc(var(--coast-waterline) + var(--horizon-align) * (var(--arctic-waterline) - var(--coast-waterline)));
+  left: 50%;
+  width: max(101vw, 125svh);
+  height: auto;
+  translate: -50% -76.6%;
 }
-.plane-western-trees {
+.greenland-paint { opacity: var(--arctic-reveal); }
+.greenland-paint .plane-distance { inset: 0; }
+.plane-ice {
   left: 0;
-  width: 42%;
-  translate: calc((1 - var(--night-arrival)) * 3%) 0;
+  top: 33.3333%;
+  width: 42.9762%;
+  bottom: 0;
+  translate: calc((var(--arctic-arrival) - 1) * .8%) 0;
 }
-.plane-eastern-trees {
-  right: 0;
-  width: 34%;
-  translate: calc((var(--night-arrival) - 1) * 4%) 0;
+.plane-rocks {
+  inset: 73.9641% 0 0;
+  translate: 0 calc((1 - var(--arctic-arrival)) * 2.8%);
 }
-.personal-geography .rondane-paint img { object-fit: fill; }
+.personal-geography .greenland-paint img { object-fit: fill; }
 
-/* The coast's sky opens first. Its right cliff and near shore pass in front
-   of the night plate at successively greater depths. */
-[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
-  mask-image: linear-gradient(128deg,
-    transparent calc(-32% + 132% * var(--pass)), black calc(132% * var(--pass)));
+/* The offshore plate shares the coast's waterline while the cliff clears.
+   Greenland's solid silhouettes develop only once the coast has passed. */
+[data-leaving-coast] .coast-paint picture:first-child {
+  opacity: calc(1 - var(--coast-sky-out));
 }
-[data-leaving-coast] .coast-paint picture:first-child { --pass: var(--coast-sky-out); }
 [data-leaving-coast] .coast-paint picture:nth-child(2) {
-  --pass: var(--coast-cliff-out);
-  translate: calc(3% * var(--coast-cliff-out)) 0;
+  translate: calc(9% * var(--coast-cliff-out)) 0;
+  opacity: calc(1 - var(--coast-cliff-out));
 }
 [data-leaving-coast] .coast-paint picture:last-child {
   translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
@@ -61,9 +66,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: #fff7e5;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.3svh, 25px);
+  color: #0a202b;
   text-align: center;
   transform: translateY(calc((1 - var(--contact-in)) * 9px - var(--contact-reading, 0px)));
 }
@@ -82,7 +87,7 @@
   place-items: center;
   min-height: 44px;
   padding: 8px 22px;
-  border: 1px solid #fff7e5a8;
+  border: 1px solid currentColor;
   border-radius: 30px;
   font-size: 14px;
   font-weight: 580;
@@ -93,21 +98,46 @@
 .contact-profiles a { padding: 10px 4px; }
 .contact-profiles a:hover, .contact-return:hover { text-decoration: underline; text-underline-offset: .22em; }
 .chapter-scene:not([inert]) .contact-layout a, .contact-return { pointer-events: auto; }
-.contact-layout a:focus-visible, .contact-return:focus-visible { outline: 2px solid #ffe4ab; outline-offset: 3px; }
+.contact-layout a:focus-visible, .contact-return:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .contact-return { position: absolute; left: 50%; translate: -50% 0; padding: 10px 4px; font-size: 12px; }
+/* Keep the rowers above the footer when the wide crop trims the canvas. */
 @media (min-aspect-ratio: 2/1) {
-  .rondane-paint { --focal-y: 30%; }
+  .greenland { --arctic-waterline: calc(75svh - .07 * 64.81vw); }
+  .greenland-paint { top: 75%; translate: -50% -75%; }
 }
 @media (orientation: portrait) {
-  .rondane {
-    background: #073858 url('/horizon/upper-sky.webp') center top / cover;
+  .greenland {
+    --coast-waterline: 74.3svh;
+    --arctic-waterline: calc(91svh - .32 * max(82.14vw, 42.35svh));
   }
-  .rondane-paint {
+  .greenland::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url('/greenland/upper-sky.webp') center top / cover;
+    opacity: var(--arctic-reveal);
+  }
+  .greenland-paint {
+    z-index: 2;
     top: auto;
-    bottom: 0;
-    width: max(111%, 51svh);
+    bottom: 9svh;
+    width: max(128%, 66svh);
     translate: -50% 0;
-    mask-image: linear-gradient(transparent, black 16%);
+    mask-image: linear-gradient(transparent, black 27%);
+  }
+  /* Carry the registered lower rock texture underneath the chapter footer. */
+  .greenland::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(128%, 66svh);
+    translate: -50% 0;
+    z-index: 2;
+    opacity: var(--arctic-reveal);
+    height: calc(9svh + 2px);
+    background: #29373b url('/greenland/lower-bank.webp') center / 100% 100%;
   }
   .contact-window { inset: max(76px, 11svh) 9% max(108px, 14svh); }
   .contact-layout { justify-content: flex-start; gap: clamp(18px, 3svh, 36px); }

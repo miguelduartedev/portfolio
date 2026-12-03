@@ -116,7 +116,22 @@
           background-image: url(/geography/funchal/still.webp);
           background-position: 50% 62%;
         }
-        #contact { background-image: url(/horizon/still.webp); background-position: center 23%; }
+        #contact {
+          color: #0a202b;
+          align-content: start;
+          background-image: url(/greenland/still.webp);
+          background-position: center 55%;
+        }
+        #contact .static-ending { align-self: end; color: #fff7e5; }
+        #contact { grid-template-rows: auto 1fr; }
+        @media (orientation: portrait) {
+          #contact {
+            background: url(/greenland/still.webp) center bottom / 130% auto no-repeat,
+              url(/greenland/upper-sky.webp) center / cover;
+            padding: 8svh 6vw 3svh;
+            row-gap: 35svh;
+          }
+        }
         #contact .static-artwork-attribution { justify-self: center; }
         #swimcity { background-image: url(/coast/still.webp); }
         #vokri { background-image: url(/vokri/still.webp); }
@@ -402,6 +417,7 @@
           </div><p class="static-artwork-attribution"><cite><a href="https://open.smk.dk/en/artwork/image/KMS412">A Danish Coast</a></cite> — Johan Thomas Lundbye, 1843 · Statens Museum for Kunst</p>
         </section>
         <section id="contact">
+          <div>
           <p>THE NEXT CHAPTER</p>
           <h2>Let's work together.</h2><p><em>There is always more to explore.</em></p>
           <p>I'm interested in building thoughtful digital products with people who care about what they create.</p>
@@ -412,9 +428,10 @@
             <a href="https://www.linkedin.com/in/miguelduartedev/" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://github.com/miguelduartedev/" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
-          <p>Chapter 11 / 11 · Beyond the Horizon</p>
+          </div>
+          <div class="static-ending"><p>Chapter 11 / 11 · Beyond the Horizon</p>
           <a href="#forest">Return to the beginning</a>
-          <p class="static-artwork-attribution"><cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185" target="_blank" rel="noreferrer">Winter Night in the Mountains</a></cite> — Harald Sohlberg, 1914</p>
+          <p class="static-artwork-attribution"><cite><a href="https://open.smk.dk/artwork/image/KMS993" target="_blank" rel="noreferrer">Midnight at the Coast of Greenland</a></cite> — Carl Rasmussen, 1872</p></div>
         </section>
       </main>
     </noscript>
