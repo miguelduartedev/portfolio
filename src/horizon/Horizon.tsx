@@ -33,7 +33,7 @@ function Horizon({ active }: { active: boolean }) {
         </div>
         <div className="contact-details">
           <p>I'm interested in building thoughtful digital products with people who care about what they create.</p>
-          <p>Based in Helsinki, I'm open to new opportunities across the Nordics and remote teams in Europe.</p>
+          <p>Based in Helsinki, I'm open to new opportunities in Finland, across the Nordics, and with remote teams worldwide.</p>
           <div className="contact-actions">
             <a href="mailto:miguelduarte.contact@gmail.com">Get in touch</a>
             <CvLink label="View CV" />
