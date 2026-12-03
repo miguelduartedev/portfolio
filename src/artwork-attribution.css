@@ -1,3 +1,11 @@
+/* Keep the credits above the footer's environmental gradient and scene layers. */
+.stage-attributions {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+}
+
 .artwork-attribution {
   /* Bring changing captions to zero at the chapter boundary. */
   --artwork-offset: calc(var(--chapter-position, 0) - var(--artwork-stop));
@@ -6,14 +14,12 @@
   --artwork-fade: min(var(--artwork-enter), var(--artwork-exit));
   opacity: calc(var(--artwork-fade) * var(--artwork-fade) * (3 - 2 * var(--artwork-fade)));
   position: absolute;
-  z-index: 16;
   right: var(--pad);
   bottom: calc(var(--footer-bottom) + 6px);
   width: max-content;
   --credit-width: calc((100% - 2 * var(--pad)) * 0.67 - 12px);
   max-width: var(--credit-width);
   margin: 0;
-  color: #fff7e5;
   font: 400 11px/1.35 DM, Arial, sans-serif;
   text-align: right;
   pointer-events: auto;
@@ -33,7 +39,7 @@
 }
 .artwork-attribution:has(.artwork-credit-trigger[aria-expanded='true']) {
   /* Keep the open licence link above the adjacent atlas source trigger. */
-  z-index: 17;
+  z-index: 2;
 }
 .artwork-attribution cite {
   font-style: italic;
@@ -45,7 +51,7 @@
 .artwork-attribution a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
-.chapter-scene[inert] > .artwork-attribution {
+.artwork-attribution[inert] {
   visibility: hidden;
 }
 .artwork-attribution:focus-within,

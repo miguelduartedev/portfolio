@@ -94,12 +94,6 @@
   margin: .25em 0 0;
   font: 500 clamp(12px, .92vw, 15px)/1.35 DM, sans-serif;
 }
-.coast-links { display: flex; gap: 1.5em; margin-top: .7em; }
-.coast-links a {
-  text-decoration: underline;
-  text-underline-offset: .23em;
-}
-.coast-links a { font-weight: 650; padding-block: 4px; }
 .coast-gallery {
   width: 100%;
   display: grid;
@@ -186,7 +180,7 @@
 }
 .swimcity-layout :is(.coast-phone, .coast-gallery-cta, .screenshot-pager button, .coast-sources button):focus-visible { outline-color: #fff3cc; }
 @media (hover: hover) {
-  .coast-links a:hover, .coast-sources .source-popover-note a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
+  .coast-sources .source-popover-note a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
   .coast-gallery-cta:hover { color: #ffd99c; }
   .coast-phone:hover { box-shadow: 0 0 0 2px #faf2d5, 0 4px 11px #272a253b; }
 }

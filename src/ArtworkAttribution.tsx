@@ -1,5 +1,13 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import './artwork-attribution.css'
+
+export const AttributionHost = createContext<HTMLDivElement | null>(null)
+
+export function StageAttribution({ children }: { children: ReactNode }) {
+  const host = useContext(AttributionHost)
+  return host && createPortal(children, host)
+}
 
 const works = {
   rondane: { title: 'Winter Night in the Mountains', artist: 'Harald Sohlberg', year: 1914, source: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185' },
@@ -163,6 +171,7 @@ function ArtworkAttribution({ scene, active }: { scene: PaintedScene; active: bo
     <p
       className="artwork-attribution"
       data-scene={scene}
+      inert={!active}
       style={position}
     >
       {ids.map((id) => {
@@ -205,7 +214,11 @@ export function ChapterScene({
   return (
     <section className="chapter-scene" aria-labelledby={titleId} inert={!active}>
       {children}
-      {art && <ArtworkAttribution scene={art} active={active} />}
+      {art && (
+        <StageAttribution>
+          <ArtworkAttribution scene={art} active={active} />
+        </StageAttribution>
+      )}
     </section>
   )
 }

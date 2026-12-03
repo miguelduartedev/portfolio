@@ -115,6 +115,9 @@ function Vokri({ active, paint }: { active: boolean; paint: boolean }) {
                 </div>
               ))}
             </dl>
+            <div className="project-links">
+              <a href="https://github.com/miguelduartedev/vokri" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
           </div>
           <section
             className="vk-exhibit"

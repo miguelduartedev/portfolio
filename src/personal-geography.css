@@ -503,12 +503,29 @@
   position: absolute;
   right: var(--pad);
   bottom: calc(var(--footer-bottom) + 35px);
-  z-index: 16;
+  z-index: 1;
   font: 400 11px/1.35 DM, Arial, sans-serif;
-  color: #fff7e5;
   pointer-events: auto;
 }
 .atlas-data-credit .source-popover-panel {
   left: auto;
   right: 0;
+}
+
+.project-links {
+  display: flex;
+  margin-top: .7em;
+  font: 650 clamp(14px, 1.08vw, 18px)/1.44 DM, sans-serif;
+}
+.project-links a {
+  padding-block: 4px;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.project-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .project-links a:hover { text-decoration-thickness: 2px; }
 }

@@ -3,7 +3,7 @@ import CvLink from './CvLink'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
-import { ChapterScene } from './ArtworkAttribution'
+import { AttributionHost, ChapterScene } from './ArtworkAttribution'
 import { connectChapterNavigation } from './chapter-navigation'
 import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
@@ -59,6 +59,7 @@ export function position(el: HTMLElement, p: number, still = false) {
   el.dataset.crossing = p <= 1.16 ? 'lake' : p >= 1.72 ? 'fells' : 'passing'
 }
 export default function Journey({ fallback }: { fallback: (chapter: number) => void }) {
+  const [attributionHost, setAttributionHost] = useState<HTMLDivElement | null>(null)
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const positionedEntry = useRef(false)
@@ -289,30 +290,33 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
         <Lake memoryVisible={current === 1} />
         <div className="wash" />
         <div className="wash fell-wash" />
-        <ChapterScene titleId="intro-title" active={current === 0} art="forest">
-          <div className="intro" ref={intro}>
-            <p className="eyebrow">
-              <i />Personal Portfolio
-              <i />
-            </p>
-            <h1 id="intro-title">
-              Miguel <em>Duarte</em>
-            </h1>
-            <p className="identity">Senior Frontend / Full Stack Engineer</p>
-            <p className="origin">From Lisbon. Based in Helsinki.</p>
-          </div>
-        </ChapterScene>
-        <Plane name="pine-near" className="passing-tree" small />
-        <AboutChapter active={current === 1} />
-        <Experience active={current === 2} />
-        <Forest />
-        <div className="edges" />
-        <div className="edges fell-edges" />
-        {geoProgress !== null && (
-          <Suspense fallback={null}>
-            <PersonalGeography progress={geoProgress} />
-          </Suspense>
-        )}
+        <AttributionHost value={attributionHost}>
+          <ChapterScene titleId="intro-title" active={current === 0} art="forest">
+            <div className="intro" ref={intro}>
+              <p className="eyebrow">
+                <i />Personal Portfolio
+                <i />
+              </p>
+              <h1 id="intro-title">
+                Miguel <em>Duarte</em>
+              </h1>
+              <p className="identity">Senior Frontend / Full Stack Engineer</p>
+              <p className="origin">From Lisbon. Based in Helsinki.</p>
+            </div>
+          </ChapterScene>
+          <Plane name="pine-near" className="passing-tree" small />
+          <AboutChapter active={current === 1} />
+          <Experience active={current === 2} />
+          <Forest />
+          <div className="edges" />
+          <div className="edges fell-edges" />
+          {geoProgress !== null && (
+            <Suspense fallback={null}>
+              <PersonalGeography progress={geoProgress} />
+            </Suspense>
+          )}
+        </AttributionHost>
+        <div className="stage-attributions" ref={setAttributionHost} />
         <header>
           <a
             className="signature"
