@@ -1,0 +1,207 @@
+.coast-paint, .coast-paint picture {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.coast-paint {
+  opacity: var(--coast-visible);
+}
+.coast-paint img {
+  object-position: 50% 62%;
+}
+.coast-paint picture {
+  scale: 1.035;
+}
+.coast-paint picture:first-child {
+  translate: calc((1 - var(--coast-arrival)) * -.7%) 0;
+}
+.coast-paint picture:nth-child(2) {
+  translate: calc((1 - var(--coast-arrival)) * 1.6%) 0;
+}
+.coast-paint picture:last-child {
+  scale: 1.055;
+  translate: calc((1 - var(--coast-arrival)) * -2.2%) calc((1 - var(--coast-arrival)) * -1.6%);
+}
+/* Keep the cliff and its backing registered as they move past the near
+   shore. Carry one soft reveal across the composite so the painted coast
+   stays intact at the join. */
+[data-leaving-coast] .coast-paint {
+  --coast-edge: calc(-20% + 140% * var(--cliff-pass));
+  --coast-blend: 13%;
+  --coast-angle: 118deg;
+  mask-image: linear-gradient(var(--coast-angle),
+    transparent calc(var(--coast-edge) - var(--coast-blend)),
+    #000 calc(var(--coast-edge) + var(--coast-blend)));
+}
+[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
+  translate: calc(3vw * var(--cliff-pass)) 0;
+}
+[data-leaving-coast] .coast-paint picture:last-child {
+  translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
+}
+@media (orientation: portrait) {
+  [data-leaving-coast] .coast-paint {
+    --coast-angle: 102deg;
+    --coast-blend: 17%;
+  }
+}
+.swimcity-window {
+  position: absolute;
+  inset: var(--project-exhibit-top) var(--project-exhibit-right) max(88px, 13svh) max(7vw, 52px);
+  overflow: clip;
+  opacity: var(--coast-copy);
+}
+.swimcity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--project-exhibit-width);
+  align-items: start;
+  gap: clamp(32px, 6vw, 108px);
+  color: #102c30;
+  transform: translateY(calc(-1 * var(--swimcity-reading, 0px) + (1 - var(--coast-copy)) * 18px));
+}
+.coast-story {
+  max-width: min(49ch, 605px);
+  font: 500 clamp(14px, 1.08vw, 18px)/1.44 DM, sans-serif;
+}
+.coast-story .eyebrow {
+  justify-content: flex-start;
+  color: inherit;
+}
+.coast-story .eyebrow i { background: currentColor; }
+.coast-story h2 {
+  margin: .09em 0 .025em;
+  font: 400 clamp(66px, 7.3vw, 115px)/.98 Passage, Georgia, serif;
+  letter-spacing: -.05em;
+}
+.coast-story .coast-sub {
+  margin: 0 0 .64em;
+  font: italic clamp(26px, 2.45vw, 39px)/1.12 Passage, Georgia, serif;
+}
+.coast-story p { margin: 0 0 .6em; }
+.coast-story dl {
+  margin: 1em 0 .7em;
+  padding-top: .75em;
+  border-top: 1px solid #16383e66;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75em 1em;
+}
+.coast-story dt {
+  font: 400 clamp(19px, 1.7vw, 27px)/1.03 Passage, Georgia, serif;
+}
+.coast-story dd, .coast-story .coast-stack {
+  margin: .25em 0 0;
+  font: 500 clamp(12px, .92vw, 15px)/1.35 DM, sans-serif;
+}
+.coast-links { display: flex; gap: 1.5em; margin-top: .7em; }
+.coast-links a {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.coast-links a { font-weight: 650; padding-block: 4px; }
+.coast-gallery {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  row-gap: 12px;
+  margin-block-start: var(--project-exhibit-offset);
+  --gallery-ivory: #fff7e5;
+  --gallery-green: #233d32;
+}
+.coast-gallery-cta {
+  border-radius: 24px;
+  background: var(--gallery-green);
+  color: var(--gallery-ivory);
+}
+.coast-gallery-cta {
+  display: grid;
+  place-items: center;
+  padding: 11px 20px;
+  font: 550 14px/1.2 DM, sans-serif;
+}
+.coast-phones {
+  position: relative;
+  width: 100%;
+  height: var(--project-phone-height);
+  container-type: inline-size;
+}
+.coast-phone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-height: 100%;
+  width: calc(var(--project-phone-height) * 1179 / 2556);
+  aspect-ratio: 1179 / 2556;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid #28483c;
+  border-radius: clamp(12px, 1.15vw, 18px);
+  box-shadow: 0 5px 16px #17251e45;
+  background: #07141d;
+  cursor: zoom-in;
+}
+.coast-phone.front {
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.coast-phone.left {
+  transform: translate(-119%, -50%) rotate(-4deg) scale(.83);
+}
+.coast-phone.right {
+  transform: translate(19%, -50%) rotate(4deg) scale(.83);
+}
+.personal-geography .coast-phone img { object-fit: contain; }
+.coast-gallery-controls {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  row-gap: 2px;
+  width: 100%;
+}
+.coast-sources button {
+  min-height: 44px;
+  border-radius: 22px;
+  padding: 4px 11px;
+  font: 550 13px DM, sans-serif;
+  cursor: pointer;
+}
+.coast-sources { position: relative; z-index: 2; }
+.coast-sources button {
+  color: var(--gallery-ivory);
+  text-shadow: 0 1px 3px #201c16, 0 0 4px #201c16;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.coast-sources .source-popover-panel {
+  left: 50%;
+  max-width: min(75vw, 300px);
+  transform: translateX(-50%);
+}
+.chapter-scene:not([inert]) .swimcity-layout :is(a,button) { pointer-events: auto; }
+.swimcity-layout :is(a,button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.swimcity-layout :is(.coast-phone, .coast-gallery-cta, .screenshot-pager button, .coast-sources button):focus-visible { outline-color: #fff3cc; }
+@media (hover: hover) {
+  .coast-links a:hover, .coast-sources .source-popover-note a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
+  .coast-gallery-cta:hover { color: #ffd99c; }
+  .coast-phone:hover { box-shadow: 0 0 0 2px #faf2d5, 0 4px 11px #272a253b; }
+}
+.stage:has(.personal-geography[data-region='9']), .personal-geography[data-region='9'] { overflow: clip; }
+@media (orientation: portrait), (max-width: 740px) {
+  .swimcity-window {
+    inset: max(70px, 8svh) 8% max(108px, 16svh) 6%;
+  }
+  .swimcity-layout { display: grid; grid-template-columns: 1fr; gap: 26px; }
+  .coast-story { font-size: 15px; }
+  .coast-story h2 { font-size: clamp(62px, 13vw, 90px); }
+  .coast-story dt { font-size: 21px; }
+  .coast-gallery { justify-self: center; max-width: 420px; margin-top: 0; }
+  .coast-gallery-cta { min-height: 44px; }
+  .coast-phones { height: min(36svh, 74vw); }
+  .coast-phone { width: min(40cqw, calc(min(36svh, 74vw) * 1179 / 2556)); }
+  .coast-paint img { object-position: 10% center; }
+}

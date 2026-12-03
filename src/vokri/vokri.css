@@ -1,0 +1,332 @@
+@font-face {
+  font-family: VokriInter;
+  src: url('/vokri/fonts/inter.woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: VokriNews;
+  src: url('/vokri/fonts/newsreader.woff2');
+  font-display: swap;
+}
+.vk-environment,
+.vk-paint,
+.vk-paint picture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vk-environment {
+  background: #28362c;
+  opacity: var(--woodland-in);
+  overflow: clip;
+}
+.personal-geography[data-leaving-clearing] .vk-paint {
+  transform-origin: 78% 92%;
+  scale: calc(1 + .18 * var(--birch-pass));
+}
+.vk-paint picture {
+  transform: scale(1.025);
+}
+.vk-paint picture:nth-child(2) {
+  transform: translateY(calc((1 - var(--woodland-in)) * 2.2%)) scale(1.025);
+}
+.vk-paint picture:last-child {
+  scale: calc(1 + .035 * var(--birch-pass, 0));
+  translate: 0 calc(-1% * var(--birch-pass, 0));
+  transform: translate(
+      calc((1 - var(--woodland-in)) * -2%),
+      calc((1 - var(--woodland-in)) * 4%)
+    )
+    scale(1.025);
+}
+.personal-geography[data-leaving-clearing] .vk-environment {
+  /* Open the sky from the seaward side while the near birch still crosses the slope. */
+  mask-image: linear-gradient(104deg,
+    transparent calc(-32% + 132% * var(--woodland-out)),
+    black calc(132% * var(--woodland-out)));
+}
+.vk-paint img {
+  object-position: center top;
+}
+.vokri-window {
+  position: absolute;
+  inset: var(--project-exhibit-top) var(--project-exhibit-right) max(90px, 13svh);
+  overflow: clip;
+  opacity: var(--vokri-in);
+}
+.vokri-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  color: #fff7e5;
+  transform: translateY(
+    calc(-1 * var(--vokri-reading, 0px) + (1 - var(--vokri-in)) * 22px)
+  );
+}
+.vk-story {
+  width: min(40vw, 590px);
+  text-shadow:
+    0 1px 5px #171e14,
+    0 1px 2px #171e14;
+}
+.vk-story .eyebrow {
+  justify-content: flex-start;
+}
+.vk-story h2 {
+  font:
+    400 clamp(60px, 6.6vw, 104px) / 0.98 Passage,
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 0.1em 0;
+}
+.vk-story .vk-sub {
+  font:
+    italic clamp(24px, 2.1vw, 36px) / 1.1 Passage,
+    Georgia,
+    serif;
+  margin: 0 0 0.65em;
+}
+.vk-story p:not(.eyebrow, .vk-sub),
+.vk-story dd {
+  font:
+    500 clamp(14px, 1vw, 17px) / 1.42 DM,
+    Arial,
+    sans-serif;
+  margin: 0 0 0.65em;
+}
+.vk-story dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 18px;
+  border-top: 1px solid #fff4d85c;
+  padding-top: 12px;
+}
+.vk-story dt {
+  font:
+    400 23px/1.1 Passage,
+    Georgia,
+    serif;
+}
+.vk-story dd {
+  margin: 0.28em 0 0;
+  font-size: 14px;
+}
+.vk-exhibit {
+  width: var(--project-exhibit-width);
+  margin-block-start: var(--project-exhibit-offset);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.vk-display {
+  width: 100%;
+  display: grid;
+  align-items: start;
+  min-height: max(425px, 52svh);
+}
+.vk-view {
+  grid-area: 1/1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s 0.2s;
+}
+.vk-view[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.chapter-scene:not([inert]) .vokri-layout :is(button, a) {
+  pointer-events: auto;
+}
+.vk-exhibit .vk-phone {
+  cursor: zoom-in;
+}
+.vk-switch {
+  border-radius: 24px;
+  color: #fff7e5;
+  background: #233d32;
+}
+.vk-switch {
+  font:
+    500 14px/1.2 DM,
+    sans-serif;
+  padding: 11px 20px;
+}
+.vk-phones {
+  height: var(--project-phone-height);
+  position: relative;
+}
+.vk-phone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 390/844;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid #28483c;
+  padding: 0;
+  box-shadow: 0 5px 16px #17251e45;
+  transform: translate(-50%, -50%);
+}
+.vk-phone.front {
+  z-index: 1;
+}
+.vk-phone.left {
+  transform: translate(-119%, -50%) scale(0.83) rotate(-4deg);
+}
+.vk-phone.right {
+  transform: translate(19%, -50%) scale(0.83) rotate(4deg);
+}
+.vk-gallery .screenshot-pager {
+  margin: 12px auto 0;
+}
+.vk-match {
+  background: #f7f5ef;
+  color: #183b35;
+  padding: clamp(13px, 1.4vw, 22px);
+  border-radius: 18px;
+  font:
+    500 14px/1.35 VokriInter,
+    sans-serif;
+  max-width: 385px;
+  margin: auto;
+}
+.vk-match h3 {
+  font:
+    400 34px/1.1 VokriNews,
+    Georgia,
+    serif;
+  margin: 0 0 4px;
+}
+.vk-match progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #33715c;
+  margin: 10px 0;
+}
+.vk-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.vk-pairs h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+.vk-pairs button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  background: #fffefa;
+  border: 1px solid #bfcabe;
+  border-radius: 12px;
+  color: #183b35;
+  margin: 5px 0;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.vk-pairs button[aria-pressed='true'] {
+  border: 2px solid #23664f;
+  background: #e7efe6;
+}
+.vk-pairs button:disabled {
+  background: #d7e8db;
+  opacity: 1;
+  cursor: default;
+}
+.vk-feedback {
+  min-height: 2.7em;
+  margin-top: 8px;
+}
+.vk-restart {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.vk-match button:focus-visible {
+  outline: 2px solid #2e644d;
+  outline-offset: 1px;
+}
+@media (hover: hover) {
+  .vk-switch:hover {
+    color: #ffe0ac;
+  }
+  .vk-pairs button:enabled:hover {
+    background: #e5eee4;
+  }
+  .vk-phone:hover {
+    border-color: #e4ba7d;
+  }
+}
+.stage:has(.personal-geography[data-region='8']),
+.personal-geography[data-region='8'] {
+  overflow: clip;
+}
+@media (orientation: portrait), (max-width: 740px) {
+  .vokri-window {
+    inset: 72px 8% max(170px, 27svh) 6%;
+  }
+  .vokri-layout {
+    display: grid;
+    gap: 22px;
+  }
+  .vk-story,
+  .vk-exhibit {
+    width: 100%;
+  }
+  .vk-exhibit {
+    margin-block-start: 0;
+  }
+  .vk-story h2 {
+    font-size: 64px;
+  }
+  .vk-story .vk-sub {
+    font-size: 26px;
+  }
+  .vk-paint {
+    inset: auto 0 0;
+    height: clamp(245px, 44svh, 560px);
+    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  }
+  .vk-environment {
+    background: #29382d;
+  }
+  .vk-paint img {
+    object-position: 50% 50%;
+  }
+  .vk-phone:not(.front) {
+    display: none;
+  }
+  .vk-phones {
+    height: clamp(265px, 36svh, 360px);
+  }
+  .vk-display {
+    min-height: 430px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vk-phone.front img {
+    transition: opacity 0.18s ease-out;
+  }
+  @starting-style {
+    .vk-phone.front img {
+      opacity: 0.72;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vk-view {
+    transition: none;
+  }
+}
+
+@media (max-height: 520px) {
+  .vokri-window { container-type: size; }
+  .vk-phones { max-height: calc(100cqh - 12px); }
+}

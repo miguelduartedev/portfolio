@@ -1,18 +1,447 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Miguel's Portfolio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#182c2c" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
   </head>
-  <body>
+  <body style="margin: 0; background: #182c2c; color: #fff9ec">
+    <noscript>
+      <style>
+        body {
+          font:
+            17px/1.55 system-ui,
+            sans-serif;
+        }
+        main section {
+          box-sizing: border-box;
+          min-height: 100svh;
+          display: grid;
+          align-content: center;
+          text-align: center;
+          padding: 12vh 8vw;
+          background-color: #23393c;
+          background-position: center;
+          background-size: cover;
+        }
+        h1,
+        h2 {
+          font:
+            normal clamp(3.5rem, 8vw, 7rem)/1 Georgia,
+            serif;
+          margin: 0.2em 0;
+        }
+        p {
+          max-width: 42ch;
+          margin: 0.5em auto;
+        }
+        nav {
+          display: flex;
+          justify-content: center;
+          gap: 1em;
+          flex-wrap: wrap;
+        }
+        a {
+          color: inherit;
+          text-underline-offset: 0.2em;
+        }
+        #forest {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/forest.webp);
+        }
+        #lake {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/lake.webp);
+        }
+        #fells {
+          background-image:
+            linear-gradient(#192d3055, #192d3088), url(/stills/fells.webp);
+        }
+        @media (max-width: 640px) {
+          #forest {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/forest-mobile.webp);
+          }
+          #lake {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/lake-mobile.webp);
+          }
+          #fells {
+            background-image:
+              linear-gradient(#192d3055, #192d3088),
+              url(/stills/fells-mobile.webp);
+          }
+        }
+        .static-geo {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+        }
+        .static-geo picture {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+        }
+        .static-geo img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+        .static-geo .inscription {
+          justify-self: start;
+          align-self: end;
+          text-align: left;
+          max-width: 32ch;
+          padding: 1.2em;
+          background: #192d30e6;
+        }
+        .static-geo h2 {
+          font-size: clamp(2.4rem, 5vw, 5rem);
+        }
+        .static-geo {
+          align-content: end;
+        }
+        #world {
+          background-image: url(/stills/fells.webp);
+        }
+        #portugal {
+          background-image: url(/geography/funchal/still.webp);
+          background-position: 50% 62%;
+        }
+        #contact { background-image: url(/horizon/still.webp); background-position: center 23%; }
+        #contact .static-artwork-attribution { justify-self: center; }
+        #swimcity { background-image: url(/coast/still.webp); }
+        #vokri { background-image: url(/vokri/still.webp); }
+        #vokri .static-screen { width: min(40vw,155px); height:auto; border-radius:12px; }
+        #mapsculpt { background-image: url(/fjord/still.webp); }
+        #northward {
+          background-color: #e4dcc0;
+        }
+        #finland {
+          background-image: url(/geography/haminalahti/still.webp);
+        }
+        @media (max-width: 640px) and (orientation: portrait) {
+          #portugal {
+            background-image: url(/geography/funchal/still-mobile.webp);
+            background-position: 50% 56%;
+          }
+        }
+        @media (orientation: portrait) {
+          #finland {
+            background-image: url(/geography/haminalahti/still-mobile.webp);
+          }
+        }
+
+        .static-artwork-attribution {
+          justify-self: end;
+          margin: 1.5rem 0 0;
+          font: 400 11px/1.35 system-ui, sans-serif;
+          text-align: right;
+        }
+        .static-artwork-attribution span {
+          display: block;
+        }
+        .static-source-credit {
+          margin: .6em 0;
+          font: 400 12px/1.45 system-ui, sans-serif;
+        }
+        .static-artwork-attribution a {
+          text-decoration: none;
+        }
+        .static-artwork-attribution a:is(:hover, :focus-visible) {
+          text-decoration: underline;
+        }
+        @media (min-width: 641px) {
+          .static-artwork-attribution .portrait-pine-credit {
+            display: none;
+          }
+        }
+      </style>
+      <main>
+        <section id="forest">
+          <h1>Miguel Duarte</h1>
+          <p>Senior Frontend / Full Stack Engineer. From Lisbon. Based in Helsinki.</p>
+          <nav>
+            <a href="#lake">About</a><a href="#fells">Experience</a
+            ><a href="#mapsculpt">Projects</a><a href="#contact">Contact</a><a href="https://flowcv.com/resume/ufj2gfikvl" target="_blank" rel="noopener noreferrer" aria-label="CV (opens in a new tab)">CV</a>
+          </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_von_Wright_-_Forest_Landscape_from_Haminalahti_-_A_IV_3987_-_Finnish_National_Gallery.jpg" target="_blank" rel="noopener noreferrer">Forest Landscape from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1880
+            </span>
+            <span>
+              <cite><a href="https://www.finna.fi/Record/muusa.urn%3Auuid%3AAD614C43-925C-4889-847E-F7C6A267150A?lng=en-gb" target="_blank" rel="noopener noreferrer">Autumn Landscape of Lake Pielisjärvi</a></cite>
+              — Eero Järnefelt, 1899
+            </span>
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
+        </section>
+        <section id="lake">
+          <p>My background</p>
+          <h2>The things that shaped me.</h2>
+          <p>
+            Growing up in Lisbon, I developed an early fascination with
+            geography, technology and the Nordic countries.
+          </p>
+          <p>
+            Some of my favourite childhood memories are of summers spent with
+            my cousins in my grandparents' village in the Douro region of
+            northern Portugal, where my love for nature and colder climates began.
+          </p>
+          <p>
+            In many ways, my love for nature and technology grew alongside
+            each other.
+          </p>
+          <nav><a href="#fells">On to the fells</a></nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Lake_View_by_Akseli_Gallen-Kallela,_1901.jpg" target="_blank" rel="noopener noreferrer">Lake View</a></cite>
+              — Akseli Gallen-Kallela, 1901
+            </span>
+          </p>
+        </section>
+        <section id="fells">
+          <p>Professional background</p>
+          <h2>From curiosity <em>to a career.</em></h2>
+          <p>
+            Throughout my teens, I experimented with pixel art, web design,
+            photography, animation and music production. My interest in
+            technology and digital creativity eventually led me to study
+            Information Technology at the University of Lisbon.
+          </p>
+          <h3>Education</h3>
+          <p>
+            <strong>University of Lisbon</strong> · 2015–2019<br />
+            BSc in Information Technology<br />
+            Minor in Biology and Bioinformatics
+          </p>
+          <p><strong>6+ years</strong> of professional experience</p>
+          <p><strong>2 countries</strong> · Portugal &amp; Finland</p>
+          <h3>Areas of expertise</h3>
+          <p><strong>Frontend Engineering</strong> · React · TypeScript · Next.js</p>
+          <p><strong>Full-Stack Development</strong> · Python · Django · REST APIs</p>
+          <p><strong>UI/UX &amp; Design Systems</strong> · Figma · Storybook</p>
+          <p><strong>Data Visualisation</strong> · Interactive maps · Data-rich interfaces</p>
+          <nav>
+            <a href="https://flowcv.com/resume/ufj2gfikvl">Read my CV</a
+            ><a href="#world">Discover the globe</a>
+          </nav>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Norwegian_Highlands_-_NG.M.03063_-_National_Museum_of_Art,_Architecture_and_Design.jpg" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+              <br />Photo: Jacques Lathion / Nasjonalmuseet<br />Adapted · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </span>
+            <span class="portrait-pine-credit">
+              <cite><a href="https://www.finna.fi/Record/kansallisgalleria.1D3C355938AB2BB2E5C2AD23CEC0DE6F?lng=en-gb" target="_blank" rel="noopener noreferrer">Landscape from Koli</a></cite>
+              — Eero Järnefelt, 1928
+            </span>
+          </p>
+        </section>
+        <section id="world" class="static-geo">
+          <picture
+            ><source
+              media="(orientation:portrait)"
+              srcset="%BASE_URL%geography/static/world-mobile.webp" />
+            <img src="%BASE_URL%geography/static/world.webp" alt=""
+          /></picture>
+          <div class="inscription">
+            <p>A professional journey</p>
+            <h2>Two places.<br /><em>One journey.</em></h2>
+            <p>My career began in Lisbon and continued in Helsinki.</p>
+            <p><small>38°43′ N — 60°10′ N</small></p>
+            <a href="#portugal">Towards Lisbon</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
+          </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Norwegian_Highlands_-_NG.M.03063_-_National_Museum_of_Art,_Architecture_and_Design.jpg" target="_blank" rel="noopener noreferrer">Norwegian Highlands</a></cite>
+              — Hans Gude, 1858
+              <br />Photo: Jacques Lathion / Nasjonalmuseet<br />Adapted · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </span>
+          </p>
+        </section>
+        <section id="portugal" class="static-geo">
+          <picture
+            ><source
+              media="(orientation:portrait)"
+              srcset="%BASE_URL%geography/static/lisboa-mobile.webp" />
+            <img src="%BASE_URL%geography/static/lisboa.webp" alt=""
+          /></picture>
+          <div class="inscription">
+            <p>Portugal · 38°43′ N, 9°08′ W</p>
+            <h2>Lisbon.</h2>
+            <h3>Talkdesk</h3>
+            <p>Frontend Engineer</p>
+            <p><time datetime="2019-10">October 2019</time> – <time datetime="2023-03">March 2023</time></p>
+            <p>
+              I began my professional career at Talkdesk, developing web
+              applications and building reusable React components for our shared
+              Storybook design system.
+            </p>
+            <p>
+              As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
+              frontend infrastructure, rebuild legacy components and reduce
+              technical debt. I also contributed to the adoption of Next.js and
+              Redux Toolkit, helping establish a more scalable and maintainable
+              frontend architecture.
+            </p>
+            <p>
+              Beyond architectural improvements, I led initiatives in resource
+              filtering, UI/UX and SEO, with a focus on improving usability and
+              performance. Automated testing and clean code practices were an
+              integral part of my work.
+            </p>
+            <a href="#northward">Follow the route</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
+          </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://commons.wikimedia.org/wiki/File:Johan_Fredrik_Eckersberg_-_View_of_Funchal,_Madeira_-_NG.M.03396_-_National_Museum_of_Art,_Architecture_and_Design.jpg" target="_blank" rel="noopener noreferrer">View of Funchal, Madeira</a></cite>
+              — Johan Fredrik Eckersberg, 1854
+              <br />Photo: Børre Høstland / Nasjonalmuseet<br />Adapted · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </span>
+          </p>
+        </section>
+        <section id="northward" class="static-geo">
+          <picture
+            ><source
+              media="(orientation:portrait)"
+              srcset="%BASE_URL%geography/static/northward-mobile.webp" />
+            <img src="%BASE_URL%geography/static/northward.webp" alt=""
+          /></picture>
+          <div class="inscription">
+            <p>MOVING ABROAD</p>
+            <h2>Northward.</h2>
+            <p>April 2023</p>
+            <p>I moved from Lisbon to Helsinki.</p>
+            <a href="#finland">Arrive in Finland</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
+          </div>
+        </section>
+        <section id="finland" class="static-geo">
+          <picture
+            ><source
+              media="(orientation:portrait)"
+              srcset="%BASE_URL%geography/static/finland-mobile.webp" />
+            <img src="%BASE_URL%geography/static/finland.webp" alt=""
+          /></picture>
+          <div class="inscription">
+            <h2>A new home.</h2>
+            <h3>Digipool</h3>
+            <p>WEB DEVELOPER &amp; UI/UX DESIGNER</p>
+            <p><time datetime="2023-07">July</time> – <time datetime="2023-08">August 2023</time></p>
+            <p>
+              Designed and developed a web tool for comparing packages from
+              Finnish telecommunications providers as a single project under
+              a zero-hour consultancy contract.
+            </p>
+            <h3>Savantiq</h3>
+            <p>Frontend / Full-Stack Developer</p>
+            <p><time datetime="2023-09">September 2023</time> – <time datetime="2026-06">June 2026</time></p>
+            <p>
+              I joined Savantiq as its fourth employee, taking ownership of
+              frontend development for an early-stage B2B product built with
+              React, TypeScript and Next.js, while working across both product
+              and engineering.
+            </p>
+            <p>
+              Before a dedicated designer was hired, I was the primary
+              contributor to UI/UX, shaping product designs while developing
+              complex workflows, reusable components and data-driven
+              interfaces.
+            </p>
+            <p>
+              My responsibilities extended beyond the frontend, contributing
+              to backend development with Python and Django REST Framework,
+              API integrations, automated testing and CI/CD. I also used
+              Codex for agentic development, including feature implementation,
+              refactoring, testing and code review.
+            </p>
+            <a href="#mapsculpt">Across the Fjord</a>
+            <p class="static-source-credit">City coordinates: <a href="https://www.geonames.org/">GeoNames</a> · Projected · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br /><a href="https://www.geonames.org/2267057/lisbon.html">Lisbon</a> · <a href="https://www.geonames.org/658225/helsinki.html">Helsinki</a></p>
+          </div>
+          <p class="static-artwork-attribution">
+            <span>
+              <cite><a href="https://www.kansallisgalleria.fi/en/object/392139" target="_blank" rel="noopener noreferrer">View from Haminalahti</a></cite>
+              — Ferdinand von Wright, 1853
+            </span>
+          </p>
+        </section>
+        <section id="mapsculpt" class="static-geo">
+          <div class="inscription">
+            <p>Personal projects</p>
+            <h2>MapSculpt.</h2>
+            <p><em>Create, explore and share maps.</em></p>
+            <p>I independently design, develop and maintain MapSculpt, a browser-based platform for custom cartography and geographical data visualisation.</p>
+            <p>Create and publish interactive maps, explore statistical indicators, colour terrain by elevation or export a map as PNG, JPEG, WebP, PDF or PowerPoint.</p>
+            <p><a href="https://mapsculpt.net/">Visit MapSculpt</a> · <a href="%BASE_URL%fjord/nordic-regions.webp">Nordic Regions editor screenshot</a> · <a href="%BASE_URL%fjord/swiss-relief.webp">Swiss elevation map</a></p>
+            <p class="static-source-credit">Switzerland elevation: <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> · Natural Earth · MapSculpt.</p>
+            <p class="static-source-credit"><a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD">World Bank · World Development Indicators</a><br />
+              GDP per capita, 2024 · Adapted<br />
+              National statistical offices and central banks, OECD national accounts and World Bank staff estimates.<br />
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets">Data providers and terms</a></p>
+            <a href="#vokri">A Common Language</a>
+          </div>
+          <p class="static-artwork-attribution"><span><cite><a href="https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Balestrand_-_NMK.2021.0108_-_National_Museum_of_Art,_Architecture_and_Design.jpg">Balestrand</a></cite> — Hans Gude, 1848<br />Photo: Børre Høstland / Nasjonalmuseet<br />Adapted · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span></p>
+        </section>
+        <section id="vokri" class="static-geo">
+          <div class="inscription"><p>Personal projects</p><h2>Vokri.</h2><p><em>A little progress every day.</em></p>
+            <p>I built Vokri to support my own studies of Finnish and Swedish. It combines structured lessons, vocabulary practice, spaced repetition and grammar references in an offline-first mobile application.</p>
+            <p>Designed and developed independently, Vokri brings together my interest in languages, mobile development and thoughtful digital experiences.</p>
+            <a href="%BASE_URL%vokri/screens/home.webp"><img class="static-screen" src="%BASE_URL%vokri/screens/home-small.webp" loading="lazy" alt="Vokri Home design with daily learning goals"></a>
+            <p><a href="%BASE_URL%vokri/screens/course.webp">Finnish course design</a> · <a href="%BASE_URL%vokri/screens/history.webp">Learning-time design</a> · <a href="https://www.figma.com/design/vJPxcNnHyCOAp57MBh46O7/Finnish-Learning-App?node-id=511-1293">Vokri designs in Figma</a></p>
+            <a href="#swimcity">Along the Coast</a></div>
+          <p class="static-artwork-attribution"><cite><a href="https://www.kansallisgalleria.fi/en/object/389906">The Fighting Capercaillies</a></cite> — Ferdinand von Wright, 1886</p>
+        </section>
+        <section id="swimcity" class="static-geo">
+          <div class="inscription"><p>Chapter 10 · Along the Coast</p><p>Personal projects</p><h2>SwimCity.</h2><p><em>Find your next swimming spot.</em></p><p>I built SwimCity to find Helsinki beaches, see water temperatures and check when algae was last reported. It combines municipal open data with location-aware discovery on iOS, Android and web.</p>
+            <p><a href="%BASE_URL%coast/screens/details.webp">Mustikkamaa details</a> · <a href="%BASE_URL%coast/screens/explore.webp">Explore map</a> · <a href="%BASE_URL%coast/screens/list.webp">Beach list</a></p><p>SwimCity screenshots show sample conditions.</p>
+            <p><a href="https://swimcity-web.vercel.app/">Visit SwimCity</a> · <a href="https://github.com/miguelduartedev/SwimCity">GitHub</a></p>
+            <details class="static-source-credit">
+              <summary>Sources</summary>
+              Data administrator: <a href="https://www.hel.fi/palvelukarttaws/restpages/index_en.html">City of Helsinki Service Map</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://commons.wikimedia.org/wiki/File:Lifebuoy_at_Mustikkamaa_beach.jpg">JIP</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="%BASE_URL%coast/mustikkamaa-adapted.jpg" download>Adapted photo</a><br />
+              City of Helsinki photos · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br />
+              <a href="https://palvelukartta.hel.fi/en/unit/40142">KopterCam</a> · <a href="https://palvelukartta.hel.fi/en/unit/40258">Jani Karlsson</a> · <a href="https://palvelukartta.hel.fi/en/unit/41960">Aki Rask</a><br />
+              Adapted photos · Sample conditions
+            </details>
+            <a href="#contact">Beyond the Horizon</a>
+          </div><p class="static-artwork-attribution"><cite><a href="https://open.smk.dk/en/artwork/image/KMS412">A Danish Coast</a></cite> — Johan Thomas Lundbye, 1843 · Statens Museum for Kunst</p>
+        </section>
+        <section id="contact">
+          <p>THE NEXT CHAPTER</p>
+          <h2>Let's work together.</h2><p><em>There is always more to explore.</em></p>
+          <p>I'm interested in building thoughtful digital products with people who care about what they create.</p>
+          <p>Based in Helsinki, I'm open to new opportunities across the Nordics and remote teams in Europe.</p>
+          <nav aria-label="Contact Miguel Duarte">
+            <a href="mailto:miguelduarte.contact@gmail.com">Get in touch</a>
+            <a href="https://flowcv.com/resume/ufj2gfikvl" target="_blank" rel="noopener noreferrer" aria-label="View CV (opens in a new tab)">View CV</a>
+            <a href="https://www.linkedin.com/in/miguelduartedev/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/miguelduartedev/" target="_blank" rel="noreferrer">GitHub</a>
+          </nav>
+          <p>Chapter 11 / 11 · Beyond the Horizon</p>
+          <a href="#forest">Return to the beginning</a>
+          <p class="static-artwork-attribution"><cite><a href="https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185" target="_blank" rel="noreferrer">Winter Night in the Mountains</a></cite> — Harald Sohlberg, 1914</p>
+        </section>
+      </main>
+    </noscript>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/entry.ts"></script>
   </body>
 </html>

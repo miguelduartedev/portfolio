@@ -1,15 +1,37 @@
-# Web Portfolio
+# Northbound
 
-## URL
+Miguel Duarte’s portfolio is an eleven-chapter journey from a painted Finnish forest to Harald Sohlberg’s *Winter Night in the Mountains*. Native scrolling connects the landscapes, geographic atlas, career history, MapSculpt, Vokri, SwimCity and contact chapter. Each chapter also has a directly addressable fragment and a static HTML counterpart.
 
-[Web Portfolio](https://miguelduartedev.github.io/portfolio/)
+## Run locally
 
-## Scripts
+Use Node.js 22 and npm from the repository root.
 
-### `npm install`
+```sh
+npm ci
+npm run dev
+```
 
-### `npm start`
+Open http://127.0.0.1:4352/. To serve a production build locally, run `npm run build` then `npm run preview` and open http://127.0.0.1:4353/.
 
-### `npm run build`
+## Check the release
 
-### `npm run deploy`
+```sh
+npm run lint
+npm run build
+npx playwright-core install chromium webkit
+npm run test:smoke
+```
+
+Lint runs the project's strict TypeScript check. Smoke tests start a local server for the existing build and exercise both browser engines. The suite includes chapter navigation and focus, project interactions, mobile emulation, reduced motion and static HTML.
+
+## Production
+
+Vercel builds the repository root with `npm run build` and serves only `dist/`. The Git production branch is `master`. Production emits an indexable homepage, absolute sharing URLs, robots file and sitemap. Branch previews use the same root paths and emit a noindex page. The old consolidated entry redirects to the root and previous portfolio bookmarks resolve to their corresponding chapters.
+
+After reviewing the release preview, squash-merge the release PR into `master`. Vercel's Git integration builds and assigns the production domain. Check the homepage, an inner chapter such as `/#mapsculpt`, `/#contact`, the CV, the favicon, `/social/portfolio-cover.jpg`, `/robots.txt` and `/sitemap.xml`. Confirm the production robots meta permits indexing.
+
+For immediate recovery, select the previous successful production deployment in the Vercel project's Deployments view and use Instant Rollback. Revert the release squash commit through a PR against `master` to restore the previous source. If automatic domain assignment was paused by rollback, resume it after verifying the recovery deployment.
+
+## Assets
+
+[ASSET_CREDITS.md](ASSET_CREDITS.md) records artwork, datasets, image adaptations and font licences. Compressed runtime imagery and notices are under `public/`. The [approved source archive](https://github.com/miguelduartedev/portfolio/tree/ddd24fc157aa883320fe732a14a57423600a15d6/portfolio-explorations/northbound-journey-consolidated) retains preparation scripts, artwork masters and review material.
