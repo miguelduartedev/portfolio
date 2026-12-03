@@ -6,6 +6,7 @@ import './personal-geography.css'
 
 const Fjord = lazy(() => import('./project/Fjord'))
 const Vokri = lazy(() => import('./vokri/Vokri'))
+const Horizon = lazy(() => import('./horizon/Horizon'))
 const Coast = lazy(() => import('./coast/Coast'))
 const base = import.meta.env.BASE_URL
 const rise = (p: number, from: number, to: number) => {
@@ -145,7 +146,13 @@ export default function PersonalGeography({
     '--coast-visible': rise(p, 8.01, 8.20),
     '--birch-pass': rise(p, 8.05, 8.8),
     '--coast-arrival': rise(p, 8.05, 8.90),
-    '--coast-copy': rise(p, 8.65, 8.98),
+    '--coast-copy': rise(p, 8.65, 8.98) * (1 - rise(p, 9.02, 9.29)),
+    '--coast-sky-out': rise(p, 9.12, 9.64),
+    '--coast-cliff-out': rise(p, 9.18, 9.72),
+    '--shore-out': rise(p, 9.04, 9.76),
+    '--shore-fade': rise(p, 9.43, 9.73),
+    '--night-arrival': rise(p, 9.28, 9.95),
+    '--contact-in': rise(p, 9.62, 9.99),
     '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
@@ -170,6 +177,7 @@ export default function PersonalGeography({
       className="personal-geography"
       style={vars}
       data-region={Math.round(p)}
+      data-leaving-coast={p > 9 || undefined}
       data-leaving-clearing={p > 8 || undefined}
       aria-hidden={p <= 2}
     >
@@ -220,6 +228,7 @@ export default function PersonalGeography({
         </div>
       )}
       {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
+      {p >= 8.55 && <Suspense fallback={null}><Horizon active={Math.round(p) === 10} /></Suspense>}
       {(visitedCoast || approachingCoast) && <Suspense fallback={null}><Coast active={Math.round(p) === 9} /></Suspense>}
       {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8}/></Suspense>}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}

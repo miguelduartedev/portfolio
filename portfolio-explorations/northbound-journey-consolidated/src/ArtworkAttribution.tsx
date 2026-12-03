@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
+  rondane: { title: 'Winter Night in the Mountains', artist: 'Harald Sohlberg', year: 1914, source: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185' },
   danishCoast: { title: 'A Danish Coast', artist: 'Johan Thomas Lundbye', year: 1843, source: 'https://open.smk.dk/en/artwork/image/KMS412' },
   clearing: { title: 'The Fighting Capercaillies', artist: 'Ferdinand von Wright', year: 1886, source: 'https://www.kansallisgalleria.fi/en/object/389906' },
   fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108' },
@@ -58,6 +59,7 @@ const works = {
 type Work = keyof typeof works
 
 const sceneArt = {
+  horizon: { stop: 10, works: ['rondane'] },
   coast: { stop: 9, works: ['danishCoast'] },
   clearing: { stop: 8, works: ['clearing'] },
   fjord: { stop: 7, works: ['fjord'] },

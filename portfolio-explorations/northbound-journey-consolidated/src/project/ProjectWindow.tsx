@@ -3,7 +3,7 @@ export function ProjectWindow({
   name,
   children,
 }: {
-  name: 'fjord' | 'vokri' | 'swimcity'
+  name: 'fjord' | 'vokri' | 'swimcity' | 'contact'
   children: ReactNode
 }) {
   const content = useRef<HTMLDivElement>(null)

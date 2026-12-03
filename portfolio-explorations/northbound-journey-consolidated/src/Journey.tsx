@@ -26,6 +26,7 @@ const names = [
   'Across the Fjord',
   'A Common Language',
   'Along the Coast',
+  'Beyond the Horizon',
 ]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
@@ -142,7 +143,9 @@ export default function Journey() {
       const project = shell.querySelector<HTMLElement>('.fjord-layout')
       const clearing = shell.querySelector<HTMLElement>('.vokri-layout')
       const coast = shell.querySelector<HTMLElement>('.swimcity-layout')
+      const contact = shell.querySelector<HTMLElement>('.contact-layout')
       const next = createTimeline(height, {
+        contact: contact ? Math.max(0, contact.offsetHeight - contact.parentElement!.clientHeight) : 0,
         swimcity: coast ? Math.max(0, coast.offsetHeight - coast.parentElement!.clientHeight) : 0,
         vokri: clearing ? Math.max(0, clearing.offsetHeight - clearing.parentElement!.clientHeight) : 0,
         mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
@@ -159,6 +162,7 @@ export default function Journey() {
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
+      shell.style.setProperty('--contact-reading-start', String(roadTop + next.windows[10].boundaries[1]))
       shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].boundaries[1]))
       shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].boundaries[1]))
       shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
@@ -222,6 +226,8 @@ export default function Journey() {
       )
       const [, projectRest] = timeline.windows[7].boundaries
       shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, timeline.windows[7].readingDistance)) + 'px')
+      const [, contactRest] = timeline.windows[10].boundaries
+      shell.style.setProperty('--contact-reading', Math.max(0, Math.min(offset - contactRest, timeline.windows[10].readingDistance)) + 'px')
       const [, coastRest] = timeline.windows[9].boundaries
       shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastRest, timeline.windows[9].readingDistance)) + 'px')
       const [, vokriRest] = timeline.windows[8].boundaries
@@ -312,6 +318,7 @@ export default function Journey() {
             <a href="#lake">About</a>
             <a href="#fells">Experience</a>
             <a href="#mapsculpt">Projects</a>
+            <a href="#contact">Contact</a>
             <a className="cv" href={cv} target="_blank" rel="noreferrer">
               CV ↗
             </a>
@@ -341,6 +348,7 @@ export default function Journey() {
               Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
             </span>
             <strong>{names[current]}</strong>
+            {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
           </div>
         </footer>
       </div>

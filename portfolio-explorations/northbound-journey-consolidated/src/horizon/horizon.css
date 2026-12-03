@@ -1,0 +1,139 @@
+.rondane, .rondane-paint, .rondane-paint picture {
+  position: absolute;
+  pointer-events: none;
+}
+.rondane {
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+  background-color: #063554;
+}
+[data-leaving-coast] .rondane { visibility: visible; }
+.rondane-paint {
+  --focal-y: 24%;
+  left: 50%;
+  top: var(--focal-y);
+  width: max(100%, 113.56svh);
+  aspect-ratio: 6402 / 5638;
+  translate: -50% calc(-1 * var(--focal-y));
+}
+.rondane-paint picture:first-child { inset: 0; }
+.rondane-paint picture:not(:first-child) {
+  height: 66.667%;
+  bottom: 0;
+}
+.plane-western-trees {
+  left: 0;
+  width: 42%;
+  translate: calc((1 - var(--night-arrival)) * 3%) 0;
+}
+.plane-eastern-trees {
+  right: 0;
+  width: 34%;
+  translate: calc((var(--night-arrival) - 1) * 4%) 0;
+}
+.personal-geography .rondane-paint img { object-fit: fill; }
+
+/* The coast's sky opens first. Its right cliff and near shore pass in front
+   of the night plate at successively greater depths. */
+[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
+  mask-image: linear-gradient(128deg,
+    transparent calc(-32% + 132% * var(--pass)), black calc(132% * var(--pass)));
+}
+[data-leaving-coast] .coast-paint picture:first-child { --pass: var(--coast-sky-out); }
+[data-leaving-coast] .coast-paint picture:nth-child(2) {
+  --pass: var(--coast-cliff-out);
+  translate: calc(3% * var(--coast-cliff-out)) 0;
+}
+[data-leaving-coast] .coast-paint picture:last-child {
+  transform-origin: 12% 100%;
+  transform: translate(-2%, 0) scale(calc(1 + .16 * var(--shore-out)));
+  translate: calc(2% - 10% * var(--shore-out)) calc(13% * var(--shore-out));
+  opacity: calc(1 - var(--shore-fade));
+}
+.contact-window {
+  position: absolute;
+  z-index: 2;
+  inset: max(66px, 8.5svh) max(10%, 40px) max(108px, 12.5svh);
+  overflow: clip;
+  opacity: var(--contact-in);
+}
+.contact-layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #fff7e5;
+  text-align: center;
+  transform: translateY(calc((1 - var(--contact-in)) * 9px - var(--contact-reading, 0px)));
+}
+.contact-heading h2 {
+  margin: .09em 0 .025em;
+  font: 400 clamp(58px, 6.8vw, 112px)/1.01 Passage, Georgia, serif;
+  letter-spacing: -.045em;
+}
+.contact-subtitle { font: italic clamp(23px, 2.1vw, 34px)/1.15 Passage, Georgia, serif; }
+.contact-details { max-width: 46ch; font: 450 clamp(15px, 1.05vw, 17px)/1.45 DM, sans-serif; text-wrap: pretty; }
+.contact-details p + p { margin-top: .45em; }
+.contact-actions, .contact-profiles { display: flex; justify-content: center; align-items: center; }
+.contact-actions { gap: 10px; margin-top: 15px; }
+.contact-actions a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid #fff7e5a8;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 580;
+}
+.contact-actions a:first-child { background: #fff7e5; color: #163644; }
+.contact-actions a:hover { background: #ffdfa8; border-color: #ffdfa8; color: #163644; }
+.contact-profiles { gap: 10px; font-size: 13px; }
+.contact-profiles a { padding: 10px 4px; }
+.contact-profiles a:hover, .contact-return:hover { text-decoration: underline; text-underline-offset: .22em; }
+.chapter-scene:not([inert]) .contact-layout a, .contact-return { pointer-events: auto; }
+.contact-layout a:focus-visible, .contact-return:focus-visible { outline: 2px solid #ffe4ab; outline-offset: 3px; }
+.contact-return { position: absolute; left: 50%; translate: -50% 0; padding: 10px 4px; font-size: 12px; }
+@media (min-aspect-ratio: 2/1) {
+  .rondane-paint { --focal-y: 30%; }
+}
+@media (orientation: portrait) {
+  .rondane {
+    background: #073858 url('/horizon/upper-sky.webp') center top / cover;
+  }
+  .rondane-paint {
+    top: auto;
+    bottom: 0;
+    width: max(111%, 51svh);
+    translate: -50% 0;
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+  .contact-window { inset: max(76px, 11svh) 9% max(108px, 14svh); }
+  .contact-layout { justify-content: flex-start; gap: clamp(18px, 3svh, 36px); }
+  .contact-heading h2 { font-size: clamp(46px, 10.8vw, 90px); }
+}
+@media (max-width: 680px) {
+  .contact-return { position: static; translate: none; padding: 5px 0; width: fit-content; text-align: left; font-size: 11px; }
+  .stage:has(.contact-return) .chapter { width: 47%; }
+  .artwork-attribution[data-scene='horizon'] { max-width: 43%; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .contact-window { inset: 53px 12% 78px; }
+  .contact-layout { gap: 9px; }
+  .contact-heading h2 { font-size: 46px; }
+  .contact-subtitle { font-size: 21px; }
+  .contact-details { max-width: 68ch; font-size: 14px; }
+  .contact-actions { margin-top: 7px; }
+}
+@media (max-width: 360px) {
+  .contact-heading h2 { font-size: 39px; }
+  .contact-window { inset-inline: 8%; }
+  .contact-layout { gap: 15px; }
+  .contact-details { font-size: 14px; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .contact-window { top: 65px; }
+}
