@@ -19,20 +19,6 @@ async function settled(page, id) {
     document.querySelector('.chapter-scene:not([inert])'), id)
 }
 
-async function go(page, id) {
-  await page.locator('.route a[href="#' + id + '"]').tap()
-  try {
-    await settled(page, id)
-  } catch (error) {
-    const state = await page.evaluate(() => ({
-      hash: location.hash, active: document.querySelector('.route [aria-current]')?.hash,
-      target: document.querySelector('.road')?.dataset.navigatingTo, y: scrollY,
-      anchors: [...document.querySelectorAll('.destination')].map(el => el.offsetTop),
-    }))
-    throw new Error('Chapter tap failed for ' + id + ' ' + JSON.stringify(state), { cause: error })
-  }
-}
-
 // Move the outer document until the control is visible in the reading aperture.
 // locator.scrollIntoViewIfNeeded would be able to scroll clipped ancestors too.
 async function reach(page, selector) {
@@ -62,7 +48,8 @@ for (const engine of [chromium, webkit]) {
       await settled(page, 'lake')
       assert.equal(await page.locator('.about-body').evaluate(el => getComputedStyle(el).overflowY), 'visible')
       for (const id of stops.slice(2)) {
-        await go(page, id)
+        await page.goto(url + '#' + id)
+        await settled(page, id)
         if (id === 'mapsculpt') {
           await (await reach(page, '.editor-image')).tap()
           await page.getByRole('button', { name: 'Close screenshot lightbox' }).tap()
@@ -100,6 +87,31 @@ for (const engine of [chromium, webkit]) {
       await settled(page, 'contact')
       await page.locator('.contact-return').tap()
       await settled(page, 'forest')
+      assert.equal(await page.getByRole('navigation', { name: 'Jump to chapter' }).count(), 0)
+      assert.deepEqual(await page.locator('header').getByRole('link').allTextContents(), ['m/d.', 'CV'])
+      const credits = page.getByRole('button', { name: 'Artwork credits' })
+      await credits.tap()
+      const sources = page.locator('.opening-credits').getByRole('link')
+      assert.deepEqual(await sources.allTextContents(), [
+        'Landscape from Koli', 'Forest Landscape from Haminalahti',
+        'Autumn Landscape of Lake Pielisjärvi', 'Lake View',
+      ])
+      await credits.tap()
+      assert.equal(await sources.count(), 0)
+      await page.setViewportSize({ width: 393, height: 852 })
+      await credits.tap()
+      await page.touchscreen.tap(140, 120)
+      assert.equal(await credits.getAttribute('aria-expanded'), 'false')
+      // Safari's default keyboard setting uses Option–Tab for links and buttons.
+      const nextControl = engine === webkit ? 'Alt+Tab' : 'Tab'
+      await page.locator('header .cv').focus()
+      await page.keyboard.press(nextControl)
+      assert.equal(await credits.getAttribute('aria-expanded'), 'true')
+      await page.keyboard.press(nextControl)
+      assert.equal(await sources.first().evaluate(el => el === document.activeElement), true)
+      await page.keyboard.press('Escape')
+      assert.equal(await credits.getAttribute('aria-expanded'), 'false')
+      assert.equal(await credits.evaluate(el => el === document.activeElement), true)
     } finally { await browser.close() }
   })
 }

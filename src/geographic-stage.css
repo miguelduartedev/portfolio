@@ -26,12 +26,12 @@
   transform: scaleX(var(--journey-progress, 0));
 }
 @media (min-width: 720px) and (max-height: 580px) and (min-aspect-ratio: 4/3) {
-  .stage:has(.chapter-scene[aria-labelledby='intro-title']:not([inert])) > footer {
+  .stage:not([data-phone]):has(.chapter-scene[aria-labelledby='intro-title']:not([inert])) > footer {
     min-height: 72px;
   }
 }
 @media (max-width: 719px) {
-  .stage:has(.chapter-scene[aria-labelledby='intro-title']:not([inert])) > footer {
+  .stage:not([data-phone]):has(.chapter-scene[aria-labelledby='intro-title']:not([inert])) > footer {
     min-height: 120px;
   }
 }
