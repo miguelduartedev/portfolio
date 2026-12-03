@@ -1,0 +1,514 @@
+.personal-geography,
+.personal-geography .painting,
+.geographic-depth,
+.geographic-surface,
+.geographic-rock,
+.geographic-rock picture,
+.madeira-environment,
+.madeira-foreground,
+.atlas-paper,
+.finnish-environment {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.personal-geography {
+  /* Vokri and SwimCity share a resting position for their phone exhibits. */
+  --project-exhibit-top: max(64px, 9svh);
+  --project-exhibit-right: max(6.7vw, 55px);
+  --project-exhibit-width: min(36vw, 475px);
+  --project-exhibit-offset: clamp(18px, calc(16svh - 64px), 8svh);
+  --project-phone-height: clamp(255px, 37svh, 396px);
+  z-index: 15;
+  overflow: hidden;
+  isolation: isolate;
+}
+.personal-geography[aria-hidden='true'] {
+  visibility: hidden;
+}
+.personal-geography img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+}
+/* Fade the composite after the foreground has occluded the rising globe. */
+.geographic-depth {
+  opacity: calc(var(--world-in) * (1 - var(--map-exit)));
+  isolation: isolate;
+}
+.geographic-surface {
+  transform: translateY(
+      calc(
+        (1 - var(--world-in)) * 35svh + var(--globe-drop) *
+          var(--globe-drop-distance, 0px)
+      )
+    )
+    scale(calc(0.83 + var(--world-in) * 0.17));
+}
+.geographic-rock {
+  inset: -6%;
+  transform-origin: 54% 55%;
+  opacity: calc(1 - var(--city));
+  transform: translateY(calc(10svh * var(--city))) scale(1.035);
+}
+.geographic-rock img {
+  object-position: 53% 61%;
+}
+.compass-leaf {
+  position: absolute;
+  width: clamp(210px, 31vw, 560px);
+  color: #ede0b6;
+  opacity: var(--dial);
+  right: -15%;
+  top: -9%;
+  transform: translate(
+      calc(-18vw * var(--dial-drift)),
+      calc(4svh * var(--dial-drift))
+    )
+    rotate(calc(-16deg + 90deg * var(--dial-drift)));
+  filter: drop-shadow(0 1px 1px #38443277);
+}
+.madeira-environment {
+  opacity: calc(var(--city) * (1 - var(--paper)));
+  mask-image: linear-gradient(
+    202deg,
+    transparent calc(70% - 105% * var(--city)),
+    #000 calc(100% - 100% * var(--city))
+  );
+}
+.madeira-environment img,
+.madeira-foreground img {
+  object-position: 50% 62%;
+}
+.madeira-environment .paint-sky {
+  transform: scale(calc(1 + 0.048 * (1 - var(--city))));
+}
+.madeira-environment .paint-hills {
+  transform: translate(
+      calc((1 - var(--madeira-hills)) * 2.5vw - var(--city-out) * 2vw),
+      calc((1 - var(--madeira-hills)) * 10svh + var(--city-out) * 3svh)
+    )
+    scale(calc(1 + 0.06 * (1 - var(--madeira-hills)) + 0.05 * var(--city-out)));
+}
+.madeira-environment .paint-villas {
+  transform: translate(
+      calc((1 - var(--madeira-villas)) * 6vw + var(--city-out) * 9vw),
+      calc((1 - var(--madeira-villas)) * 19svh + var(--city-out) * 12svh)
+    )
+    scale(calc(1 + 0.14 * (1 - var(--madeira-villas)) + 0.2 * var(--city-out)));
+}
+.madeira-foreground .paint-garden {
+  opacity: calc(var(--madeira-garden) * (1 - var(--paper)));
+  transform: translate(
+      calc((1 - var(--madeira-garden)) * 21vw + var(--madeira-depart) * 43vw),
+      calc((1 - var(--madeira-garden)) * 29svh + var(--madeira-depart) * 22svh)
+    )
+    scale(calc(1 + 0.12 * var(--madeira-depart)));
+}
+.geographic-surface .geo-print canvas:first-child {
+  opacity: calc(1 - 0.18 * (var(--madeira-map) + var(--geo-finland, 0)));
+}
+.atlas-paper {
+  opacity: calc(var(--paper) * (1 - var(--coast)));
+  background: radial-gradient(
+    ellipse at 55% 40%,
+    #eee7cc,
+    #e1d7b9 64%,
+    #cabd9c
+  );
+}
+.finnish-environment .painting img,
+.paint-pine img {
+  object-position: 50% 56%;
+}
+.finland-distance {
+  position: absolute;
+  inset: 0;
+  opacity: var(--coast);
+  transform: scale(calc(1 + 0.06 * (1 - var(--coast))));
+}
+.paint-woodland {
+  opacity: var(--wood);
+  transform: translate(
+    calc((1 - var(--wood)) * 7vw),
+    calc((1 - var(--wood)) * 10svh)
+  );
+}
+.paint-terrace {
+  opacity: var(--terrace);
+  transform: translate(
+    calc((1 - var(--terrace)) * -13vw),
+    calc((1 - var(--terrace)) * 26svh)
+  );
+}
+.paint-pine {
+  transform-origin: 72% 62%;
+  opacity: calc(var(--spruce) * (1 - var(--fjord-in)));
+  transform: translate(
+    calc((1 - var(--spruce)) * -36vw - var(--fjord-pass) * 112vw),
+    calc((1 - var(--spruce)) * 14svh + var(--fjord-pass) * 7svh)
+  ) scale(calc(1 + var(--fjord-pass) * 1.4));
+}
+.geo-entry {
+  position: absolute;
+  left: 7.5%;
+  bottom: 17%;
+  width: min(34vw, 440px);
+  color: #fff3dd;
+  isolation: isolate;
+}
+.geo-entry::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -18% -36% -33% -45%;
+  background: radial-gradient(
+    ellipse at 40% 53%,
+    #1d2825e8 0%,
+    #1d2825bf 29%,
+    #1d282578 52%,
+    transparent 73%
+  );
+}
+.geo-entry h2 {
+  font:
+    400 clamp(56px, 6.6vw, 123px)/0.93 Passage,
+    Georgia,
+    serif;
+  margin: 0.18em 0 0.25em;
+  letter-spacing: -0.043em;
+}
+.geo-entry h2 em {
+  font-weight: 400;
+}
+.geo-entry p {
+  margin: 0.35em 0;
+  font:
+    400 clamp(14px, 1.1vw, 18px)/1.44 DM,
+    sans-serif;
+  text-wrap: pretty;
+}
+.geo-entry .geo-kicker,
+.geo-entry small,
+.geo-dateline span {
+  font:
+    650 clamp(9px, 0.74vw, 12px)/1.4 DM,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.geo-entry .geo-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.geo-kicker::before {
+  content: '';
+  width: 29px;
+  height: 1px;
+  background: currentColor;
+}
+.geo-entry small {
+  display: block;
+  margin-top: 1.6em;
+}
+.geo-entry .geo-dateline {
+  font:
+    400 clamp(22px, 2.2vw, 34px)/1.1 Passage,
+    Georgia,
+    serif;
+  margin: 0.55em 0 0.11em;
+}
+.geo-dateline span {
+  margin-left: 0.65em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.entry-5 {
+  color: #233b37;
+}
+.entry-5::before {
+  background: radial-gradient(
+    ellipse at 39% 53%,
+    #e9dfc3 2%,
+    #e9dfc3d9 35%,
+    transparent 73%
+  );
+}
+.entry-6 h2 {
+  font-size: clamp(54px, 5.8vw, 100px);
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .geographic-surface {
+    /* Bring the lower limb down to the painted hand on narrow screens. */
+    --globe-drop-distance: clamp(0.5svh, 25.5svh - 43vw, 7.5svh);
+  }
+  .geo-entry.entry-3 {
+    bottom: 12%;
+  }
+}
+@media (orientation: portrait) {
+  .geographic-rock img {
+    object-position: 54% 61%;
+  }
+  .geo-entry {
+    left: 7%;
+    bottom: 14.5%;
+    width: 78%;
+    max-width: 480px;
+  }
+  .geo-entry h2 {
+    font-size: clamp(53px, 14vw, 100px);
+  }
+  .entry-3 h2 br {
+    display: none;
+  }
+  .entry-3 h2 em {
+    display: block;
+  }
+  .geo-entry p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .geo-entry .geo-dateline {
+    font-size: 23px;
+  }
+  .entry-6 {
+    bottom: max(17%, 138px);
+  }
+  .entry-6 h2 {
+    font-size: clamp(48px, 12vw, 83px);
+  }
+  .geo-entry::before {
+    inset: -22% -15% -22% -45%;
+  }
+  .madeira-environment img,
+  .madeira-foreground img {
+    object-position: 50% 56%;
+  }
+  .finnish-environment .painting img,
+  .paint-pine img {
+    object-position: 50% 50%;
+  }
+  .compass-leaf {
+    width: 57vw;
+    right: -29%;
+    top: 1%;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .paint-pine img {
+    /* Retain the original centred portrait window and let the wider artwork
+       spill to the right as the layer travels left. */
+    position: absolute;
+    top: 50%;
+    left: calc(50% - max(50vw, 50svh * 274 / 591));
+    width: auto;
+    height: max(100%, 100vw * 591 / 274);
+    transform: translateY(-50%);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .geo-entry {
+    left: 6%;
+    bottom: 17%;
+    width: 41%;
+  }
+  .geo-entry h2 {
+    font-size: clamp(34px, 6.4vw, 55px);
+    margin: 0.1em 0;
+  }
+  .geo-entry p {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .geo-entry .geo-dateline {
+    font-size: 19px;
+    margin: 0.3em 0 0.11em;
+  }
+  .geo-entry small {
+    margin-top: 0.5em;
+  }
+}
+
+.entry-4 {
+  --profile-progress: var(--lisbon-reading, 0);
+  width: min(42.5vw, 550px);
+  bottom: max(15svh, 100px);
+}
+.entry-4::before {
+  inset: -18% -23% -24% -37%;
+}
+.entry-4 h2 {
+  margin: 0.12em 0 0.22em;
+}
+.geo-profile-window {
+  --profile-height: calc(100svh - var(--profile-top, 0px) - var(--profile-bottom, 0px));
+  position: var(--profile-position, static);
+  inset: 0;
+  overflow: var(--profile-overflow, visible);
+}
+.geo-profile {
+  padding-bottom: var(--profile-padding, 0px);
+  transform: translateY(calc(
+    min(0px, var(--profile-height) - 100%) * var(--profile-progress, 0)
+  ));
+}
+.geo-company {
+  margin: 0 0 0.18em;
+  font: normal clamp(30px, 3.2vw, 52px)/1 Passage, Georgia, serif;
+}
+.geo-entry .geo-employment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font: 650 clamp(10px, 0.8vw, 12px)/1.4 DM, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.geo-employment > span + span {
+  color: #ead9b9;
+}
+.geo-contributions {
+  margin-top: clamp(14px, 2svh, 21px);
+}
+.geo-contributions p {
+  margin: 0;
+  line-height: 1.48;
+}
+.geo-contributions p + p {
+  margin-top: 0.65em;
+}
+
+@media (orientation: portrait), (max-height: 640px) {
+  .entry-4 {
+    --profile-top: max(65px, 13svh);
+    --profile-bottom: max(88px, 15svh);
+    --profile-padding: 5px;
+    --profile-position: absolute;
+    --profile-overflow: clip;
+    top: var(--profile-top);
+    bottom: var(--profile-bottom);
+  }
+  .entry-4 h2 {
+    margin-bottom: 0.18em;
+  }
+}
+@media (orientation: portrait) {
+  .entry-4 {
+    /* Leave a margin below the settled map at both narrow and tall ratios. */
+    --profile-top: calc(var(--lisbon-map-bottom) + 10px);
+    --profile-bottom: 128px;
+    width: min(calc(100% - 14% - 20px), 480px);
+  }
+  .entry-4 h2 {
+    font-size: clamp(42px, 12vw, 76px);
+  }
+  .entry-4 .geo-contributions {
+    margin-top: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .entry-4 {
+    --profile-top: 65px;
+    --profile-bottom: 68px;
+  }
+  .entry-4 h2 {
+    font-size: clamp(34px, 6.4vw, 55px);
+  }
+  .geo-company {
+    font-size: 30px;
+  }
+  .geo-contributions p {
+    font-size: 14px;
+  }
+}
+
+.finland-roles {
+  display: grid;
+  gap: clamp(16px, 2.15svh, 24px);
+}
+.finland-roles article + article {
+  position: relative;
+  padding-top: calc(1px + clamp(14px, 1.8svh, 20px));
+}
+.finland-roles article + article::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(100%, 17rem);
+  border-top: 1px solid #f1e0bb55;
+}
+.finland-roles article:first-child .geo-company {
+  font-size: clamp(26px, 2.5vw, 38px);
+}
+.finland-roles article:first-child .geo-contributions {
+  max-width: 46ch;
+}
+@media (min-width: 1080px) and (min-height: 780px) and (orientation: landscape) {
+  .entry-6 {
+    width: min(43vw, 690px);
+    top: max(86px, 10.5svh);
+    bottom: auto;
+  }
+  .entry-6::before {
+    inset: -16% -22% -21% -36%;
+  }
+  .entry-6 h2 {
+    margin: 0.12em 0 0.22em;
+  }
+}
+@media (orientation: portrait), (max-width: 1079px), (max-height: 779px),
+  (min-width: 1380px) and (max-height: 889px) {
+  .entry-6 {
+    --profile-progress: var(--finland-reading, 0);
+    --profile-top: max(65px, 12svh);
+    --profile-bottom: max(84px, 13svh);
+    --profile-padding: 5px;
+    --profile-position: absolute;
+    --profile-overflow: clip;
+    top: var(--profile-top);
+    bottom: var(--profile-bottom);
+    width: min(44vw, 600px);
+  }
+  .entry-6 h2 {
+    font-size: clamp(38px, 7vw, 62px);
+    margin: 0.12em 0 0.20em;
+  }
+  .entry-6 .geo-company {
+    font-size: clamp(27px, 4vw, 38px);
+  }
+  .entry-6 .geo-contributions {
+    margin-top: 12px;
+  }
+  .entry-6 .geo-contributions p {
+    font-size: clamp(14px, 1vw, 16px);
+  }
+}
+@media (orientation: portrait) {
+  .entry-6 {
+    --profile-top: calc(var(--finland-map-bottom) + 10px);
+    --profile-bottom: 128px;
+    width: min(calc(100% - 14% - 20px), 480px);
+  }
+  .entry-6 h2 {
+    font-size: clamp(40px, 12vw, 66px);
+  }
+}
+
+.atlas-data-credit {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--footer-bottom) + 35px);
+  z-index: 16;
+  font: 400 11px/1.35 DM, Arial, sans-serif;
+  color: #fff7e5;
+  pointer-events: auto;
+}
+.atlas-data-credit .source-popover-panel {
+  left: auto;
+  right: 0;
+}

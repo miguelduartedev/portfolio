@@ -1,0 +1,22 @@
+.screenshot-pager {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  border-radius: 24px;
+  color: #fff7e5;
+  background: #233d32;
+  font: 500 13px DM, sans-serif;
+  text-align: center;
+}
+.screenshot-pager button {
+  min-width: 44px;
+  min-height: 44px;
+  font: 26px/1 Georgia, serif;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .screenshot-pager button:hover {
+    color: #ffe0ac;
+  }
+}

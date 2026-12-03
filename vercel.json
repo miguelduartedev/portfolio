@@ -1,0 +1,32 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/:folder(scene|geography|fjord|vokri|coast|horizon|fonts)/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=120, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/journey-consolidated",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
