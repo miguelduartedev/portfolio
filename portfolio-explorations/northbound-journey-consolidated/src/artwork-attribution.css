@@ -79,3 +79,36 @@
     max-width: calc((100vw - 2 * var(--pad)) * 0.67 - 12px);
   }
 }
+
+.artwork-credit-trigger {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+.artwork-credit-panel {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 2 * var(--pad)));
+  padding-bottom: 5px;
+  z-index: 1;
+}
+.artwork-credit-note {
+  display: block;
+  padding: 8px 11px;
+  background: #fff7e5;
+  color: #233d32;
+  border-radius: 9px;
+  box-shadow: 0 5px 16px #17251e45;
+  text-align: center;
+  font: 500 12px/1.55 DM, sans-serif;
+}
+.artwork-attribution .artwork-credit-note a {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}

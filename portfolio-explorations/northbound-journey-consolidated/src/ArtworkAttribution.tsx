@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import './artwork-attribution.css'
 
 const works = {
   rondane: { title: 'Winter Night in the Mountains', artist: 'Harald Sohlberg', year: 1914, source: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.01185' },
   danishCoast: { title: 'A Danish Coast', artist: 'Johan Thomas Lundbye', year: 1843, source: 'https://open.smk.dk/en/artwork/image/KMS412' },
   clearing: { title: 'The Fighting Capercaillies', artist: 'Ferdinand von Wright', year: 1886, source: 'https://www.kansallisgalleria.fi/en/object/389906' },
-  fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://www.nasjonalmuseet.no/en/collection/object/NMK.2021.0108' },
+  fjord: { title: 'Balestrand', artist: 'Hans Gude', year: 1848, source: 'https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Balestrand_-_NMK.2021.0108_-_National_Museum_of_Art,_Architecture_and_Design.jpg' },
   koli: {
     title: 'Landscape from Koli',
     artist: 'Eero Järnefelt',
@@ -40,13 +40,13 @@ const works = {
     title: 'Norwegian Highlands',
     artist: 'Hans Gude',
     year: 1858,
-    source: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.03063',
+    source: 'https://commons.wikimedia.org/wiki/File:Hans_Gude_-_Norwegian_Highlands_-_NG.M.03063_-_National_Museum_of_Art,_Architecture_and_Design.jpg',
   },
   madeira: {
     title: 'View of Funchal, Madeira',
     artist: 'Johan Fredrik Eckersberg',
     year: 1854,
-    source: 'https://www.nasjonalmuseet.no/en/collection/object/NG.M.03396',
+    source: 'https://commons.wikimedia.org/wiki/File:Johan_Fredrik_Eckersberg_-_View_of_Funchal,_Madeira_-_NG.M.03396_-_National_Museum_of_Art,_Architecture_and_Design.jpg',
   },
   finland: {
     title: 'View from Haminalahti',
@@ -57,6 +57,14 @@ const works = {
 } as const
 
 type Work = keyof typeof works
+
+const photographers: Partial<Record<Work, string>> = {
+  highlands: 'Jacques Lathion',
+  madeira: 'Børre Høstland',
+  fjord: 'Børre Høstland',
+}
+
+const licence = 'https://creativecommons.org/licenses/by/4.0/'
 
 const sceneArt = {
   horizon: { stop: 10, works: ['rondane'] },
@@ -73,7 +81,81 @@ const sceneArt = {
 
 type PaintedScene = keyof typeof sceneArt
 
-function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
+function PhotographCredit({ label, photographer }: { label: string; photographer: string }) {
+  const panelId = useId()
+  const wrapper = useRef<HTMLSpanElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const pinned = useRef(false)
+  const [open, setOpen] = useState(false)
+
+  function dismiss() {
+    pinned.current = false
+    setOpen(false)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const listeners = new AbortController()
+    const { signal } = listeners
+
+    document.addEventListener('pointerdown', event => {
+      if (!wrapper.current?.contains(event.target as Node)) dismiss()
+    }, { signal })
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return
+      const focused = document.activeElement
+      if (focused !== trigger.current && wrapper.current?.contains(focused)) {
+        trigger.current?.focus({ preventScroll: true })
+      }
+      dismiss()
+    }, { signal })
+
+    return () => listeners.abort()
+  }, [open])
+
+  return (
+    <span
+      ref={wrapper}
+      onPointerEnter={event => {
+        if (event.pointerType === 'mouse') setOpen(true)
+      }}
+      onPointerLeave={() => {
+        if (!pinned.current && !wrapper.current?.querySelector(':focus-visible')) dismiss()
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) dismiss()
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        className="artwork-credit-trigger"
+        aria-label={label + ' · photograph and licence'}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onFocus={event => {
+          if (event.currentTarget.matches(':focus-visible')) setOpen(true)
+        }}
+        onClick={() => {
+          if (pinned.current) dismiss()
+          else {
+            pinned.current = true
+            setOpen(true)
+          }
+        }}
+      >{label}</button>
+      <span className="artwork-credit-panel" id={panelId} hidden={!open}>
+        <span className="artwork-credit-note">
+          Photo: {photographer} / Nasjonalmuseet
+          <br />
+          Adapted · <a href={licence} target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        </span>
+      </span>
+    </span>
+  )
+}
+
+function ArtworkAttribution({ scene, active }: { scene: PaintedScene; active: boolean }) {
   const { stop, works: ids } = sceneArt[scene]
   const position: Record<string, number> = { '--artwork-stop': stop }
   return (
@@ -84,6 +166,8 @@ function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
     >
       {ids.map((id) => {
         const { artist, title, year, source } = works[id]
+        const label = artist + ', ' + year
+        const photographer = photographers[id]
         return (
           <span
             key={id}
@@ -92,9 +176,10 @@ function ArtworkAttribution({ scene }: { scene: PaintedScene }) {
             <cite>
               <a href={source} target="_blank" rel="noopener noreferrer">{title}</a>
             </cite>
-            {' — '}<span>{artist}, {year}</span>
+            {' — '}{active && photographer
+              ? <PhotographCredit label={label} photographer={photographer} />
+              : <span>{label}</span>}
             {id === 'danishCoast' && ' · Statens Museum for Kunst'}
-            {id === 'fjord' && <> · <a href={import.meta.env.BASE_URL + 'credits.html#balestrand'} target="_blank" rel="noopener noreferrer">Photo credit</a></>}
           </span>
         )
       })}
@@ -116,7 +201,7 @@ export function ChapterScene({
   return (
     <section className="chapter-scene" aria-labelledby={titleId} inert={!active}>
       {children}
-      {art && <ArtworkAttribution scene={art} />}
+      {art && <ArtworkAttribution scene={art} active={active} />}
     </section>
   )
 }
