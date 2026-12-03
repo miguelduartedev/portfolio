@@ -177,9 +177,6 @@
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 8px;
 }
-.editor-heading p {
-  margin-top: 3px;
-}
 .editor-image {
   display: grid;
   min-height: 0;
@@ -197,15 +194,13 @@
   align-items: baseline;
 }
 .print-source,
-.editor-heading p,
 .plate-heading p,
 .relief-scale,
 .print-legend,
 .country-reading label span {
   font: 500 12px/1.35 DM, Arial, sans-serif;
 }
-.print-source,
-.editor-heading p {
+.print-source {
   color: #505e51;
 }
 .relief-plate {

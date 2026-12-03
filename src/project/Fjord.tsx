@@ -8,19 +8,19 @@ import './fjord.css'
 const features = [
   [
     'Create & publish',
-    'Share an interactive map or embed it on another website.',
+    'Create custom maps, publish them interactively or embed them on other websites.',
   ],
   [
     'Export Studio',
-    'Export PNG, JPEG, WebP, PDF or PowerPoint. Save an editable project to revisit later.',
+    'Export maps as PNG, JPEG, WebP, PDF or PowerPoint, or save editable projects.',
   ],
   [
     'Elevation maps',
-    'Colour physical maps by elevation and bring out the terrain with shaded relief.',
+    'Create detailed terrain maps with custom elevation colours and shaded relief.',
   ],
   [
     'Data Explorer',
-    'Compare countries and explore geographical patterns in statistical data.',
+    'Explore, visualise and compare real-world geographic and statistical data.',
   ],
 ]
 function Fjord({ active, paint }: { active: boolean; paint: boolean }) {
@@ -52,14 +52,15 @@ function Fjord({ active, paint }: { active: boolean; paint: boolean }) {
             <h2 id="project-title">MapSculpt.</h2>
             <p className="fjord-sub">Create, explore and share maps.</p>
             <p>
-              Born from my interest in geography, MapSculpt is a browser-based
-              platform for creating custom maps, visualising geographical data
-              and exploring the world through cartography.
+              Born from my interest in geography, MapSculpt is a multilingual web
+              platform for creating custom maps, visualising geographical data and
+              exploring the world through cartography.
             </p>
             <p>
-              I design, develop and maintain the platform independently,
-              combining software engineering, cartography, data visualisation
-              and product design.
+              Designed, developed and maintained independently, it offers over 100
+              interactive map editors, advanced export tools, interactive map
+              publishing and geographic data exploration, with a growing audience
+              of 5,000 monthly visitors.
             </p>
             <dl>
               {features.map(([title, copy]) => (
