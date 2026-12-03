@@ -8,7 +8,7 @@
   visibility: hidden;
   background-color: #063554;
 }
-[data-leaving-coast] .rondane { visibility: visible; }
+.rondane[data-visible='true'] { visibility: visible; }
 .rondane-paint {
   --focal-y: 24%;
   left: 50%;
@@ -25,32 +25,52 @@
 .plane-western-trees {
   left: 0;
   width: 42%;
-  translate: calc((1 - var(--night-arrival)) * 3%) 0;
+  translate: calc((1 - var(--night-arrival)) * 16%) 0;
 }
 .plane-eastern-trees {
   right: 0;
   width: 34%;
-  translate: calc((var(--night-arrival) - 1) * 4%) 0;
+  translate: calc((var(--night-arrival) - 1) * 18%) 0;
 }
 .personal-geography .rondane-paint img { object-fit: fill; }
 
-/* The coast's sky opens first. Its right cliff and near shore pass in front
-   of the night plate at successively greater depths. */
-[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
-  mask-image: linear-gradient(128deg,
-    transparent calc(-32% + 132% * var(--pass)), black calc(132% * var(--pass)));
+/* These close planes conceal the change of distance plates. Their solid
+   centres overlap before either background is allowed into the opening. */
+.horizon-passage {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 1;
+  pointer-events: none;
+  --passage-width: max(160vw, 164svh);
 }
-[data-leaving-coast] .coast-paint picture:first-child { --pass: var(--coast-sky-out); }
-[data-leaving-coast] .coast-paint picture:nth-child(2) {
-  --pass: var(--coast-cliff-out);
-  translate: calc(3% * var(--coast-cliff-out)) 0;
+.personal-geography:not([data-passing-coast]) .horizon-passage,
+.horizon-passage:not([data-ready='true']) {
+  visibility: hidden;
 }
-[data-leaving-coast] .coast-paint picture:last-child {
-  transform-origin: 12% 100%;
-  transform: translate(-2%, 0) scale(calc(1 + .16 * var(--shore-out)));
-  translate: calc(2% - 10% * var(--shore-out)) calc(13% * var(--shore-out));
-  opacity: calc(1 - var(--shore-fade));
+.horizon-passage picture {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--passage-width);
 }
+.passage-coastal-bank {
+  aspect-ratio: 263 / 212;
+  translate:
+    calc(101vw * (1 - var(--bank-crossing)) - .34 * var(--passage-width) * var(--bank-crossing))
+    calc(-12svh - 22svh * var(--bank-crossing));
+  opacity: calc(1 - var(--bank-exit));
+}
+.passage-near-woodland {
+  aspect-ratio: 183 / 203;
+  translate:
+    calc((104vw - .74 * var(--passage-width)) * (1 - var(--woodland-reveal))
+      - var(--passage-width) * var(--woodland-reveal))
+    calc(-34svh + 9svh * var(--woodland-reveal));
+  opacity: var(--woodland-crossing);
+}
+.personal-geography .horizon-passage img { object-fit: fill; }
+.stage[data-contact-ready='false'] .contact-return { visibility: hidden; }
+
 .contact-window {
   position: absolute;
   z-index: 2;

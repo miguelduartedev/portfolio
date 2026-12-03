@@ -18,6 +18,12 @@ const finalRest = 0.09 * restScale
 const transitionRamp = 0.04
 export const stops = chapters.map(({ id }) => id)
 
+// The final chapter becomes active once the winter landscape is in view.
+export function activeChapter(progress: number) {
+  if (progress < 9) return Math.round(progress)
+  return progress < 9.84 ? 9 : 10
+}
+
 type Stop = (typeof stops)[number]
 type ReadingDistances = Partial<Record<Stop, number>>
 

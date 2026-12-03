@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { ChapterScene } from './ArtworkAttribution'
+import { activeChapter } from './chapter-timeline'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 
@@ -126,9 +127,15 @@ export default function PersonalGeography({
   const [visitedVokri, setVisitedVokri] = useState(false)
   const approachingVokri = p >= 6.95
   useEffect(() => { if (approachingVokri) setVisitedVokri(true) }, [approachingVokri])
+  const [visitedHorizon, setVisitedHorizon] = useState(false)
+  const approachingHorizon = p >= 8.2
+  useEffect(() => { if (approachingHorizon) setVisitedHorizon(true) }, [approachingHorizon])
   const [visitedCoast, setVisitedCoast] = useState(false)
   const approachingCoast = p >= 7.72
   useEffect(() => { if (approachingCoast) setVisitedCoast(true) }, [approachingCoast])
+  const chapter = activeChapter(p)
+  const handover = Math.max(0, Math.min(1, p - 9))
+  const passingCoast = handover > 0 && handover < .89
   const enter = rise(p, 2, 2.95),
     city = rise(p, 3.17, 3.99),
     depart = rise(p, 4.01, 4.83)
@@ -146,13 +153,16 @@ export default function PersonalGeography({
     '--coast-visible': rise(p, 8.01, 8.20),
     '--birch-pass': rise(p, 8.05, 8.8),
     '--coast-arrival': rise(p, 8.05, 8.90),
-    '--coast-copy': rise(p, 8.65, 8.98) * (1 - rise(p, 9.02, 9.29)),
-    '--coast-sky-out': rise(p, 9.12, 9.64),
-    '--coast-cliff-out': rise(p, 9.18, 9.72),
-    '--shore-out': rise(p, 9.04, 9.76),
-    '--shore-fade': rise(p, 9.43, 9.73),
-    '--night-arrival': rise(p, 9.28, 9.95),
-    '--contact-in': rise(p, 9.62, 9.99),
+    '--coast-copy': rise(p, 8.65, 8.98) * (1 - rise(handover, .02, .24)),
+    '--coast-caption': 1 - rise(handover, .02, .24),
+    '--coast-exit': rise(handover, .44, .47),
+    '--coast-near': rise(handover, .06, .43),
+    '--bank-crossing': rise(handover, .16, .45),
+    '--bank-exit': rise(handover, .57, .585),
+    '--woodland-crossing': rise(handover, .47, .57),
+    '--woodland-reveal': rise(handover, .59, .865),
+    '--night-arrival': rise(handover, .64, 1),
+    '--contact-in': rise(handover, .84, 1),
     '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
@@ -176,8 +186,8 @@ export default function PersonalGeography({
     <div
       className="personal-geography"
       style={vars}
-      data-region={Math.round(p)}
-      data-leaving-coast={p > 9 || undefined}
+      data-region={chapter}
+      data-passing-coast={passingCoast || undefined}
       data-leaving-clearing={p > 8 || undefined}
       aria-hidden={p <= 2}
     >
@@ -228,8 +238,14 @@ export default function PersonalGeography({
         </div>
       )}
       {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
-      {p >= 8.55 && <Suspense fallback={null}><Horizon active={Math.round(p) === 10} /></Suspense>}
-      {(visitedCoast || approachingCoast) && <Suspense fallback={null}><Coast active={Math.round(p) === 9} /></Suspense>}
+      {(approachingHorizon || visitedHorizon) && <Suspense fallback={null}>
+        <Horizon
+          active={chapter === 10}
+          nightVisible={handover >= .55}
+          contentReady={p >= 9.94}
+        />
+      </Suspense>}
+      {(visitedCoast || approachingCoast) && <Suspense fallback={null}><Coast active={chapter === 9 && handover < .24} /></Suspense>}
       {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8}/></Suspense>}
       {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p} art="world">
