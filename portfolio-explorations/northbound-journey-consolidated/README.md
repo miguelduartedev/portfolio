@@ -1,6 +1,6 @@
 # Northbound — A Personal Geography
 
-Miguel Duarte’s seven-chapter portfolio extends Consolidation 01 at `4cd17a45eb65e1607b8907dcaeb412190250c452`. The branch preview is served at `/journey-consolidated/` on the existing Vercel project.
+Miguel Duarte’s eleven-chapter portfolio extends Consolidation 01 at `4cd17a45eb65e1607b8907dcaeb412190250c452`. The branch preview is served at `/journey-consolidated/` on the existing Vercel project.
 
 ## Run locally
 
@@ -12,7 +12,13 @@ npm ci
 npm run dev
 ```
 
-Open [the development server](http://127.0.0.1:4352/journey-consolidated/). For the compiled preview, run `npm run build` and `npm run preview`, then open [the production bundle locally](http://127.0.0.1:4353/journey-consolidated/).
+Open [the development server](http://127.0.0.1:4352/journey-consolidated/). For the compiled preview, run `npm run build` and `npm run preview`, then open [the compiled preview locally](http://127.0.0.1:4353/journey-consolidated/).
+
+## Production release build
+
+Run `npm run build -- --mode release` from this directory to compile the indexable root build. It emits the homepage, share image, icons, `robots.txt` and sitemap for [the canonical production domain](https://miguelduartedev.vercel.app/). The Vercel branch build remains a `noindex` preview, with review captures served separately under `/journey-consolidated/review/`.
+
+At cutover, serve the release output at the production domain root and verify the homepage, robots file, sitemap, icon and social JPEG from an anonymous request. Check that the root response permits indexing, that preview responses retain their noindex directives, and that public sharing platforms fetch the new card. Review the outstanding Apple Maps reproduction and Nordic data provenance items in [the source register](ASSET_CREDITS.md).
 
 ## Scroll and geography
 

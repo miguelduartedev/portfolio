@@ -26,9 +26,13 @@ Density is the 2025 population per square kilometre of land, joined by region fr
 
 DM Sans and Instrument Serif are self-hosted, with unmodified Latin WOFF2 subsets. The [DM Sans licence](public/fonts/DM-Sans-OFL.txt) and [Instrument Serif licence](public/fonts/Instrument-Serif-OFL.txt) accompany the files.
 
-The descriptions of Miguel’s work draw on his [portfolio](https://miguelduartedev.github.io/portfolio/) and [CV](https://flowcv.com/resume/ufj2gfikvl).
+The descriptions of Miguel’s work draw on his [portfolio](https://miguelduartedev.vercel.app/) and [CV](https://flowcv.com/resume/ufj2gfikvl).
 
 Consolidation uses the exact V1 runtime plates for the forest and lake. The passing pine and V2 highland plates are byte-identical across the reviewed commits. The static fells images come from V2.
+
+## Opening chapter sharing image
+
+The [portfolio cover](public/social/portfolio-cover.jpg) crops and darkens the existing [forest composite](public/stills/forest.webp) for the 1200 × 630 share card. The Finnish National Gallery reproductions are the four CC0 sources above, by Eero Järnefelt, Ferdinand von Wright and Akseli Gallen-Kallela. The independently shared JPEG may circulate without an embedded credit under CC0. The type uses the same Instrument Serif and DM Sans files as the portfolio.
 
 ## Across the Water · Childhood vignette
 
