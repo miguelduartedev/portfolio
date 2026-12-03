@@ -1,61 +1,83 @@
-import { useCallback, useEffect, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { prepareJourney, watchResponsiveAssets } from './journey-assets'
 
-const maxWait = 5000
 const minimumDisplay = 460
+const openingBudget = 9000
+const destinationBudget = 6000
 
 export function useOpening(
   stage: RefObject<HTMLDivElement | null>,
-  enabled: boolean,
+  destination: number,
+  current: number,
+  reduced: boolean,
+  fallback: (chapter: number) => void,
 ) {
-  const [phase, setPhase] = useState<'loading' | 'reveal' | 'settled'>(
-    enabled ? 'loading' : 'settled',
-  )
+  const [phase, setPhase] = useState<'loading' | 'reveal' | 'settled'>(reduced ? 'settled' : 'loading')
   const [percent, setPercent] = useState(0)
+  const [expired, setExpired] = useState(false)
+  const preparation = useRef<ReturnType<typeof prepareJourney> | null>(null)
+  const skip = useCallback(() => setPhase('settled'), [])
 
   useEffect(() => {
-    if (phase !== 'loading') return
-
-    const images = stage.current!.querySelectorAll<HTMLImageElement>(
-      '.water-world > [data-plane] img, :scope > [data-plane]:not(.passing-tree) img, .forest-east img',
-    )
-    const startedAt = performance.now()
-    let remaining = images.length
     let active = true
+    let releaseScheduled = false
+    const started = performance.now()
     let hold: number | undefined
+    let frame = 0
+    const release = () => {
+      if (!active || releaseScheduled) return
+      releaseScheduled = true
+      hold = window.setTimeout(() => {
+        setPhase(value => value === 'loading' ? 'reveal' : value)
+      }, Math.max(0, (destination ? 0 : minimumDisplay) - (performance.now() - started)))
+    }
+    const deadline = window.setTimeout(() => {
+      setExpired(true)
+      setPhase(value => value === 'loading' ? 'reveal' : value)
+    }, destination ? destinationBudget : openingBudget)
 
-    // Give a stalled image a deadline so it cannot block the portfolio.
-    const deadline = window.setTimeout(() => setPhase('reveal'), maxWait)
-    const finish = () => {
+    let allProgress = 0
+    const journey = prepareJourney(destination, progress => {
+      if (!active) return
+      allProgress = progress
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => setPercent(Math.min(99, progress)))
+      if (destination && journey.destinationReady()) release()
+    })
+    preparation.current = journey
+    const stopWatching = watchResponsiveAssets()
+
+    // Keep the settled opening sharp. Later scenes arrive from the compressed
+    // browser cache and decode their own mounted image elements.
+    const opening = destination ? [] : Array.from(stage.current!.querySelectorAll<HTMLImageElement>(
+      '.water-world > [data-plane] img, :scope > [data-plane]:not(.passing-tree) img, .forest-east img',
+    ))
+    void Promise.all([journey.complete, ...opening.map(image => image.decode().catch(() => undefined))]).then(() => {
+      if (!active) return
       clearTimeout(deadline)
-      hold = window.setTimeout(
-        () => setPhase('reveal'),
-        Math.max(120, minimumDisplay - (performance.now() - startedAt)),
-      )
-    }
-    if (remaining === 0) finish()
-
-    for (const image of images) {
-      const settle = () => {
-        if (!active) return
-        remaining -= 1
-        setPercent(
-          Math.round(((images.length - remaining) * 100) / images.length),
-        )
-        if (remaining === 0) finish()
-      }
-
-      // Decode the browser's chosen picture source. A failed image still settles.
-      void image.decode().then(settle, settle)
-    }
+      cancelAnimationFrame(frame)
+      setPercent(allProgress)
+      release()
+    })
 
     return () => {
       active = false
+      stopWatching()
       clearTimeout(deadline)
       clearTimeout(hold)
+      cancelAnimationFrame(frame)
     }
-  }, [phase, stage])
+  }, [destination, stage])
 
-  const skip = useCallback(() => setPhase('settled'), [])
+  useEffect(() => {
+    if (reduced) skip()
+  }, [reduced, skip])
+
+  useLayoutEffect(() => {
+    const status = preparation.current?.status(current)
+    if (phase !== 'loading' && (status === 'failed' || (expired && status === 'pending'))) fallback(current)
+  }, [current, expired, fallback, percent, phase])
+
   return { phase, percent, skip }
 }
 
@@ -76,7 +98,7 @@ export function Opening({
         </p>
         <div
           role="progressbar"
-          aria-label="Loading opening artwork"
+          aria-label="Preparing the journey"
           aria-valuenow={percent}
         >
           <div className="opening-number">

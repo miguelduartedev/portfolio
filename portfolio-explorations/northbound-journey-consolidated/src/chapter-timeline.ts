@@ -1,20 +1,17 @@
 const chapters = [
-  { id: 'forest', rest: 0.10, transition: 1.6 },
-  { id: 'lake', rest: 0.18, transition: 1.6 },
-  { id: 'fells', rest: 0.18, transition: 1.6 },
-  { id: 'world', rest: 0.15, transition: 2 },
-  { id: 'portugal', rest: 0.20, transition: 2.2 },
-  { id: 'northward', rest: 0.10, transition: 1.8 },
-  { id: 'finland', rest: 0.14, transition: 1.8 },
-  { id: 'mapsculpt', rest: 0.16, transition: 1.8 },
-  { id: 'vokri', rest: 0.16, transition: 1.55 },
-  { id: 'swimcity', rest: 0.12, transition: 0 },
+  { id: 'forest', transition: 1.6 },
+  { id: 'lake', transition: 1.6 },
+  { id: 'fells', transition: 1.6 },
+  { id: 'world', transition: 2 },
+  { id: 'portugal', transition: 2.2 },
+  { id: 'northward', transition: 1.8 },
+  { id: 'finland', transition: 1.8 },
+  { id: 'mapsculpt', transition: 1.8 },
+  { id: 'vokri', transition: 1.55 },
+  { id: 'swimcity', transition: 1.48 },
+  { id: 'contact', transition: 0 },
 ] as const
 
-const restScale = 0.75
-const transitionScale = 0.96
-const finalRest = 0.09 * restScale
-const transitionRamp = 0.04
 export const stops = chapters.map(({ id }) => id)
 
 type Stop = (typeof stops)[number]
@@ -22,18 +19,17 @@ type ReadingDistances = Partial<Record<Stop, number>>
 
 export function createTimeline(height: number, reading: ReadingDistances) {
   let offset = 0
-  const windows = chapters.map(({ id, rest, transition }, index) => {
+  const windows = chapters.map(({ id, transition }) => {
     const start = offset
-    const restEnd = start + rest * restScale * height
     const readingDistance = reading[id] ?? 0
-    const readingEnd = restEnd + readingDistance + (id === 'finland' || id === 'mapsculpt' || id === 'vokri' ? finalRest * height : 0)
-    const end = readingEnd + (transition ? transition * transitionScale : finalRest) * height
+    const readingEnd = start + readingDistance
+    // Keep the last destination reachable when the browser rounds scroll offsets.
+    const end = readingEnd + (transition ? transition * height : 1)
     offset = end
     return {
-      // The four boundaries enclose rest, reading and travel (final rest on the coast).
-      boundaries: [start, restEnd, readingEnd, end] as const,
+      boundaries: [start, readingEnd, end] as const,
       readingDistance,
-      anchor: index === 0 ? 0 : (start + restEnd) / 2,
+      anchor: start,
     }
   })
   return { windows, scrollLength: offset }
@@ -41,25 +37,26 @@ export function createTimeline(height: number, reading: ReadingDistances) {
 
 export type Timeline = ReturnType<typeof createTimeline>
 
-// Taper the animation velocity into and out of each resting interval.
-function transitionProgress(fraction: number) {
-  const scale = 1 - transitionRamp
-  if (fraction < transitionRamp) return fraction ** 2 / (2 * transitionRamp * scale)
-  if (fraction > 1 - transitionRamp) return 1 - (1 - fraction) ** 2 / (2 * transitionRamp * scale)
-  return (fraction - transitionRamp / 2) / scale
+function arrivalProgress(fraction: number) {
+  const arrivalStart = 0.95
+  if (fraction <= arrivalStart) return fraction
+
+  // Ease the last few pixels into the settled frame at the same scroll offset.
+  const arrival = (fraction - arrivalStart) / (1 - arrivalStart)
+  return fraction + 0.01 * arrival ** 2 * (1 - arrival)
 }
 
 export function locate(timeline: Timeline, offset: number) {
   const { windows, scrollLength } = timeline
   const y = Math.max(0, Math.min(scrollLength, offset))
   let chapter = 0
-  while (chapter < windows.length - 1 && y >= windows[chapter].boundaries[3]) {
+  while (chapter < windows.length - 1 && y >= windows[chapter].boundaries[2]) {
     chapter++
   }
   const boundaries = windows[chapter].boundaries
-  const phase = y < boundaries[1] ? 0 : y < boundaries[2] ? 1 : 2
+  const phase = y < boundaries[1] ? 0 : 1
   const fraction = (y - boundaries[phase]) / (boundaries[phase + 1] - boundaries[phase])
-  const progress = chapter + (phase === 2 && chapter < windows.length - 1 ? transitionProgress(fraction) : 0)
+  const progress = chapter + (phase === 1 && chapter < windows.length - 1 ? arrivalProgress(fraction) : 0)
   return { chapter, phase, fraction, progress }
 }
 

@@ -498,3 +498,17 @@
     font-size: clamp(40px, 12vw, 66px);
   }
 }
+
+.atlas-data-credit {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--footer-bottom) + 35px);
+  z-index: 16;
+  font: 400 11px/1.35 DM, Arial, sans-serif;
+  color: #fff7e5;
+  pointer-events: auto;
+}
+.atlas-data-credit .source-popover-panel {
+  left: auto;
+  right: 0;
+}

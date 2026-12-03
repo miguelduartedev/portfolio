@@ -23,6 +23,29 @@
   scale: 1.055;
   translate: calc((1 - var(--coast-arrival)) * -2.2%) calc((1 - var(--coast-arrival)) * -1.6%);
 }
+/* Keep the cliff and its backing registered as they move past the near
+   shore. Carry one soft reveal across the composite so the painted coast
+   stays intact at the join. */
+[data-leaving-coast] .coast-paint {
+  --coast-edge: calc(-20% + 140% * var(--cliff-pass));
+  --coast-blend: 13%;
+  --coast-angle: 118deg;
+  mask-image: linear-gradient(var(--coast-angle),
+    transparent calc(var(--coast-edge) - var(--coast-blend)),
+    #000 calc(var(--coast-edge) + var(--coast-blend)));
+}
+[data-leaving-coast] .coast-paint picture:nth-child(-n+2) {
+  translate: calc(3vw * var(--cliff-pass)) 0;
+}
+[data-leaving-coast] .coast-paint picture:last-child {
+  translate: calc(-1.6% * var(--shore-out)) calc(1.8% * var(--shore-out));
+}
+@media (orientation: portrait) {
+  [data-leaving-coast] .coast-paint {
+    --coast-angle: 102deg;
+    --coast-blend: 17%;
+  }
+}
 .swimcity-window {
   position: absolute;
   inset: var(--project-exhibit-top) var(--project-exhibit-right) max(88px, 13svh) max(7vw, 52px);
@@ -151,28 +174,10 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.coast-source-panel {
-  position: absolute;
-  bottom: 100%;
+.coast-sources .source-popover-panel {
   left: 50%;
-  width: max-content;
   max-width: min(75vw, 300px);
-  padding-bottom: 5px;
   transform: translateX(-50%);
-  pointer-events: auto;
-}
-.coast-source-panel > div {
-  padding: 8px 11px;
-  background: var(--gallery-ivory);
-  border-radius: 9px;
-  box-shadow: 0 5px 16px #17251e45;
-  color: var(--gallery-green);
-  text-align: center;
-  font: 500 12px/1.55 DM, sans-serif;
-}
-.coast-source-panel a {
-  text-decoration: underline;
-  text-underline-offset: .17em;
 }
 .chapter-scene:not([inert]) .swimcity-layout :is(a,button) { pointer-events: auto; }
 .swimcity-layout :is(a,button):focus-visible {
@@ -181,7 +186,7 @@
 }
 .swimcity-layout :is(.coast-phone, .coast-gallery-cta, .screenshot-pager button, .coast-sources button):focus-visible { outline-color: #fff3cc; }
 @media (hover: hover) {
-  .coast-links a:hover, .coast-source-panel a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
+  .coast-links a:hover, .coast-sources .source-popover-note a:hover, .coast-sources button:hover { text-decoration-thickness: 2px; }
   .coast-gallery-cta:hover { color: #ffd99c; }
   .coast-phone:hover { box-shadow: 0 0 0 2px #faf2d5, 0 4px 11px #272a253b; }
 }

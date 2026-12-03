@@ -1,4 +1,24 @@
 {
   "buildCommand": "sh scripts/build-journey-preview.sh",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/journey-consolidated/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/journey-consolidated/:folder(scene|geography|fjord|vokri|coast|horizon|fonts)/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=120, must-revalidate"
+        }
+      ]
+    }
+  ]
 }

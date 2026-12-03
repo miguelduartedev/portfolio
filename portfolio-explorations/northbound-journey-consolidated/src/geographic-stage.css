@@ -44,3 +44,25 @@
     height: 19px;
   }
 }
+
+/* Keep all five destinations on one line beside the monogram on small phones. */
+@media (max-width: 425px) {
+  .stage header nav,
+  .stage:not([data-crossing='lake']) header nav {
+    white-space: nowrap;
+    gap: clamp(6px, 2vw, 9px);
+  }
+  .stage:not([data-crossing='lake']) header nav { padding-inline: 8px 4px; }
+  .stage header nav .cv,
+  .stage:not([data-crossing='lake']) header nav .cv { padding-inline: 9px !important; }
+}
+@media (max-width: 359px) {
+  .stage header { left: 14px; right: 14px; }
+  .stage header nav { font-size: 11px; }
+}
+/* Leave the chapter divider clear when the eleven rail stops approach it. */
+.stage .route { top: min(47%, calc(100% - var(--footer-bottom) - 388px)); }
+@media (max-height: 640px) {
+  .stage .route { top: max(66px, calc(50% - 115px)); gap: 1px; }
+  .stage .route a { height: min(20px, 4.7svh); }
+}

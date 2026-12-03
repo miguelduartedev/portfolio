@@ -1,12 +1,12 @@
-import { lazy, Suspense, useState, useEffect } from 'react'
+import SourcePopover, { ccBy, SourceLink } from './SourcePopover'
+import { memo, Suspense, useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { ChapterScene } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
+import { coast, fjord, horizon, vokri } from './chapter-modules'
+import { narrowPortrait, narrowScene } from './journey-assets'
 
-const Fjord = lazy(() => import('./project/Fjord'))
-const Vokri = lazy(() => import('./vokri/Vokri'))
-const Coast = lazy(() => import('./coast/Coast'))
 const base = import.meta.env.BASE_URL
 const rise = (p: number, from: number, to: number) => {
   const t = Math.max(0, Math.min(1, (p - from) / (to - from)))
@@ -20,24 +20,22 @@ function Painting({
   name: string
 }) {
   const path = base + 'geography/' + place + '/' + name
-  const responsiveMadeira = place === 'funchal'
   return (
     <picture className={'painting paint-' + name} aria-hidden="true">
       <source
-        media="(max-width: 640px) and (orientation: portrait)"
+        media={narrowPortrait}
         srcSet={path + '-mobile.webp'}
       />
-      {responsiveMadeira && <source srcSet={path + '.webp'} />}
+      <source srcSet={path + '.webp'} />
       <img
         alt=""
         draggable="false"
-        src={responsiveMadeira ? undefined : path + '.webp'}
       />
     </picture>
   )
 }
 
-function Compass() {
+const Compass = memo(function Compass() {
   // A fragment of a divided circle from a drafting instrument. No north bearing is implied.
   return (
     <svg
@@ -74,7 +72,7 @@ function Compass() {
       <circle r="4" fill="currentColor" />
     </svg>
   )
-}
+})
 
 function Entry({
   id,
@@ -119,6 +117,10 @@ export default function PersonalGeography({
 }: {
   progress: number
 }) {
+  const { Component: Fjord } = fjord
+  const { Component: Vokri } = vokri
+  const { Component: Coast } = coast
+  const { Component: Horizon } = horizon
   const [visitedFjord, setVisitedFjord] = useState(false)
   const approachingFjord = p >= 5.85
   useEffect(() => { if (approachingFjord) setVisitedFjord(true) }, [approachingFjord])
@@ -134,6 +136,7 @@ export default function PersonalGeography({
   const madeiraVisible = p > 2.65 && p < 4.91
   const paper = rise(p, 4.11, 4.91),
     finn = rise(p, 5.04, 5.99)
+  const shoreOut = Math.max(0, Math.min(1, (p - 9.04) / (9.76 - 9.04)))
   const vars: Record<string, number> = {
     '--fjord-in': rise(p, 6.26, 6.77),
     '--fjord-pass': rise(p, 6.08, 6.86),
@@ -145,7 +148,11 @@ export default function PersonalGeography({
     '--coast-visible': rise(p, 8.01, 8.20),
     '--birch-pass': rise(p, 8.05, 8.8),
     '--coast-arrival': rise(p, 8.05, 8.90),
-    '--coast-copy': rise(p, 8.65, 8.98),
+    '--coast-copy': rise(p, 8.65, 8.98) * (1 - rise(p, 9.02, 9.29)),
+    '--cliff-pass': rise(p, 9.25, 9.67),
+    '--shore-out': shoreOut,
+    '--horizon-arrival': rise(p, 9.40, 9.92),
+    '--contact-in': rise(p, 9.66, 9.99),
     '--map-exit': rise(p, 6.02, 6.31),
     '--world-in': enter,
     '--globe-drop': enter * (1 - rise(p, 3, 3.98)),
@@ -170,6 +177,7 @@ export default function PersonalGeography({
       className="personal-geography"
       style={vars}
       data-region={Math.round(p)}
+      data-leaving-coast={p > 9 || undefined}
       data-leaving-clearing={p > 8 || undefined}
       aria-hidden={p <= 2}
     >
@@ -181,7 +189,7 @@ export default function PersonalGeography({
         </div>
       )}
       <div className="atlas-paper" />
-      {p >= 4.75 && (
+      {p >= 4.75 && p < 7 && (
         <div className="finnish-environment">
           <div className="finland-distance">
             <Painting place="haminalahti" name="distance" />
@@ -203,10 +211,11 @@ export default function PersonalGeography({
               return (
                 <picture key={name}>
                   <source
-                    media="(max-width:640px)"
+                    media={narrowScene}
                     srcSet={path + '-small.webp'}
                   />
-                  <img alt="" src={path + '.webp'} />
+                  <source srcSet={path + '.webp'} />
+                  <img alt="" />
                 </picture>
               )
             })}
@@ -219,10 +228,11 @@ export default function PersonalGeography({
           <Painting place="funchal" name="garden" />
         </div>
       )}
-      {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7}/></Suspense>}
-      {(visitedCoast || approachingCoast) && <Suspense fallback={null}><Coast active={Math.round(p) === 9} /></Suspense>}
-      {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8}/></Suspense>}
-      {p >= 4.75 && <Painting place="haminalahti" name="pine" />}
+      {(visitedFjord || approachingFjord) && <Suspense fallback={null}><Fjord active={Math.round(p) === 7} paint={approachingFjord && p < 8.20} /></Suspense>}
+      {p >= 8.55 && <Suspense fallback={null}><Horizon active={Math.round(p) === 10} /></Suspense>}
+      {(visitedCoast || approachingCoast) && <Suspense fallback={null}><Coast active={Math.round(p) === 9} paint={approachingCoast} /></Suspense>}
+      {(visitedVokri || approachingVokri) && <Suspense fallback={null}><Vokri active={Math.round(p) === 8} paint={approachingVokri && p < 8.67} /></Suspense>}
+      {p >= 4.75 && p < 7 && <Painting place="haminalahti" name="pine" />}
       <Entry id={3} progress={p} art="world">
         <p className="geo-kicker">A professional journey</p>
         <h2 id="geo-title-3">
@@ -272,13 +282,12 @@ export default function PersonalGeography({
         </div>
       </Entry>
       <Entry id={5} progress={p}>
-        <p className="geo-kicker">Lisbon &nbsp;→&nbsp; Helsinki</p>
+        <p className="geo-kicker">Moving abroad</p>
         <h2 id="geo-title-5">
           <em>Northward.</em>
         </h2>
-        <p className="geo-dateline">23 April 2023</p>
+        <p className="geo-dateline">April 2023</p>
         <p>I moved from Lisbon to Helsinki.</p>
-        <small>Great-circle connection</small>
       </Entry>
       <Entry id={6} progress={p} art="finland">
         <div className="geo-profile-window">
@@ -341,6 +350,17 @@ export default function PersonalGeography({
           </div>
         </div>
       </Entry>
+      {p >= 2.5 && p < 6.31 && (
+        <div className="atlas-data-credit">
+          <SourcePopover label="Map data: GeoNames">
+            City coordinates: <SourceLink href="https://www.geonames.org/">GeoNames</SourceLink>
+            {' · Projected · '}<SourceLink href={ccBy}>CC BY 4.0</SourceLink>
+            <br />
+            <SourceLink href="https://www.geonames.org/2267057/lisbon.html">Lisbon</SourceLink>
+            {' · '}<SourceLink href="https://www.geonames.org/658225/helsinki.html">Helsinki</SourceLink>
+          </SourcePopover>
+        </div>
+      )}
     </div>
   )
 }

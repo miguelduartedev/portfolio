@@ -1,4 +1,5 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useLayoutEffect, useRef, useState } from 'react'
+import CvLink from './CvLink'
 import { Experience } from './Fells'
 import './crossing.css'
 import AboutChapter from './AboutChapter'
@@ -8,13 +9,12 @@ import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapte
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
 import { Opening, useOpening } from './Opening'
+import { geography } from './chapter-modules'
 
 import './geographic-stage.css'
 import './background-chapter.css'
 
-const PersonalGeography = lazy(() => import('./PersonalGeography'))
 const openingScrollThreshold = 24
-export const cv = 'https://flowcv.com/resume/ufj2gfikvl'
 const names = [
   'Into the North',
   'Across the Water',
@@ -26,6 +26,7 @@ const names = [
   'Across the Fjord',
   'A Common Language',
   'Along the Coast',
+  'Beyond the Horizon',
 ]
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v))
@@ -57,9 +58,10 @@ export function position(el: HTMLElement, p: number, still = false) {
   el.dataset.still = String(still)
   el.dataset.crossing = p <= 1.16 ? 'lake' : p >= 1.72 ? 'fells' : 'passing'
 }
-export default function Journey() {
+export default function Journey({ fallback }: { fallback: (chapter: number) => void }) {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const positionedEntry = useRef(false)
   const intro = useRef<HTMLDivElement>(null)
   const invitation = useRef<HTMLAnchorElement>(null)
   const [offerInvitation] = useState(
@@ -70,11 +72,9 @@ export default function Journey() {
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  const opening = useOpening(
-    stage,
-    !reduced && window.scrollY === 0 && ['', '#forest'].includes(location.hash),
-  )
-  const skipOpening = opening.phase === 'loading' ? opening.skip : undefined
+  const [destination] = useState(() => Math.max(0, stops.indexOf(location.hash.slice(1) as typeof stops[number])))
+  const opening = useOpening(stage, destination, current, reduced, fallback)
+  const skipOpening = opening.phase === 'loading' && !destination ? opening.skip : undefined
 
   useLayoutEffect(() => {
     const q = matchMedia('(prefers-reduced-motion: reduce)')
@@ -142,7 +142,9 @@ export default function Journey() {
       const project = shell.querySelector<HTMLElement>('.fjord-layout')
       const clearing = shell.querySelector<HTMLElement>('.vokri-layout')
       const coast = shell.querySelector<HTMLElement>('.swimcity-layout')
+      const contact = shell.querySelector<HTMLElement>('.contact-layout')
       const next = createTimeline(height, {
+        contact: contact ? Math.max(0, contact.offsetHeight - contact.parentElement!.clientHeight) : 0,
         swimcity: coast ? Math.max(0, coast.offsetHeight - coast.parentElement!.clientHeight) : 0,
         vokri: clearing ? Math.max(0, clearing.offsetHeight - clearing.parentElement!.clientHeight) : 0,
         mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
@@ -159,14 +161,22 @@ export default function Journey() {
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
-      shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].boundaries[1]))
-      shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].boundaries[1]))
-      shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].boundaries[1]))
+      shell.style.setProperty('--contact-reading-start', String(roadTop + next.windows[10].anchor))
+      shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].anchor))
+      shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].anchor))
+      shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].anchor))
       const lisbon = camera(width, height, 4, 0, 0)
       const finland = camera(width, height, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
       shell.style.setProperty('--finland-map-bottom', finland.y + finland.maskY + 'px')
 
+      if (!positionedEntry.current) {
+        positionedEntry.current = true
+        // The entry module can arrive after native hash/scroll restoration.
+        if (destination && !currentY) {
+          window.scrollTo({ top: roadTop + next.windows[destination].anchor, behavior: 'instant' })
+        }
+      }
       if (previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
         const offset = offsetAt(next, previousPosition)
         if (Math.abs(offset - previousOffset) > 1) {
@@ -205,27 +215,29 @@ export default function Journey() {
         )
         setCurrent(index)
       }
-      const [, fellsRestEnd, fellsReadingEnd] = timeline.windows[2].boundaries
-      const [, lisbonRestEnd, lisbonReadingEnd] = timeline.windows[4].boundaries
-      const [, finlandRestEnd] = timeline.windows[6].boundaries
+      const [fellsReadingStart, fellsReadingEnd] = timeline.windows[2].boundaries
+      const [lisbonReadingStart, lisbonReadingEnd] = timeline.windows[4].boundaries
+      const [finlandReadingStart] = timeline.windows[6].boundaries
       shell.style.setProperty(
         '--career-reading',
-        String(Math.max(0, Math.min(fellsReadingEnd - fellsRestEnd, offset - fellsRestEnd))),
+        String(Math.max(0, Math.min(fellsReadingEnd - fellsReadingStart, offset - fellsReadingStart))),
       )
       shell.style.setProperty(
         '--lisbon-reading',
-        String(readingProgress(offset, lisbonRestEnd, lisbonReadingEnd - lisbonRestEnd)),
+        String(readingProgress(offset, lisbonReadingStart, lisbonReadingEnd - lisbonReadingStart)),
       )
       shell.style.setProperty(
         '--finland-reading',
-        String(readingProgress(offset, finlandRestEnd, timeline.windows[6].readingDistance)),
+        String(readingProgress(offset, finlandReadingStart, timeline.windows[6].readingDistance)),
       )
-      const [, projectRest] = timeline.windows[7].boundaries
-      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectRest, timeline.windows[7].readingDistance)) + 'px')
-      const [, coastRest] = timeline.windows[9].boundaries
-      shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastRest, timeline.windows[9].readingDistance)) + 'px')
-      const [, vokriRest] = timeline.windows[8].boundaries
-      shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriRest, timeline.windows[8].readingDistance)) + 'px')
+      const projectReadingStart = timeline.windows[7].anchor
+      shell.style.setProperty('--fjord-reading', Math.max(0, Math.min(offset - projectReadingStart, timeline.windows[7].readingDistance)) + 'px')
+      const contactReadingStart = timeline.windows[10].anchor
+      shell.style.setProperty('--contact-reading', Math.max(0, Math.min(offset - contactReadingStart, timeline.windows[10].readingDistance)) + 'px')
+      const coastReadingStart = timeline.windows[9].anchor
+      shell.style.setProperty('--swimcity-reading', Math.max(0, Math.min(offset - coastReadingStart, timeline.windows[9].readingDistance)) + 'px')
+      const vokriReadingStart = timeline.windows[8].anchor
+      shell.style.setProperty('--vokri-reading', Math.max(0, Math.min(offset - vokriReadingStart, timeline.windows[8].readingDistance)) + 'px')
       shell.dataset.sleep = String(document.hidden || reduced || p >= 1.91)
       if (travelling) request()
     }
@@ -258,7 +270,8 @@ export default function Journey() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', request)
     }
-  }, [reduced])
+  }, [destination, reduced])
+  const PersonalGeography = geography.Component
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
       <a className="skip" href="#lake">
@@ -272,7 +285,7 @@ export default function Journey() {
           className="destination"
         />
       ))}
-      <div className="stage" ref={stage} data-entry={opening.phase}>
+      <div className="stage" ref={stage} data-entry={destination ? 'settled' : opening.phase}>
         <Lake memoryVisible={current === 1} />
         <div className="wash" />
         <div className="wash fell-wash" />
@@ -312,9 +325,8 @@ export default function Journey() {
             <a href="#lake">About</a>
             <a href="#fells">Experience</a>
             <a href="#mapsculpt">Projects</a>
-            <a className="cv" href={cv} target="_blank" rel="noreferrer">
-              CV ↗
-            </a>
+            <a href="#contact">Contact</a>
+            <CvLink className="cv" />
           </nav>
         </header>
         <nav className="route" aria-label="Jump to chapter">
@@ -341,6 +353,7 @@ export default function Journey() {
               Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
             </span>
             <strong>{names[current]}</strong>
+            {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
           </div>
         </footer>
       </div>
