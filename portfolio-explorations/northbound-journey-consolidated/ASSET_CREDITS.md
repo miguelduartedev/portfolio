@@ -1,6 +1,6 @@
 # Sources and permissions
 
-Each painted chapter captions the works used in its scene. Full reproduction, licence and adaptation details are recorded in the [art and data credits](public/credits.html). The mask sheets show real extracted pixels on contrasting backgrounds. No generative AI imagery, textures, fill or outpainting was used.
+The consolidated portfolio presents artwork captions and contextual licence notices in the relevant chapters, with equivalent credits in the static fallback. The standalone public attribution page has been retired. This register and the linked source records document the reproductions, licences and adaptations. The mask sheets show extracted source pixels on contrasting backgrounds. No generative imagery was used.
 
 | Source | Reproduction and licence | Runtime use and changes |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ All seven gallery designs are direct **3×, 1,170 × 2,532** renders of individu
 | Cards — Discover | 514:1281 |
 | Home in dark appearance | 593:3856 |
 
-The standalone React sample follows the matching tile, progress and type treatments of 551:1961. Its pairs use the curated Finnish catalogue entries for näkökulma (perspective), perustella (to justify), tavoitella (to pursue), harkita (to consider) and neuvotella (to negotiate). The gallery presents product designs. The exercise uses no personal study records. [Vokri catalogue](https://github.com/miguelduartedev/vokri/blob/e266657ef13d4df63b68e0d5bcc033a43efbeb0c/docs/curriculum/vocabulary/finnish_2000_curated.csv).
+The exercise uses [Inter](public/vokri/fonts/inter-license.txt) and [Newsreader](public/vokri/fonts/newsreader-license.txt) under the SIL Open Font License. The standalone React sample follows the matching tile, progress and type treatments of 551:1961. Its pairs use the curated Finnish catalogue entries for näkökulma (perspective), perustella (to justify), tavoitella (to pursue), harkita (to consider) and neuvotella (to negotiate). The gallery presents product designs. The exercise uses no personal study records. [Vokri catalogue](https://github.com/miguelduartedev/vokri/blob/e266657ef13d4df63b68e0d5bcc033a43efbeb0c/docs/curriculum/vocabulary/finnish_2000_curated.csv).
 
 ## Chapter 10 · Along the Coast
 

@@ -31,6 +31,10 @@
 .artwork-attribution > .portrait-pine-credit {
   opacity: calc(var(--artwork-exit) * var(--artwork-exit) * (3 - 2 * var(--artwork-exit)));
 }
+.artwork-attribution:has(.artwork-credit-trigger[aria-expanded='true']) {
+  /* Keep the open licence link above the adjacent atlas source trigger. */
+  z-index: 17;
+}
 .artwork-attribution cite {
   font-style: italic;
 }
