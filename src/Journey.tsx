@@ -13,8 +13,14 @@ import { geography } from './chapter-modules'
 
 import './geographic-stage.css'
 import './background-chapter.css'
+import './phone-stage.css'
 
+const phoneLayout = '(max-width: 680px), (pointer: coarse) and (orientation: landscape) and (max-width: 960px) and (max-height: 540px)'
 const openingScrollThreshold = 24
+const phoneReadingProperties = [
+  [1, '--about-reading'], [3, '--world-reading-px'], [4, '--lisbon-reading-px'],
+  [5, '--northward-reading-px'], [6, '--finland-reading-px'],
+] as const
 const names = [
   'Into the North',
   'Across the Water',
@@ -123,11 +129,33 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
     let timeline: Timeline | undefined
     let roadTop = 0
     let viewportHeight = 0
+    let viewportWidth = 0
+    let previousPaintHeight = 0
     let needsMeasure = true
     let previousProgress: number | undefined
     let previousScenery: number | undefined
     const shell = stage.current!
     const road = track.current!
+    const phone = matchMedia(phoneLayout)
+    const ruler = road.querySelector<HTMLElement>('.viewport-ruler')!
+    const visible = window.visualViewport
+    let visibleHeight = 0
+    const fitPhone = () => {
+      road.toggleAttribute('data-phone', phone.matches)
+      shell.toggleAttribute('data-phone', phone.matches)
+      if (!phone.matches) {
+        visibleHeight = 0
+        road.style.removeProperty('--phone-height')
+        return
+      }
+      // Pinching changes visualViewport.height too. Leave page geometry to native zoom.
+      if (visible && visible.scale !== 1 && visibleHeight) return
+      const next = Math.round(visible && visible.scale === 1 ? visible.height : window.innerHeight)
+      if (next !== visibleHeight) {
+        visibleHeight = next
+        road.style.setProperty('--phone-height', next + 'px')
+      }
+    }
     const career = shell.querySelector<HTMLElement>('.career-layout')!
     const careerWindow = career.parentElement!
     const measure = () => {
@@ -138,27 +166,48 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       const previousOffset = currentY - roadTop
       const previousPosition = previousTimeline && locate(previousTimeline, previousOffset)
       const width = shell.clientWidth
-      const height = shell.getBoundingClientRect().height
+      fitPhone()
+      const paintHeight = shell.clientHeight
+      const height = phone.matches ? ruler.clientHeight : paintHeight
+      const extraVisibleHeight = phone.matches ? visibleHeight - height : 0
+      const overflow = (content: HTMLElement | null) => {
+        if (!content) return 0
+        if (phone.matches) readingObserver.observe(content)
+        // Measure against the toolbar-expanded aperture, even while the bars retract.
+        return Math.max(0, content.offsetHeight - content.parentElement!.clientHeight + extraVisibleHeight)
+      }
+      const phoneOverflow = (selector: string) => phone.matches
+        ? overflow(shell.querySelector<HTMLElement>(selector))
+        : 0
       const styles = getComputedStyle(road)
       const project = shell.querySelector<HTMLElement>('.fjord-layout')
       const clearing = shell.querySelector<HTMLElement>('.vokri-layout')
       const coast = shell.querySelector<HTMLElement>('.swimcity-layout')
       const contact = shell.querySelector<HTMLElement>('.contact-layout')
       const next = createTimeline(height, {
-        contact: contact ? Math.max(0, contact.offsetHeight - contact.parentElement!.clientHeight) : 0,
-        swimcity: coast ? Math.max(0, coast.offsetHeight - coast.parentElement!.clientHeight) : 0,
-        vokri: clearing ? Math.max(0, clearing.offsetHeight - clearing.parentElement!.clientHeight) : 0,
-        mapsculpt: project ? Math.max(0, project.offsetHeight - project.parentElement!.clientHeight) : 0,
-        fells: Math.max(0, career.offsetHeight - careerWindow.clientHeight),
-        portugal: parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
-        finland: parseFloat(styles.getPropertyValue('--finland-reading-distance')),
+        lake: phoneOverflow('.about-copy'),
+        world: phoneOverflow('.entry-3 .geo-profile'),
+        northward: phoneOverflow('.entry-5 .geo-profile'),
+        contact: overflow(contact),
+        swimcity: overflow(coast),
+        vokri: overflow(clearing),
+        mapsculpt: overflow(project),
+        fells: overflow(career),
+        portugal: phone.matches ? phoneOverflow('.entry-4 .geo-profile') : parseFloat(styles.getPropertyValue('--lisbon-reading-distance')),
+        finland: phone.matches ? phoneOverflow('.entry-6 .geo-profile') : parseFloat(styles.getPropertyValue('--finland-reading-distance')),
       })
-      if (previousTimeline && (
+      const changed = !previousTimeline || previousTop !== roadTop || viewportHeight !== height ||
+        next.windows.some((w, i) => w.readingDistance !== previousTimeline.windows[i].readingDistance)
+      if (!changed && phone.matches && width === viewportWidth && paintHeight === previousPaintHeight) return previousTimeline
+      viewportWidth = width
+      previousPaintHeight = paintHeight
+      if (!phone.matches && previousTimeline && (
         previousTop !== roadTop || viewportHeight !== height ||
         next.windows.slice(0, 8).some(({ anchor }, i) => anchor !== previousTimeline.windows[i].anchor)
       )) navigation.cancel()
       viewportHeight = height
       road.style.setProperty('--road-height', next.scrollLength + height + 'px')
+      road.style.setProperty('--scroll-length', next.scrollLength + 'px')
       anchors.forEach((anchor, index) => {
         anchor.style.top = next.windows[index].anchor + 'px'
       })
@@ -166,8 +215,8 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       shell.style.setProperty('--swimcity-reading-start', String(roadTop + next.windows[9].anchor))
       shell.style.setProperty('--vokri-reading-start', String(roadTop + next.windows[8].anchor))
       shell.style.setProperty('--fjord-reading-start', String(roadTop + next.windows[7].anchor))
-      const lisbon = camera(width, height, 4, 0, 0)
-      const finland = camera(width, height, 6, 0, 0)
+      const lisbon = camera(width, paintHeight, 4, 0, 0)
+      const finland = camera(width, paintHeight, 6, 0, 0)
       shell.style.setProperty('--lisbon-map-bottom', lisbon.y + lisbon.maskY + 'px')
       shell.style.setProperty('--finland-map-bottom', finland.y + finland.maskY + 'px')
 
@@ -178,8 +227,17 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           window.scrollTo({ top: roadTop + next.windows[destination].anchor, behavior: 'instant' })
         }
       }
-      if (previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
-        const offset = offsetAt(next, previousPosition)
+      if (previousTimeline && previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
+        let offset = offsetAt(next, previousPosition)
+        if (phone.matches) {
+          const index = previousPosition.chapter
+          const read = previousOffset - previousTimeline.windows[index].anchor
+          // New content can mount after direct hash entry. Preserve the heading at
+          // an anchor and the reader's pixel offset when the active exhibit changes.
+          if (read <= previousTimeline.windows[index].readingDistance + 1) {
+            offset = next.windows[index].anchor + Math.min(next.windows[index].readingDistance, Math.max(0, read))
+          }
+        }
         if (Math.abs(offset - previousOffset) > 1) {
           window.scrollTo({ top: roadTop + offset, behavior: 'instant' })
         }
@@ -215,6 +273,12 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           p >= 1.65 ? Math.max(2, shown) : previous === null ? null : 2,
         )
         setCurrent(index)
+      }
+      if (phone.matches) {
+        for (const [chapter, property] of phoneReadingProperties) {
+          const { anchor, readingDistance } = timeline.windows[chapter]
+          shell.style.setProperty(property, Math.max(0, Math.min(offset - anchor, readingDistance)) + 'px')
+        }
       }
       const [fellsReadingStart, fellsReadingEnd] = timeline.windows[2].boundaries
       const [lisbonReadingStart, lisbonReadingEnd] = timeline.windows[4].boundaries
@@ -254,8 +318,12 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       () => timeline && { timeline, roadTop, height: viewportHeight },
       request,
     )
-    update(performance.now())
     const readingObserver = new ResizeObserver(resize)
+    update(performance.now())
+    readingObserver.observe(ruler)
+    const toolbarResize = () => { if (phone.matches) fitPhone() }
+    visible?.addEventListener('resize', toolbarResize)
+    phone.addEventListener('change', resize)
     window.addEventListener('projectlayout', resize)
     readingObserver.observe(career)
     readingObserver.observe(careerWindow)
@@ -267,6 +335,8 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       navigation.disconnect()
       window.removeEventListener('projectlayout', resize)
       readingObserver.disconnect()
+      visible?.removeEventListener('resize', toolbarResize)
+      phone.removeEventListener('change', resize)
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', request)
@@ -286,80 +356,83 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           className="destination"
         />
       ))}
-      <div className="stage" ref={stage} data-entry={destination ? 'settled' : opening.phase}>
-        <Lake memoryVisible={current === 1} />
-        <div className="wash" />
-        <div className="wash fell-wash" />
-        <AttributionHost value={attributionHost}>
-          <ChapterScene titleId="intro-title" active={current === 0} art="forest">
-            <div className="intro" ref={intro}>
-              <p className="eyebrow">
-                <i />Personal Portfolio
-                <i />
-              </p>
-              <h1 id="intro-title">
-                Miguel <em>Duarte</em>
-              </h1>
-              <p className="identity">Senior Frontend / Full Stack Engineer</p>
-              <p className="origin">From Lisbon. Based in Helsinki.</p>
-            </div>
-          </ChapterScene>
-          <Plane name="pine-near" className="passing-tree" small />
-          <AboutChapter active={current === 1} />
-          <Experience active={current === 2} />
-          <Forest />
-          <div className="edges" />
-          <div className="edges fell-edges" />
-          {geoProgress !== null && (
-            <Suspense fallback={null}>
-              <PersonalGeography progress={geoProgress} />
-            </Suspense>
-          )}
-        </AttributionHost>
-        <div className="stage-attributions" ref={setAttributionHost} />
-        <header>
-          <a
-            className="signature"
-            href="#forest"
-            aria-label="Miguel Duarte, introduction"
-          >
-            m<span>/</span>d<span>.</span>
-          </a>
-          <nav aria-label="Portfolio">
-            <a href="#lake">About</a>
-            <a href="#fells">Experience</a>
-            <a href="#mapsculpt">Projects</a>
-            <a href="#contact">Contact</a>
-            <CvLink className="cv" />
-          </nav>
-        </header>
-        <nav className="route" aria-label="Jump to chapter">
-          {stops.map((id, i) => (
+      <i className="viewport-ruler" aria-hidden="true" />
+      <div className="stage-pin">
+        <div className="stage" ref={stage} data-entry={destination ? 'settled' : opening.phase}>
+          <Lake memoryVisible={current === 1} />
+          <div className="wash" />
+          <div className="wash fell-wash" />
+          <AttributionHost value={attributionHost}>
+            <ChapterScene titleId="intro-title" active={current === 0} art="forest">
+              <div className="intro" ref={intro}>
+                <p className="eyebrow">
+                  <i />Personal Portfolio
+                  <i />
+                </p>
+                <h1 id="intro-title">
+                  Miguel <em>Duarte</em>
+                </h1>
+                <p className="identity">Senior Frontend / Full Stack Engineer</p>
+                <p className="origin">From Lisbon. Based in Helsinki.</p>
+              </div>
+            </ChapterScene>
+            <Plane name="pine-near" className="passing-tree" small />
+            <AboutChapter active={current === 1} />
+            <Experience active={current === 2} />
+            <Forest />
+            <div className="edges" />
+            <div className="edges fell-edges" />
+            {geoProgress !== null && (
+              <Suspense fallback={null}>
+                <PersonalGeography progress={geoProgress} />
+              </Suspense>
+            )}
+          </AttributionHost>
+          <div className="stage-attributions" ref={setAttributionHost} />
+          <header>
             <a
-              key={id}
-              href={'#' + id}
-              aria-label={names[i]}
-              aria-current={current === i ? 'step' : undefined}
+              className="signature"
+              href="#forest"
+              aria-label="Miguel Duarte, introduction"
             >
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <i />
+              m<span>/</span>d<span>.</span>
             </a>
-          ))}
-        </nav>
-        <footer>
-          {offerInvitation && (
-            <a className="micro opening-invitation" href="#lake" ref={invitation}>
-              Scroll to explore
-            </a>
-          )}
-          <div className="chapter">
-            <span className="micro">
-              Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
-            </span>
-            <strong>{names[current]}</strong>
-            {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
-          </div>
-        </footer>
+            <nav aria-label="Portfolio">
+              <a href="#lake">About</a>
+              <a href="#fells">Experience</a>
+              <a href="#mapsculpt">Projects</a>
+              <a href="#contact">Contact</a>
+              <CvLink className="cv" />
+            </nav>
+          </header>
+          <nav className="route" aria-label="Jump to chapter">
+            {stops.map((id, i) => (
+              <a
+                key={id}
+                href={'#' + id}
+                aria-label={names[i]}
+                aria-current={current === i ? 'step' : undefined}
+              >
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <i />
+              </a>
+            ))}
+          </nav>
+          <footer>
+            {offerInvitation && (
+              <a className="micro opening-invitation" href="#lake" ref={invitation}>
+                Scroll to explore
+              </a>
+            )}
+            <div className="chapter">
+              <span className="micro">
+                Chapter {String(current + 1).padStart(2, '0')} <b>/</b> {stops.length}
+              </span>
+              <strong>{names[current]}</strong>
+              {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
+            </div>
+          </footer>
+        </div>
       </div>
       {opening.phase !== 'settled' && !reduced && (
         <Opening

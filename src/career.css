@@ -287,3 +287,28 @@
     row-gap: 6px;
   }
 }
+
+.stage[data-phone] .career-window {
+  top: var(--phone-content-top);
+  bottom: auto;
+  height: calc(var(--phone-height) - var(--phone-content-top) - var(--phone-content-bottom));
+}
+.stage[data-phone] .career-layout {
+  margin-inline: var(--phone-content-left) var(--phone-content-right);
+  row-gap: 16px;
+  padding-bottom: 4px;
+}
+.stage[data-phone] .career-expertise dl { row-gap: 12px; }
+.stage[data-phone] :is(.career-education, .career-figures, .career-expertise) {
+  isolation: isolate;
+  text-shadow: 0 1px 5px #fff3d4d4;
+}
+.stage[data-phone] :is(.career-education, .career-figures, .career-expertise)::before {
+  content: '';
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: -10px -12px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #f8edc9ad 10%, #f8edc988 55%, transparent 76%);
+}

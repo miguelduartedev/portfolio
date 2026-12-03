@@ -330,3 +330,27 @@
   .vokri-window { container-type: size; }
   .vk-phones { max-height: calc(100cqh - 12px); }
 }
+
+.stage[data-phone] .vk-paint {
+  inset: 0;
+  height: auto;
+  mask-image: none;
+}
+.stage[data-phone] .vk-paint img {
+  object-position: 34% center;
+}
+.stage[data-phone] .vk-story {
+  width: 100%;
+}
+.stage[data-phone] .vk-display {
+  min-height: 0;
+}
+.stage[data-phone] .vk-view:not([data-visible='true']) {
+  display: none;
+}
+.stage[data-phone] .vk-phone:not(.front) {
+  display: block;
+}
+.stage[data-phone] .vk-switch {
+  min-height: 44px;
+}

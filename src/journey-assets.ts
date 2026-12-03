@@ -4,6 +4,7 @@ export const narrowScene = '(max-width: 640px)'
 export const narrowProject = '(max-width: 680px)'
 export const portrait = '(orientation: portrait)'
 export const narrowPortrait = narrowScene + ' and ' + portrait
+export const vokriPortrait = narrowProject + ' and ' + portrait
 export const vokriScreenSizes = narrowProject + ' 174px, 210px'
 
 const base = import.meta.env.BASE_URL
@@ -29,7 +30,11 @@ const atlasPosters = images('geography/static/', ['world', 'lisboa', 'northward'
 const madeira = images('geography/funchal/', ['sky', 'hills', 'villas', 'garden'], narrowPortrait, '-mobile')
 const finland = images('geography/haminalahti/', ['distance', 'right-tree', 'woodland', 'terrace', 'pine'], narrowPortrait, '-mobile')
 const fjord = images('fjord/', ['distance', 'shore', 'rocks'], narrowProject)
-const vokri = images('vokri/', ['woodland', 'clearing', 'birch'], narrowProject)
+const vokri: Asset[] = ['woodland', 'clearing', 'birch'].flatMap(name => [
+  { path: 'vokri/' + name + '-portrait.webp', media: vokriPortrait },
+  { path: 'vokri/' + name + '-small.webp', media: narrowProject + ' and (orientation: landscape)' },
+  { path: 'vokri/' + name + '.webp', media: 'not all and ' + narrowProject },
+])
 const coast = images('coast/', ['distance', 'cliff', 'shore'], narrowProject)
 const horizon = images('horizon/', ['rondane', 'western-trees', 'eastern-trees'], narrowProject)
 const portraitSky: Asset[] = [{ path: 'horizon/upper-sky.webp', media: portrait }]

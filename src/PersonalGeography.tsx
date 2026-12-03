@@ -1,5 +1,5 @@
 import SourcePopover, { ccBy, SourceLink } from './SourcePopover'
-import { memo, Suspense, useState, useEffect } from 'react'
+import { memo, Suspense, useState, useEffect, useLayoutEffect } from 'react'
 import type { ReactNode } from 'react'
 import { ChapterScene, StageAttribution } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
@@ -106,7 +106,9 @@ function Entry({
             'svh)',
         }}
       >
-        {children}
+        <div className="geo-profile-window">
+          <div className="geo-profile">{children}</div>
+        </div>
       </div>
     </ChapterScene>
   )
@@ -117,6 +119,12 @@ export default function PersonalGeography({
 }: {
   progress: number
 }) {
+  useLayoutEffect(() => {
+    if (document.querySelector('.stage[data-phone]')) {
+      window.dispatchEvent(new Event('projectlayout'))
+    }
+  }, [])
+
   const { Component: Fjord } = fjord
   const { Component: Vokri } = vokri
   const { Component: Coast } = coast
@@ -244,41 +252,37 @@ export default function PersonalGeography({
         <small>38°43′ N &nbsp;—&nbsp; 60°10′ N</small>
       </Entry>
       <Entry id={4} progress={p} art="portugal">
-        <div className="geo-profile-window">
-          <div className="geo-profile">
-            <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
-            <h2 id="geo-title-4">
-              Lisbon<em>.</em>
-            </h2>
-            <h3 className="geo-company">Talkdesk</h3>
-            <p className="geo-employment">
-              <span>Frontend Engineer</span>{' '}
-              <span>
-                <time dateTime="2019-10">October 2019</time> –{' '}
-                <time dateTime="2023-03">March 2023</time>
-              </span>
-            </p>
-            <div className="geo-contributions">
-              <p>
-                I began my professional career at Talkdesk, developing web
-                applications and building reusable React components for our
-                shared Storybook design system.
-              </p>
-              <p>
-                As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
-                frontend infrastructure, rebuild legacy components and reduce
-                technical debt. I also contributed to the adoption of Next.js
-                and Redux Toolkit, helping establish a more scalable and
-                maintainable frontend architecture.
-              </p>
-              <p>
-                Beyond architectural improvements, I led initiatives in resource
-                filtering, UI/UX and SEO, with a focus on improving usability
-                and performance. Automated testing and clean code practices were
-                an integral part of my work.
-              </p>
-            </div>
-          </div>
+        <p className="geo-kicker">Portugal · 38°43′ N, 9°08′ W</p>
+        <h2 id="geo-title-4">
+          Lisbon<em>.</em>
+        </h2>
+        <h3 className="geo-company">Talkdesk</h3>
+        <p className="geo-employment">
+          <span>Frontend Engineer</span>{' '}
+          <span>
+            <time dateTime="2019-10">October 2019</time> –{' '}
+            <time dateTime="2023-03">March 2023</time>
+          </span>
+        </p>
+        <div className="geo-contributions">
+          <p>
+            I began my professional career at Talkdesk, developing web
+            applications and building reusable React components for our
+            shared Storybook design system.
+          </p>
+          <p>
+            As part of Talkdesk's 2021 rebrand, I helped refactor monolithic
+            frontend infrastructure, rebuild legacy components and reduce
+            technical debt. I also contributed to the adoption of Next.js
+            and Redux Toolkit, helping establish a more scalable and
+            maintainable frontend architecture.
+          </p>
+          <p>
+            Beyond architectural improvements, I led initiatives in resource
+            filtering, UI/UX and SEO, with a focus on improving usability
+            and performance. Automated testing and clean code practices were
+            an integral part of my work.
+          </p>
         </div>
       </Entry>
       <Entry id={5} progress={p}>
@@ -290,64 +294,60 @@ export default function PersonalGeography({
         <p>I moved from Lisbon to Helsinki.</p>
       </Entry>
       <Entry id={6} progress={p} art="finland">
-        <div className="geo-profile-window">
-          <div className="geo-profile">
-            <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
-            <h2 id="geo-title-6">
-              A new <em>home.</em>
-            </h2>
-            <div className="finland-roles">
-              <article>
-                <h3 className="geo-company">Digipool</h3>
-                <p className="geo-employment">
-                  <span>WEB DEVELOPER &amp; UI/UX DESIGNER</span>{' '}
-                  <span>
-                    <time dateTime="2023-07">July</time> –{' '}
-                    <time dateTime="2023-08">August 2023</time>
-                  </span>
-                </p>
-                <div className="geo-contributions">
-                  <p>
-                    Designed and developed a web tool for comparing packages
-                    from Finnish telecommunications providers as a single
-                    project under a zero-hour consultancy contract.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <h3 className="geo-company">Savantiq</h3>
-                <p className="geo-employment">
-                  <span>Frontend / Full-Stack Developer</span>{' '}
-                  <span>
-                    <time dateTime="2023-09">September 2023</time> –{' '}
-                    <time dateTime="2026-06">June 2026</time>
-                  </span>
-                </p>
-                <div className="geo-contributions">
-                  <p>
-                    I joined Savantiq as its fourth employee, taking ownership
-                    of frontend development for an early-stage B2B product
-                    built with React, TypeScript and Next.js, while working
-                    across both product and engineering.
-                  </p>
-                  <p>
-                    Before a dedicated designer was hired, I was the primary
-                    contributor to UI/UX, shaping product designs while
-                    developing complex workflows, reusable components and
-                    data-driven interfaces.
-                  </p>
-                  <p>
-                    My responsibilities extended beyond the frontend,
-                    contributing to backend development with Python and
-                    Django REST Framework, API integrations, automated
-                    testing and CI/CD. I also used Codex for agentic
-                    development, including feature implementation,
-                    refactoring, testing and code review.
-                  </p>
-                </div>
-              </article>
+        <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
+        <h2 id="geo-title-6">
+          A new <em>home.</em>
+        </h2>
+        <div className="finland-roles">
+          <article>
+            <h3 className="geo-company">Digipool</h3>
+            <p className="geo-employment">
+              <span>WEB DEVELOPER &amp; UI/UX DESIGNER</span>{' '}
+              <span>
+                <time dateTime="2023-07">July</time> –{' '}
+                <time dateTime="2023-08">August 2023</time>
+              </span>
+            </p>
+            <div className="geo-contributions">
+              <p>
+                Designed and developed a web tool for comparing packages
+                from Finnish telecommunications providers as a single
+                project under a zero-hour consultancy contract.
+              </p>
             </div>
-          </div>
+          </article>
+          <article>
+            <h3 className="geo-company">Savantiq</h3>
+            <p className="geo-employment">
+              <span>Frontend / Full-Stack Developer</span>{' '}
+              <span>
+                <time dateTime="2023-09">September 2023</time> –{' '}
+                <time dateTime="2026-06">June 2026</time>
+              </span>
+            </p>
+            <div className="geo-contributions">
+              <p>
+                I joined Savantiq as its fourth employee, taking ownership
+                of frontend development for an early-stage B2B product
+                built with React, TypeScript and Next.js, while working
+                across both product and engineering.
+              </p>
+              <p>
+                Before a dedicated designer was hired, I was the primary
+                contributor to UI/UX, shaping product designs while
+                developing complex workflows, reusable components and
+                data-driven interfaces.
+              </p>
+              <p>
+                My responsibilities extended beyond the frontend,
+                contributing to backend development with Python and
+                Django REST Framework, API integrations, automated
+                testing and CI/CD. I also used Codex for agentic
+                development, including feature implementation,
+                refactoring, testing and code review.
+              </p>
+            </div>
+          </article>
         </div>
       </Entry>
       {p >= 2.5 && p < 6.31 && (

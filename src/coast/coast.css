@@ -199,3 +199,7 @@
   .coast-phone { width: min(40cqw, calc(min(36svh, 74vw) * 1179 / 2556)); }
   .coast-paint img { object-position: 10% center; }
 }
+
+.stage[data-phone] .coast-gallery .source-popover-panel {
+  max-width: min(300px, calc(100vw - var(--phone-content-left) - var(--phone-content-right)));
+}

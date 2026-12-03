@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import './phone-exhibits.css'
+
 export function ProjectWindow({
   name,
   children,

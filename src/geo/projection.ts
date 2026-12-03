@@ -13,6 +13,10 @@ export function camera(
   latitude: number,
 ) {
   const portrait = w < h
+  // Leave the upper and lower edges of a phone map clear of the header and
+  // opening lines of the career narrative. Labels stay at their native size.
+  const phonePortrait = portrait && w <= 680
+  const regionalScale = phonePortrait ? 0.86 : 1
   const unfold = ease(3, 3.97, p)
   const widen = ease(4.01, 4.87, p)
   const north = ease(5.04, 5.96, p)
@@ -21,21 +25,21 @@ export function camera(
   const globeRadius = Math.min(
     w * (portrait ? 0.43 : 0.31),
     h * (portrait ? 0.25 : 0.36),
-  )
-  const portugal = Math.min(h * 4.68, w * 9.7) * 0.88
+  ) * (phonePortrait ? 0.94 : 1)
+  const portugal = Math.min(h * 4.68, w * 9.7) * 0.88 * regionalScale
   const europe = Math.min(h * 1.28, w * (portrait ? 1.48 : 1.82))
   const narrowLandscape = 1 - ease(1.33, 1.56, w / h)
   const finland = portrait
-    ? Math.min(h * 2.18, w * 2.54)
+    ? Math.min(h * 2.18, w * 2.54) * regionalScale
     : h * mix(1.75, 1.44, narrowLandscape)
   const finlandX = portrait ? 0.30 : mix(0.532, 0.524, narrowLandscape)
-  const finlandY = portrait ? 0.285 : mix(0.245, 0.29, 1 - ease(390, 600, h))
+  const finlandY = portrait ? (phonePortrait ? 0.315 : 0.285) : mix(0.245, 0.29, 1 - ease(390, 600, h))
   const target = -8.1
   // Choose the shortest arc for a globe released at any longitude.
   const start = target + ((longitude - target + 540) % 360) - 180
   const regionalX = portrait ? 0.56 : 0.725
   const regionalY = portrait
-    ? Math.max(0.27, Math.min(0.292, (0.63 * w) / h)) + 0.006
+    ? Math.max(0.27, Math.min(0.292, (0.63 * w) / h)) + (phonePortrait ? 0.031 : 0.006)
     : 0.307
   return {
     x:
@@ -64,15 +68,15 @@ export function camera(
     ),
     maskX: regional(
       globeRadius * 1.7 + 20,
-      Math.min(w * (portrait ? 0.435 : 0.42), h * 0.28) * 0.96,
+      Math.min(w * (portrait ? 0.435 : 0.42), h * 0.28) * 0.96 * regionalScale,
       w * 0.96,
-      portrait ? w * 0.46 : Math.min(w * 0.117, h * 0.23),
+      portrait ? w * 0.46 * regionalScale : Math.min(w * 0.117, h * 0.23),
     ),
     maskY: regional(
       globeRadius * 1.7 + 20,
-      Math.min(h * 0.279 * 0.88, portugal * 0.06),
+      Math.min(h * 0.279 * 0.88 * regionalScale, portugal * 0.06),
       h * 0.9,
-      h * (portrait ? 0.25 : 0.262),
+      h * (portrait ? 0.25 * regionalScale : 0.262),
     ),
     contextScale: mix(1, 0.85, north),
     lon: regional(start, target, 7.5, 26.1) * radians,

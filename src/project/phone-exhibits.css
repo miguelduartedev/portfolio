@@ -1,0 +1,69 @@
+/* Give the intro, exhibit and its last control one continuous document scroll. */
+.stage[data-phone] :is(.fjord-window, .vokri-window, .swimcity-window, .contact-window) {
+  inset: var(--phone-content-top) var(--phone-content-right) auto var(--phone-content-left);
+  height: calc(var(--phone-height, 100dvh) - var(--phone-content-top) - var(--phone-content-bottom));
+}
+.stage[data-phone] :is(.fjord-layout, .vokri-layout, .swimcity-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  min-height: 0;
+  gap: clamp(18px, 5vw, 26px);
+  padding: 2px 0 6px;
+}
+.stage[data-phone] :is(.vk-exhibit, .coast-gallery) {
+  --project-phone-height: min(390px, calc(100vw - var(--phone-content-left) - var(--phone-content-right)), max(214px, 100svh - 328px));
+  width: 100%;
+  margin: 0;
+  justify-self: center;
+  gap: 10px;
+}
+.stage[data-phone] :is(.fjord-story, .vk-story, .coast-story) {
+  width: 100%;
+  max-width: 62ch;
+  justify-self: center;
+}
+.stage[data-phone] :is(.vk-phones, .coast-phones) {
+  height: var(--project-phone-height);
+  max-height: none;
+}
+.stage[data-phone] :is(.coast-phone, .vk-phone) {
+  width: auto;
+  height: 100%;
+}
+/* Keep the silhouettes distinct and the exposed sides easy to tap. */
+.stage[data-phone] :is(.vk-phone, .coast-phone).left {
+  transform: translate(-111%, -50%) scale(.80) rotate(-4deg);
+}
+.stage[data-phone] :is(.vk-phone, .coast-phone).right {
+  transform: translate(11%, -50%) scale(.80) rotate(4deg);
+}
+
+@media (orientation: landscape) {
+  /* The handset turns sideways. Keep a full-size device and place its controls alongside it. */
+  .stage[data-phone] :is(.vk-exhibit:has(.vk-switch[aria-expanded='false']), .coast-gallery) {
+    --project-phone-height: clamp(160px, 100svh - 145px, 295px);
+    max-width: 555px;
+    grid-template-columns: minmax(0, 1fr) minmax(145px, .75fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .stage[data-phone] .vk-exhibit:has(.vk-switch[aria-expanded='false']) :is(.vk-display, .vk-view[data-visible='true'], .vk-gallery) {
+    display: contents;
+  }
+  .stage[data-phone] :is(.vk-phones, .coast-phones) {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 100%;
+  }
+  .stage[data-phone] :is(.vk-switch[aria-expanded='false'], .coast-gallery-cta) {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+  .stage[data-phone] :is(.vk-gallery .screenshot-pager, .coast-gallery-controls) {
+    grid-area: 2 / 2;
+    align-self: start;
+    margin: 0;
+  }
+}
