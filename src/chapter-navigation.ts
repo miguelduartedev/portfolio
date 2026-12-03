@@ -218,7 +218,7 @@ export function connectChapterNavigation(
     if (scrollKeys.has(event.key)) cancel()
     if (event.key === 'Tab' && travel) travel.origin = null
     const origin = document.activeElement
-    if (event.key !== 'Escape' && scrollKeys.has(event.key) && origin?.closest('.chapter-scene:not([inert])')) {
+    if (event.key !== 'Escape' && scrollKeys.has(event.key) && origin?.closest(':is(.chapter-scene, .artwork-attribution):not([inert])')) {
       watchScroll(origin)
     }
   }, { ...passive, capture: true })

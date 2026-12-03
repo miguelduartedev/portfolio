@@ -503,9 +503,8 @@
   position: absolute;
   right: var(--pad);
   bottom: calc(var(--footer-bottom) + 35px);
-  z-index: 16;
+  z-index: 1;
   font: 400 11px/1.35 DM, Arial, sans-serif;
-  color: #fff7e5;
   pointer-events: auto;
 }
 .atlas-data-credit .source-popover-panel {

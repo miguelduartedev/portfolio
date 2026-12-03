@@ -1,7 +1,7 @@
 import SourcePopover, { ccBy, SourceLink } from './SourcePopover'
 import { memo, Suspense, useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { ChapterScene } from './ArtworkAttribution'
+import { ChapterScene, StageAttribution } from './ArtworkAttribution'
 import GeographicPlate from './geo/GeographicPlate'
 import './personal-geography.css'
 import { coast, fjord, horizon, vokri } from './chapter-modules'
@@ -351,15 +351,17 @@ export default function PersonalGeography({
         </div>
       </Entry>
       {p >= 2.5 && p < 6.31 && (
-        <div className="atlas-data-credit">
-          <SourcePopover label="Map data: GeoNames">
-            City coordinates: <SourceLink href="https://www.geonames.org/">GeoNames</SourceLink>
-            {' · Projected · '}<SourceLink href={ccBy}>CC BY 4.0</SourceLink>
-            <br />
-            <SourceLink href="https://www.geonames.org/2267057/lisbon.html">Lisbon</SourceLink>
-            {' · '}<SourceLink href="https://www.geonames.org/658225/helsinki.html">Helsinki</SourceLink>
-          </SourcePopover>
-        </div>
+        <StageAttribution>
+          <div className="atlas-data-credit">
+            <SourcePopover label="Map data: GeoNames">
+              City coordinates: <SourceLink href="https://www.geonames.org/">GeoNames</SourceLink>
+              {' · Projected · '}<SourceLink href={ccBy}>CC BY 4.0</SourceLink>
+              <br />
+              <SourceLink href="https://www.geonames.org/2267057/lisbon.html">Lisbon</SourceLink>
+              {' · '}<SourceLink href="https://www.geonames.org/658225/helsinki.html">Helsinki</SourceLink>
+            </SourcePopover>
+          </div>
+        </StageAttribution>
       )}
     </div>
   )
