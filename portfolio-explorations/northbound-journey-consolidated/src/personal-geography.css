@@ -13,6 +13,12 @@
   pointer-events: none;
 }
 .personal-geography {
+  /* Vokri and SwimCity share a resting position for their phone exhibits. */
+  --project-exhibit-top: max(64px, 9svh);
+  --project-exhibit-right: max(6.7vw, 55px);
+  --project-exhibit-width: min(36vw, 475px);
+  --project-exhibit-offset: clamp(18px, calc(16svh - 64px), 8svh);
+  --project-phone-height: clamp(255px, 37svh, 396px);
   z-index: 15;
   overflow: hidden;
   isolation: isolate;

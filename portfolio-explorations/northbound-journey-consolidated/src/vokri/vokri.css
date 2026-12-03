@@ -51,7 +51,7 @@
 }
 .vokri-window {
   position: absolute;
-  inset: max(64px, 9svh) max(6.7vw, 55px) max(90px, 13svh);
+  inset: var(--project-exhibit-top) var(--project-exhibit-right) max(90px, 13svh);
   overflow: clip;
   opacity: var(--vokri-in);
 }
@@ -115,8 +115,8 @@
   font-size: 14px;
 }
 .vk-exhibit {
-  width: min(36vw, 475px);
-  margin-block-start: clamp(18px, calc(16svh - 64px), 8svh);
+  width: var(--project-exhibit-width);
+  margin-block-start: var(--project-exhibit-offset);
   display: grid;
   justify-items: center;
   gap: 12px;
@@ -160,7 +160,7 @@
   padding: 11px 20px;
 }
 .vk-phones {
-  height: clamp(255px, 37svh, 396px);
+  height: var(--project-phone-height);
   position: relative;
 }
 .vk-phone {

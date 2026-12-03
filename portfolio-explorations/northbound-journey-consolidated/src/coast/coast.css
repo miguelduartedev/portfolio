@@ -25,21 +25,20 @@
 }
 .swimcity-window {
   position: absolute;
-  inset: max(70px, 10svh) max(7vw, 52px) max(88px, 13svh);
+  inset: var(--project-exhibit-top) var(--project-exhibit-right) max(88px, 13svh) max(7vw, 52px);
   overflow: clip;
   opacity: var(--coast-copy);
 }
 .swimcity-layout {
   display: grid;
-  grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--project-exhibit-width);
   align-items: start;
   gap: clamp(32px, 6vw, 108px);
-  max-width: 1330px;
   color: #102c30;
   transform: translateY(calc(-1 * var(--swimcity-reading, 0px) + (1 - var(--coast-copy)) * 18px));
 }
 .coast-story {
-  max-width: 49ch;
+  max-width: min(49ch, 605px);
   font: 500 clamp(14px, 1.08vw, 18px)/1.44 DM, sans-serif;
 }
 .coast-story .eyebrow {
@@ -79,12 +78,11 @@
 }
 .coast-links a { font-weight: 650; padding-block: 4px; }
 .coast-gallery {
-  width: min(100%, 460px);
-  justify-self: center;
+  width: 100%;
   display: grid;
   justify-items: center;
   row-gap: 12px;
-  margin-top: clamp(18px, calc(16svh - 64px), 8svh);
+  margin-block-start: var(--project-exhibit-offset);
   --gallery-ivory: #fff7e5;
   --gallery-green: #233d32;
 }
@@ -97,14 +95,13 @@
 .coast-gallery-cta {
   display: grid;
   place-items: center;
-  min-height: 44px;
-  padding: 8px 20px;
+  padding: 11px 20px;
   font: 550 14px/1.2 DM, sans-serif;
 }
 .coast-phones {
   position: relative;
   width: 100%;
-  height: clamp(245px, 42svh, 425px);
+  height: var(--project-phone-height);
   container-type: inline-size;
 }
 .coast-phone {
@@ -112,7 +109,7 @@
   top: 50%;
   left: 50%;
   max-height: 100%;
-  width: min(37cqw, calc(clamp(245px, 42svh, 425px) * 1179 / 2556));
+  width: calc(var(--project-phone-height) * 1179 / 2556);
   aspect-ratio: 1179 / 2556;
   overflow: hidden;
   padding: 0;
@@ -142,7 +139,7 @@
 }
 .coast-selector {
   display: flex;
-  padding: 2px;
+  padding: 0 2px;
 }
 .coast-selector button,
 .coast-sources button {
@@ -202,13 +199,14 @@
 .stage:has(.personal-geography[data-region='9']), .personal-geography[data-region='9'] { overflow: clip; }
 @media (orientation: portrait), (max-width: 740px) {
   .swimcity-window {
-    inset: max(70px, 8svh) 9% max(108px, 16svh) 6%;
+    inset: max(70px, 8svh) 8% max(108px, 16svh) 6%;
   }
   .swimcity-layout { display: grid; grid-template-columns: 1fr; gap: 26px; }
   .coast-story { font-size: 15px; }
   .coast-story h2 { font-size: clamp(62px, 13vw, 90px); }
   .coast-story dt { font-size: 21px; }
   .coast-gallery { justify-self: center; max-width: 420px; margin-top: 0; }
+  .coast-gallery-cta { min-height: 44px; }
   .coast-phones { height: min(36svh, 74vw); }
   .coast-phone { width: min(40cqw, calc(min(36svh, 74vw) * 1179 / 2556)); }
   .coast-paint img { object-position: 10% center; }
