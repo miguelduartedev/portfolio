@@ -205,13 +205,12 @@ export default function PersonalGeography({
         </p>
       </Entry>
       <Entry id={5} progress={p}>
-        <p className="geo-kicker">Lisboa &nbsp;→&nbsp; Helsinki</p>
+        <p className="geo-kicker">Moving abroad</p>
         <h2 id="geo-title-5">
           <em>Northward.</em>
         </h2>
-        <p className="geo-dateline">23 April 2023</p>
+        <p className="geo-dateline">April 2023</p>
         <p>I moved from Lisbon to Helsinki.</p>
-        <small>Great-circle connection</small>
       </Entry>
       <Entry id={6} progress={p}>
         <p className="geo-kicker">Finland · 60°10′ N, 24°56′ E</p>
