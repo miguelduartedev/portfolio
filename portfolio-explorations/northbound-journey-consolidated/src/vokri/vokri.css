@@ -325,3 +325,8 @@
     transition: none;
   }
 }
+
+@media (max-height: 520px) {
+  .vokri-window { container-type: size; }
+  .vk-phones { max-height: calc(100cqh - 12px); }
+}

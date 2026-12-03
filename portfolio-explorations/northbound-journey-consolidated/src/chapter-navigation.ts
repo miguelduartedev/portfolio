@@ -76,8 +76,57 @@ export function connectChapterNavigation(
     start: number
     duration: number
     roadTop: number
+    origin: Element | null
+    keyboard: boolean
     expectedY: number
   } | undefined
+
+  // Chapter content can mount after its rail entry and geometric marker.
+  // Observe only while a keyboard/direct arrival is awaiting readable content.
+  let pending: { id: string; origin: Element | null } | undefined
+  // WebKit can apply native fragment focus again after layout and image load.
+  let entryFragment = location.hash
+  let scrollOrigin: Element | null = null
+  const stopWatching = () => {
+    pending = undefined
+    scrollOrigin = null
+    observer.disconnect()
+  }
+  const orient = () => {
+    const current = road.querySelector<HTMLAnchorElement>('.route [aria-current]')?.hash.slice(1)
+    if (pending && current !== pending.id) return
+    if (pending?.id === 'forest' && road.querySelector('.stage[data-entry="loading"]')) return
+    const focused = document.activeElement
+    const origin = pending?.origin ?? scrollOrigin
+    if (focused && focused !== document.body && focused !== origin &&
+        !(pending && focused.id === pending.id)) {
+      stopWatching()
+      return
+    }
+    if (!pending && (!scrollOrigin || (scrollOrigin.isConnected && !scrollOrigin.closest('[inert]')))) return
+    const scene = road.querySelector('.chapter-scene:not([inert])')
+    const heading = document.getElementById(scene?.getAttribute('aria-labelledby') ?? '')
+    if (!heading) return
+    const followScroll = Boolean(scrollOrigin)
+    stopWatching()
+    heading.tabIndex = -1
+    heading.focus({ preventScroll: true })
+    if (followScroll) watchScroll(heading)
+  }
+  const observer = new MutationObserver(orient)
+  const watch = () => observer.observe(road, {
+    subtree: true, childList: true, attributes: true, attributeFilter: ['inert', 'aria-current', 'data-entry'],
+  })
+  const watchScroll = (origin: Element) => {
+    scrollOrigin = origin
+    watch()
+  }
+  const arrive = (id: string, origin: Element | null) => {
+    stopWatching()
+    pending = { id, origin }
+    watch()
+    queueMicrotask(() => { if (!signal.aborted && pending) orient() })
+  }
 
   const cancel = (updateHash = true) => {
     if (!travel) return
@@ -109,7 +158,13 @@ export function connectChapterNavigation(
       event.preventDefault()
       return
     }
-    if (motion.matches || road.querySelector('.stage[data-still="true"]')) return
+    stopWatching()
+    const keyboard = event.detail === 0
+    const origin = document.activeElement
+    if (motion.matches || road.querySelector('.stage[data-still="true"]')) {
+      if (keyboard) arrive(stops[target.index], origin)
+      return
+    }
 
     const { timeline, roadTop, height } = current
     const anchor = document.getElementById(stops[target.index])
@@ -118,6 +173,11 @@ export function connectChapterNavigation(
     const from = Math.max(0, Math.min(timeline.scrollLength, window.scrollY - roadTop))
     if (Math.abs(end - from) <= 1) {
       cancel(false)
+      if (keyboard) {
+        event.preventDefault()
+        if (location.hash !== target.hash) history.pushState(history.state, '', target.hash)
+        arrive(anchor.id, origin)
+      }
       return
     }
 
@@ -129,6 +189,8 @@ export function connectChapterNavigation(
     travel = {
       curve,
       anchor,
+      origin,
+      keyboard,
       start: performance.now(),
       duration: Math.min(2150, Math.max(280, 240 + 315 * curve.distance / height)),
       roadTop,
@@ -137,18 +199,42 @@ export function connectChapterNavigation(
     requestFrame()
   }, { signal })
 
-  const interrupt = () => cancel()
+  const interrupt = () => {
+    entryFragment = ''
+    stopWatching()
+    cancel()
+  }
   const passive = { passive: true, signal } as const
   window.addEventListener('wheel', interrupt, passive)
   window.addEventListener('touchmove', interrupt, passive)
   window.addEventListener('pointerdown', (event) => {
+    entryFragment = ''
+    stopWatching()
     if (travel && !chapterLink(event.target)) cancel()
   }, { ...passive, capture: true })
   window.addEventListener('keydown', (event) => {
+    entryFragment = ''
+    stopWatching()
     if (scrollKeys.has(event.key)) cancel()
+    if (event.key === 'Tab' && travel) travel.origin = null
+    const origin = document.activeElement
+    if (event.key !== 'Escape' && scrollKeys.has(event.key) && origin?.closest('.chapter-scene:not([inert])')) {
+      watchScroll(origin)
+    }
   }, { ...passive, capture: true })
   window.addEventListener('popstate', () => cancel(false), { signal })
   window.addEventListener('hashchange', () => cancel(false), { signal })
+  road.addEventListener('focusin', event => {
+    const marker = event.target
+    if (marker instanceof HTMLElement && marker.classList.contains('destination') &&
+        entryFragment === '#' + marker.id && location.hash === entryFragment) {
+      arrive(marker.id, marker)
+    }
+  }, { signal })
+  if (stops.some(id => '#' + id === location.hash) &&
+      (document.activeElement === document.body || document.activeElement?.id === location.hash.slice(1))) {
+    arrive(location.hash.slice(1), document.activeElement)
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancel()
   }, { signal })
@@ -180,16 +266,21 @@ export function connectChapterNavigation(
       window.scrollTo({ top: travel.roadTop + travel.curve.at(progress), behavior: 'instant' })
       travel.expectedY = window.scrollY
       if (progress === 1) {
-        const { anchor } = travel
+        const { anchor, keyboard, origin } = travel
         travel = undefined
         delete road.dataset.navigatingTo
-        anchor.focus({ preventScroll: true })
+        if (origin && (origin === document.activeElement ||
+            (document.activeElement === document.body && (!origin.isConnected || origin.closest('[inert]'))))) {
+          if (keyboard) arrive(anchor.id, origin)
+          else anchor.focus({ preventScroll: true })
+        }
       }
       return Boolean(travel)
     },
     cancel,
     disconnect() {
       cancel()
+      stopWatching()
       listeners.abort()
     },
   }

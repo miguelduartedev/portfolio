@@ -397,3 +397,9 @@
 .personal-geography[data-region='7'] {
   overflow: clip;
 }
+
+@media (max-height: 520px) {
+  .fjord-window { container-type: size; }
+  .editor-image { max-height: calc(100cqh - 12px); align-self: center; }
+  .personal-geography .editor-image img { max-height: calc(100cqh - 12px); }
+}
