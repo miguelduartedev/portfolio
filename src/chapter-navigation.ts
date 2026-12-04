@@ -1,3 +1,4 @@
+import { bookmarkedChapter, historyEntry, initialChapter } from './chapter-history'
 import { locate, stops, type Timeline } from './chapter-timeline'
 
 const scrollKeys = new Set([
@@ -84,16 +85,18 @@ export function connectChapterNavigation(
   // Chapter content can mount after its rail entry and geometric marker.
   // Observe only while a keyboard/direct arrival is awaiting readable content.
   let pending: { id: string; origin: Element | null } | undefined
-  // WebKit can apply native fragment focus again after layout and image load.
-  let entryFragment = location.hash
+  let entryFocus = initialChapter
+  let focusFrame = 0
   let scrollOrigin: Element | null = null
   const stopWatching = () => {
+    cancelAnimationFrame(focusFrame)
+    focusFrame = 0
     pending = undefined
     scrollOrigin = null
     observer.disconnect()
   }
   const orient = () => {
-    const current = road.querySelector<HTMLAnchorElement>('.route [aria-current]')?.hash.slice(1)
+    const current = road.querySelector<HTMLAnchorElement>('.route [aria-current]')?.dataset.chapter
     if (pending && current !== pending.id) return
     if (pending?.id === 'forest' && road.querySelector('.stage[data-entry="loading"]')) return
     const focused = document.activeElement
@@ -108,9 +111,14 @@ export function connectChapterNavigation(
     const heading = document.getElementById(scene?.getAttribute('aria-labelledby') ?? '')
     if (!heading) return
     const followScroll = Boolean(scrollOrigin)
-    stopWatching()
     heading.tabIndex = -1
     heading.focus({ preventScroll: true })
+    // WebKit can still treat a just-activated heading as inert until layout.
+    if (document.activeElement !== heading) {
+      if (!focusFrame) focusFrame = requestAnimationFrame(orient)
+      return
+    }
+    stopWatching()
     if (followScroll) watchScroll(heading)
   }
   const observer = new MutationObserver(orient)
@@ -128,25 +136,24 @@ export function connectChapterNavigation(
     queueMicrotask(() => { if (!signal.aborted && pending) orient() })
   }
 
-  const cancel = (updateHash = true) => {
-    if (!travel) return
-    const { anchor } = travel
-    travel = undefined
-    delete road.dataset.navigatingTo
+  const savePosition = () => {
     const current = layout()
-    if (!updateHash || !current || location.hash !== '#' + anchor.id) return
-    const { progress } = locate(current.timeline, window.scrollY - current.roadTop)
-    history.replaceState(history.state, '', '#' + stops[Math.round(progress)])
+    if (!current) return
+    const y = window.scrollY - current.roadTop
+    const { chapter } = locate(current.timeline, y + 1)
+    const offset = Math.max(0, Math.round(y - current.timeline.windows[chapter].anchor))
+    if (history.state?.northbound?.chapter === stops[chapter] && history.state.northbound.offset === offset) return
+    history.replaceState(historyEntry(stops[chapter], offset), '')
   }
 
-  const chapterLink = (target: EventTarget | null) => {
-    const link = target instanceof Element ? target.closest<HTMLAnchorElement>('a[href]') : null
-    if (!link || !road.contains(link) || link.matches('.skip, [download]')) return
-    if (link.target && link.target !== '_self') return
-    if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return
-    const index = stops.findIndex((stop) => '#' + stop === link.hash)
-    if (index >= 0) return { index, hash: link.hash }
+  const cancel = () => {
+    if (!travel) return
+    travel = undefined
+    delete road.dataset.navigatingTo
   }
+
+  const chapterLink = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-chapter]') : null
 
   road.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
@@ -154,36 +161,34 @@ export function connectChapterNavigation(
     const target = chapterLink(event.target)
     const current = layout()
     if (!target || !current) return
-    if (road.querySelector('.geo-grip[data-dragging]')) {
-      event.preventDefault()
-      return
-    }
-    stopWatching()
-    const keyboard = event.detail === 0
-    const origin = document.activeElement
-    if (motion.matches || road.querySelector('.stage[data-still="true"]')) {
-      if (keyboard) arrive(stops[target.index], origin)
-      return
-    }
-
-    const { timeline, roadTop, height } = current
-    const anchor = document.getElementById(stops[target.index])
+    const index = stops.findIndex(id => id === target.dataset.chapter)
+    const anchor = document.getElementById(stops[index])
     if (!anchor) return
-    const end = timeline.windows[target.index].anchor
+    event.preventDefault()
+    if (road.querySelector('.geo-grip[data-dragging]')) return
+    stopWatching()
+    const keyboard = event.detail === 0 || target.matches('.skip')
+    const origin = document.activeElement
+    const { timeline, roadTop, height } = current
+    const end = timeline.windows[index].anchor
     const from = Math.max(0, Math.min(timeline.scrollLength, window.scrollY - roadTop))
     if (Math.abs(end - from) <= 1) {
-      cancel(false)
-      if (keyboard) {
-        event.preventDefault()
-        if (location.hash !== target.hash) history.pushState(history.state, '', target.hash)
-        arrive(anchor.id, origin)
-      }
+      cancel()
+      if (keyboard) arrive(anchor.id, origin)
       return
     }
-
-    event.preventDefault()
-    if (travel) history.replaceState(history.state, '', target.hash)
-    else if (location.hash !== target.hash) history.pushState(history.state, '', target.hash)
+    if (travel) history.replaceState(historyEntry(anchor.id), '')
+    else {
+      savePosition()
+      history.pushState(historyEntry(anchor.id), '')
+    }
+    if (motion.matches || target.matches('.skip') || road.querySelector('.stage[data-still="true"]')) {
+      cancel()
+      window.scrollTo({ top: roadTop + end, behavior: 'instant' })
+      if (keyboard) arrive(anchor.id, origin)
+      else anchor.focus({ preventScroll: true })
+      return
+    }
     const curve = travelCurve(timeline, from, end)
     road.dataset.navigatingTo = anchor.id
     travel = {
@@ -200,7 +205,7 @@ export function connectChapterNavigation(
   }, { signal })
 
   const interrupt = () => {
-    entryFragment = ''
+    entryFocus = undefined
     stopWatching()
     cancel()
   }
@@ -208,12 +213,12 @@ export function connectChapterNavigation(
   window.addEventListener('wheel', interrupt, passive)
   window.addEventListener('touchmove', interrupt, passive)
   window.addEventListener('pointerdown', (event) => {
-    entryFragment = ''
     stopWatching()
+    entryFocus = undefined
     if (travel && !chapterLink(event.target)) cancel()
   }, { ...passive, capture: true })
   window.addEventListener('keydown', (event) => {
-    entryFragment = ''
+    entryFocus = undefined
     stopWatching()
     if (scrollKeys.has(event.key)) cancel()
     if (event.key === 'Tab' && travel) travel.origin = null
@@ -222,21 +227,34 @@ export function connectChapterNavigation(
       watchScroll(origin)
     }
   }, { ...passive, capture: true })
-  window.addEventListener('popstate', () => cancel(false), { signal })
-  window.addEventListener('hashchange', () => cancel(false), { signal })
+  document.addEventListener('scrollend', () => { if (!travel) savePosition() }, { signal })
+  window.addEventListener('pagehide', savePosition, { signal })
+  window.addEventListener('popstate', () => {
+    stopWatching()
+    cancel()
+  }, { signal })
+  window.addEventListener('hashchange', () => {
+    const id = bookmarkedChapter()
+    if (!id) return
+    history.replaceState(historyEntry(id), '', location.pathname + location.search)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    arrive(id, document.activeElement)
+  }, { signal })
+  // WebKit can move focus to the original fragment after the stage has mounted.
   road.addEventListener('focusin', event => {
     const marker = event.target
-    if (marker instanceof HTMLElement && marker.classList.contains('destination') &&
-        entryFragment === '#' + marker.id && location.hash === entryFragment) {
-      arrive(marker.id, marker)
+    if (entryFocus && marker instanceof HTMLElement && marker.classList.contains('destination') && marker.id === entryFocus) {
+      arrive(entryFocus, marker)
     }
   }, { signal })
-  if (stops.some(id => '#' + id === location.hash) &&
-      (document.activeElement === document.body || document.activeElement?.id === location.hash.slice(1))) {
-    arrive(location.hash.slice(1), document.activeElement)
+  if (initialChapter && (document.activeElement === document.body || document.activeElement?.id === initialChapter)) {
+    arrive(initialChapter, document.activeElement)
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) cancel()
+    if (document.hidden) {
+      cancel()
+      savePosition()
+    }
   }, { signal })
   motion.addEventListener('change', interrupt, { signal })
 
@@ -254,7 +272,7 @@ export function connectChapterNavigation(
     advance(now: number) {
       if (!travel) return false
       if (document.documentElement.hasAttribute('data-screenshot-lightbox-open')) {
-        cancel(false)
+        cancel()
         return false
       }
       // Native scrollbar dragging can move the page without a DOM pointer event.
@@ -279,6 +297,7 @@ export function connectChapterNavigation(
     },
     cancel,
     disconnect() {
+      stopWatching()
       cancel()
       stopWatching()
       listeners.abort()

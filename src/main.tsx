@@ -1,3 +1,4 @@
+import { initialChapter } from './chapter-history'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import './journey.css'
@@ -18,12 +19,11 @@ function fallback(chapter?: number) {
   staticScheduled = true
   const navigatingTo = document.querySelector<HTMLElement>('.road')?.dataset.navigatingTo
   const current = chapter === undefined
-    ? document.querySelector<HTMLAnchorElement>('.route [aria-current]')?.hash.slice(1)
+    ? document.querySelector<HTMLAnchorElement>('.route [aria-current]')?.dataset.chapter
     : stops[chapter]
   queueMicrotask(() => {
     root.unmount()
-    if (navigatingTo) history.replaceState(history.state, '', '#' + navigatingTo)
-    showStaticJourney(navigatingTo ?? current)
+    showStaticJourney(navigatingTo ?? current ?? initialChapter)
   })
 }
 
