@@ -14,7 +14,7 @@ const stops = ['forest', 'lake', 'fells', 'world', 'portugal', 'northward', 'fin
 
 async function settled(page, id) {
   await page.waitForFunction(id =>
-    document.querySelector('.route a[aria-current]')?.hash === '#' + id &&
+    document.querySelector('.route a[aria-current]')?.dataset.chapter === id &&
     !document.querySelector('.road').dataset.navigatingTo &&
     document.querySelector('.chapter-scene:not([inert])'), id)
 }

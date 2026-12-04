@@ -1,3 +1,4 @@
+import { initialChapter, initialOffset } from './chapter-history'
 import { Suspense, useLayoutEffect, useRef, useState } from 'react'
 import CvLink from './CvLink'
 import { Experience } from './Fells'
@@ -72,7 +73,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
   const intro = useRef<HTMLDivElement>(null)
   const invitation = useRef<HTMLAnchorElement>(null)
   const [offerInvitation] = useState(
-    () => window.scrollY < openingScrollThreshold && ['', '#forest'].includes(location.hash),
+    () => window.scrollY < openingScrollThreshold && (!initialChapter || initialChapter === 'forest'),
   )
   const [current, setCurrent] = useState(0)
   const [isPhone, setIsPhone] = useState(() => matchMedia(phoneLayout).matches)
@@ -80,7 +81,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  const [destination] = useState(() => Math.max(0, stops.indexOf(location.hash.slice(1) as typeof stops[number])))
+  const destination = initialChapter ? stops.indexOf(initialChapter) : 0
   const opening = useOpening(stage, destination, current, reduced, fallback)
   const skipOpening = opening.phase === 'loading' && !destination ? opening.skip : undefined
 
@@ -224,8 +225,8 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       if (!positionedEntry.current) {
         positionedEntry.current = true
         // The entry module can arrive after native hash/scroll restoration.
-        if (destination && !currentY) {
-          window.scrollTo({ top: roadTop + next.windows[destination].anchor, behavior: 'instant' })
+        if (initialChapter && !currentY) {
+          window.scrollTo({ top: roadTop + next.windows[destination].anchor + initialOffset, behavior: 'instant' })
         }
       }
       if (previousTimeline && previousPosition && !shell.querySelector('.geo-grip[data-dragging]')) {
@@ -350,7 +351,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
   const PersonalGeography = geography.Component
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
-      <a className="skip" href="#lake">
+      <a className="skip" href="/" data-chapter="lake">
         Skip to about me
       </a>
       {stops.map((id) => (
@@ -397,16 +398,16 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           <header>
             <a
               className="signature"
-              href="#forest"
+              href="/" data-chapter="forest"
               aria-label="Miguel Duarte, introduction"
             >
               m<span>/</span>d<span>.</span>
             </a>
             <nav aria-label="Portfolio">
-              <a href="#lake">About</a>
-              <a href="#fells">Experience</a>
-              <a href="#mapsculpt">Projects</a>
-              <a href="#contact">Contact</a>
+              <a href="/" data-chapter="lake">About</a>
+              <a href="/" data-chapter="fells">Experience</a>
+              <a href="/" data-chapter="mapsculpt">Projects</a>
+              <a href="/" data-chapter="contact">Contact</a>
               <CvLink className="cv" />
             </nav>
           </header>
@@ -414,7 +415,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
             {stops.map((id, i) => (
               <a
                 key={id}
-                href={'#' + id}
+                href="/" data-chapter={id}
                 aria-label={names[i]}
                 aria-current={current === i ? 'step' : undefined}
               >
@@ -425,7 +426,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
           </nav>
           <footer>
             {offerInvitation && (
-              <a className="micro opening-invitation" href="#lake" ref={invitation}>
+              <a className="micro opening-invitation" href="/" data-chapter="lake" ref={invitation}>
                 Scroll to explore
               </a>
             )}
@@ -435,7 +436,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
               </span>
               <strong>{names[current]}</strong>
               {isPhone && current === 0 && <OpeningArtworkCredits />}
-              {current === stops.length - 1 && <a className="contact-return" href="#forest">Return to the beginning</a>}
+              {current === stops.length - 1 && <a className="contact-return" href="/" data-chapter="forest">Return to the beginning</a>}
             </div>
           </footer>
         </div>

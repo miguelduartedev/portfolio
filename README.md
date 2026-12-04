@@ -26,7 +26,7 @@ Lint runs the project's strict TypeScript check. Smoke tests start a local serve
 
 ## Production
 
-Vercel builds the repository root with `npm run build` and serves only `dist/`. The Git production branch is `master`. Production emits an indexable homepage, absolute sharing URLs, robots file and sitemap. Branch previews use the same root paths and emit a noindex page. The old consolidated entry redirects to the root and previous portfolio bookmarks resolve to their corresponding chapters.
+Vercel builds the repository root with `npm run build` and serves only `dist/`. The Git production branch is `master`. Production emits an indexable homepage, absolute sharing URLs, robots file and sitemap. Branch previews use the same root paths and emit a noindex page. The old consolidated entry redirects to the root and previous portfolio bookmarks resolve to their corresponding chapters. The interactive portfolio keeps chapter destinations in browser history. Sharing the address opens Chapter 01 in a fresh tab. With JavaScript disabled, chapter links use native HTML fragments.
 
 After reviewing the release preview, squash-merge the release PR into `master`. Vercel's Git integration builds and assigns the production domain. Check the homepage, an inner chapter such as `/#mapsculpt`, `/#contact`, the CV, the favicon, `/social/portfolio-cover.jpg`, `/robots.txt` and `/sitemap.xml`. Confirm the production robots meta permits indexing.
 

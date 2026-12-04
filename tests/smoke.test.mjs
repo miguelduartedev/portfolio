@@ -14,13 +14,14 @@ after(() => server?.close())
 
 async function settled(page, id) {
   await page.waitForFunction(id =>
-    document.querySelector('.route [aria-current]')?.hash === '#' + id &&
+    document.querySelector('.route [aria-current]')?.dataset.chapter === id &&
     !document.querySelector('.road')?.dataset.navigatingTo, id)
 }
 
 async function go(page, id) {
-  await page.locator('.route a[href="#' + id + '"]').press('Enter')
+  await page.locator('.route a[data-chapter="' + id + '"]').press('Enter')
   await settled(page, id)
+  assert.equal(page.url(), url)
   await page.waitForFunction(() => document.activeElement?.matches('.chapter-scene:not([inert]) :is(h1,h2)'))
 }
 
@@ -38,7 +39,14 @@ for (const engine of [chromium, webkit]) {
       const cv = page.locator('header .cv')
       assert.equal(await cv.getAttribute('target'), '_blank')
       assert.equal(await cv.getAttribute('href'), 'https://flowcv.com/resume/ufj2gfikvl')
-      await page.locator('header a[href="#contact"]').press('Enter')
+      for (const id of ['lake', 'fells', 'mapsculpt']) {
+        const link = page.locator('header a[data-chapter="' + id + '"]')
+        assert.equal(await link.getAttribute('href'), '/')
+        await link.click()
+        await settled(page, id)
+        assert.equal(page.url(), url)
+      }
+      await page.locator('header a[data-chapter="contact"]').press('Enter')
       await page.keyboard.press('Tab')
       const next = await page.evaluate(() => document.activeElement.href)
       await settled(page, 'contact')
@@ -97,6 +105,18 @@ for (const engine of [chromium, webkit]) {
       await page.locator('.fjord-product').press('End')
       await settled(page, 'contact')
       await page.waitForSelector('#contact-title:focus')
+      const length = await page.evaluate(() => history.length)
+      await page.evaluate(() => scrollTo(0, document.getElementById('portugal').offsetTop + 40))
+      await settled(page, 'portugal')
+      assert.equal(page.url(), url)
+      assert.equal(await page.evaluate(() => history.length), length)
+      await page.reload()
+      await settled(page, 'portugal')
+      const relativeY = await page.evaluate(() => scrollY - document.getElementById('portugal').offsetTop)
+      assert.ok(Math.abs(relativeY - 40) <= 2, 'restored offset: ' + relativeY)
+      await page.goto(url + '#projects')
+      await settled(page, 'mapsculpt')
+      assert.equal(page.url(), url)
       assert.deepEqual(errors, [])
     } finally { await browser.close() }
   })
@@ -111,14 +131,22 @@ for (const engine of [chromium, webkit]) {
         await settled(page, id)
         await page.waitForFunction(() => document.activeElement?.matches('.chapter-scene:not([inert]) :is(h1,h2)'))
       }
+      assert.equal(page.url(), url)
       await page.reload()
       await settled(page, 'contact')
+      assert.equal(page.url(), url)
+      const shared = await browser.newPage()
+      await shared.goto(page.url())
+      await settled(shared, 'forest')
+      await shared.close()
       await page.waitForSelector('.stage[data-still="true"]')
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
       const staticPage = await browser.newPage({ javaScriptEnabled:false })
       await staticPage.goto(url + '#contact')
       assert.equal(await staticPage.locator('main > section').count(), 11)
       await staticPage.getByRole('link', {name:'Get in touch'}).waitFor()
+      await staticPage.locator('#forest nav a[href="#lake"]').click()
+      assert.equal(staticPage.url(), url + '#lake')
     } finally { await browser.close() }
   })
 }
