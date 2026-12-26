@@ -71,6 +71,18 @@ TRACKS = (
 )
 
 
+# Each shot gets its own silence-padded slot in the finale cue bank. The two
+# chime registers come from a single recorded strike and never play together.
+DETAILS = (
+    ("chime-percussionfiend", 0.08, 0.20, 4.6, RATE,
+     "highpass=f=390,lowpass=f=4300,treble=f=2400:g=-3.6", 0.93, 1.0, -13.5, 0.17, 0.75),
+    ("chime-percussionfiend", 0.08, 5.0, 5.1, round(RATE * 2 ** (-3 / 12)),
+     "highpass=f=330,lowpass=f=3650,treble=f=2200:g=-3.6", 1.0, 0.91, -13.5, 0.20, 0.80),
+    ("owl-grand-duc", 43.85, 10.3, 2.4, RATE,
+     "highpass=f=140,lowpass=f=1850,treble=f=1050:g=-2.2", 0.85, 1.0, -12.0, 0.18, 0.56),
+)
+
+
 def run(ffmpeg, *arguments, data=None, quiet=True):
     verbosity = ["-loglevel", "error"] if quiet else []
     return subprocess.run(
@@ -123,11 +135,41 @@ def prepare(track, sources, output, ffmpeg):
           f"{peak:5.1f} dBFS peak  {boundary:.6f} loop boundary step")
 
 
+def prepare_details(sources, output, ffmpeg):
+    bank = np.zeros((round(12.9 * RATE), 2), dtype=np.float32)
+    for name, start, slot, seconds, rate, eq, left, right, peak, fade_in, fade_out in DETAILS:
+        pcm = run(
+            ffmpeg, "-ss", str(start), "-i", str(sources / (name + ".mp3")),
+            "-t", str(seconds), "-af", f"aresample={RATE},asetrate={rate},{eq}",
+            "-ar", str(RATE), "-ac", "2", "-f", "f32le", "-",
+        ).stdout
+        length = round(seconds * RATE)
+        samples = np.frombuffer(pcm, np.float32).reshape(-1, 2)[:length].copy()
+        if len(samples) < length:
+            raise ValueError(f"{name} is shorter than its documented cue")
+        level = np.max(np.abs(samples))
+        if not level:
+            raise ValueError(f"{name} is silent")
+        samples *= 10 ** (peak / 20) / level
+        samples *= np.array([left, right], dtype=np.float32)
+        attack, tail = round(fade_in * RATE), round(fade_out * RATE)
+        samples[:attack] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, attack)))[:, None]
+        samples[-tail:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, tail)))[:, None]
+        first = round(slot * RATE)
+        bank[first:first + length] = samples
+
+    destination = output / "winter-details.m4a"
+    run(ffmpeg, "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", "-",
+        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+        str(destination), data=bank.tobytes())
+    print(f"winter-details {destination.stat().st_size:7} bytes  {len(bank)/RATE:.1f} s")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", type=Path, help="directory with the documented input MP3s")
     parser.add_argument("--ffmpeg", default="ffmpeg")
-    parser.add_argument("--track", choices=[track[1] for track in TRACKS])
+    parser.add_argument("--track", choices=[*(track[1] for track in TRACKS), "winter-details"])
     parser.add_argument("--output", type=Path,
                         default=Path(__file__).resolve().parents[1] / "public" / "audio")
     args = parser.parse_args()
@@ -135,6 +177,8 @@ def main():
     for track in TRACKS:
         if args.track is None or track[1] == args.track:
             prepare(track, args.sources, args.output, args.ffmpeg)
+    if args.track in (None, "winter-details"):
+        prepare_details(args.sources, args.output, args.ffmpeg)
 
 
 if __name__ == "__main__":

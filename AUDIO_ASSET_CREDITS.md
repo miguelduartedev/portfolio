@@ -1,6 +1,6 @@
 # Northbound audio provenance
 
-All eight runtime recordings are field recordings with an explicit [CC0 1.0 Universal dedication](https://creativecommons.org/publicdomain/zero/1.0/) on the original listing. The recordings contain environmental material. There is no underlying musical work in these assets and the mix contains no music. The source credit stays in this register.
+The eight environmental beds and two source recordings for the finale details have an explicit [CC0 1.0 Universal dedication](https://creativecommons.org/publicdomain/zero/1.0/) on the original listing. The finale contains individual owl calls and isolated acoustic chime strikes. There is no underlying musical work in these assets. The source credit stays in this register.
 
 The inputs are the public high-quality MP3 previews referenced by the original listings. Freesound documents [preview downloads](https://freesound.org/docs/api/overview.html#downloading-sounds) separately from its sign-in-only master files. Northbound serves the edited files locally.
 
@@ -30,11 +30,22 @@ The inputs are the public high-quality MP3 previews referenced by the original l
 
 Edits preserve both channels and use gradual ramps around local cuts. The woodland source has a narrow stereo image. The lake retains the texture of water moving around a dock. The fells recording comes from a Swedish hill. No compression or artificial reverb is used.
 
-Each export uses a raised-cosine equal-power overlap. The runtime loop runs from sample 16,384 to that sample plus the listed duration × 44,100, with cyclic padding on both sides. Seam rotations chosen to reduce decoded wrap discontinuities are 1,024 samples for the lake, 256 for Lisbon, 512 for Repovesi and 3,072 each for Skarsvåg, Bornholm and Quaqtaq. The installed files total **5,383,181 bytes**.
+Each export uses a raised-cosine equal-power overlap. The runtime loop runs from sample 16,384 to that sample plus the listed duration × 44,100, with cyclic padding on both sides. Seam rotations chosen to reduce decoded wrap discontinuities are 1,024 samples for the lake, 256 for Lisbon, 512 for Repovesi and 3,072 each for Skarsvåg, Bornholm and Quaqtaq. The environmental files total **5,383,181 bytes**. The finale cue bank adds **149,822 bytes**, for **5,533,003 bytes** installed.
+
+## Finale cue bank
+
+| Source and rights evidence | Original format | Used excerpt and processing |
+|---|---|---|
+| [Hibou Grand Duc by barkenov](https://freesound.org/people/barkenov/sounds/471507/), Eurasian eagle-owl recorded in a garden in southern France. Listing marks it CC0. | WAV, 44.1 kHz, 24-bit stereo, 2:21.693 | One low hoot from 43.85–46.25 s. A 140 Hz high-pass, 1.85 kHz low-pass, a −2.2 dB shelf at 1.05 kHz and a slight right bias soften its presence. The original decay is tapered into the landscape. |
+| [1.wav by PercussionFiend](https://freesound.org/people/PercussionFiend/sounds/66217/), a wind chime struck gently with a triangle beater. Recording location is unspecified. Listing marks it CC0. | WAV, 44.1 kHz, 16-bit mono, 5.938 s | One strike from 0.08 s. The alternate version plays the same strike a minor third lower. A high-pass, low-pass and gentle high shelf soften each register, with a tapered attack, natural ring and slight opposing stereo bias. |
+
+`winter-details.m4a` is a 12.9-second, 44.1 kHz stereo AAC-LC cue bank. The upper and lower chimes occupy 0.20–4.80 s and 5.00–10.10 s respectively, and the owl occupies 10.30–12.70 s. Each plays once from its slot. The chime registers alternate on separate visits through the cue sequence. The detail bank is only prepared after the winter bed is available and the visitor reaches the finale.
+
+The unchanged Quaqtaq export is played at a finale gain of 0.42, up from 0.18. Coastal levels and fade timing are preserved. The first chime starts 1.8–2.65 seconds after the finale settles. The owl follows 7.4–10.2 seconds later. Further calls and chimes alternate with 30–53 second gaps. Leaving fades a playing cue and clears its timer. Muting or hiding the tab suspends cue scheduling. A resumed visit starts with a fresh 7.5–14 second delay.
 
 ## Reproduce the exports
 
-The first Phase I mix is preserved at `8bbc30b`. The approved Phase I mix and its three exports are preserved at `21ffd2d`. The approved Phase II mix and controls are preserved at `97bafac`. The approved Phase III mix is preserved at `be1e9ea`. [The preparation script](scripts/prepare-audio.py) rebuilds the refined files with Python, NumPy and FFmpeg 7.1. Supply these publicly available CC0 preview inputs under the names shown.
+The first Phase I mix is preserved at `8bbc30b`. The approved Phase I mix and its three exports are preserved at `21ffd2d`. The approved Phase II mix and controls are preserved at `97bafac`. The approved Phase III mix is preserved at `be1e9ea`. The original environment-only finale is preserved at `19a8d9c`. [The preparation script](scripts/prepare-audio.py) rebuilds the refined files with Python, NumPy and FFmpeg 7.1. Supply these publicly available CC0 preview inputs under the names shown.
 
 | Local input name | Preview | SHA-256 |
 |---|---|---|
@@ -46,6 +57,8 @@ The first Phase I mix is preserved at `8bbc30b`. The approved Phase I mix and it
 | `woods-nationalpark-selection.mp3` | [Freesound HQ preview](https://cdn.freesound.org/previews/857/857824_355235-hq.mp3), bytes 0–2,399,999 | `e67e1f63e5b078adb22dfd1c90518e14561681edc70626c50ef71ea1757210ff` |
 | `coast-denmark.mp3` | [Freesound HQ preview](https://cdn.freesound.org/previews/614/614400_11944544-hq.mp3) | `33ffc9673ab0c6f37a92a402b65f874bc9b8565cb196e9bed723fe17f54b70e5` |
 | `winter-quaqtaq.mp3` | [Freesound HQ preview](https://cdn.freesound.org/previews/450/450142_612689-hq.mp3), bytes 0–2,799,999 | `77353378df597959b552717585847eeadb77ed0fed81bc47a88a998bfe17b00c` |
+| `owl-grand-duc.mp3` | [Freesound HQ preview](https://cdn.freesound.org/previews/471/471507_2414299-hq.mp3), bytes 0–2,199,999 | `c371829c4ec4a4d0e1db6ff568dba8944cc2a846637bf403aa3d6f9d14b59924` |
+| `chime-percussionfiend.mp3` | [Freesound HQ preview](https://cdn.freesound.org/previews/66/66217_906455-hq.mp3) | `7f7e35af7ae14483c68c015acff8e530324f9a83d09f3b883ba6781f304296ef` |
 
 For each ranged preview request the listed inclusive range with `curl --range 0-LAST_BYTE`, then confirm the hash before preparing the loop.
 
@@ -53,7 +66,7 @@ For each ranged preview request the listed inclusive range with `curl --range 0-
 python3 scripts/prepare-audio.py /path/to/cc0-inputs --output /path/to/rendered-loops
 ```
 
-Pass `--track` with an export name such as `clearing` to rebuild one file.
+Pass `--track` with an export name such as `clearing` or `winter-details` to rebuild one file.
 
 ## Alternatives and future chapters
 
@@ -63,6 +76,7 @@ Pass `--track` with an export name such as `clearing` to rebuild one file.
 - The globe uses the tail of the approved fells recording. Helsinki reuses the woodland and freshwater files at lower individual gains.
 - [Fjord waves by helenespring](https://freesound.org/people/helenespring/sounds/730250/) is an explicitly CC0, 24-second phone recording of the Trondheim shoreline. Its strong, closely spaced wave peaks favoured the longer, calmer Skarsvåg excerpt.
 - [Helsinki ferry deck by soundandmelodies](https://freesound.org/people/soundandmelodies/sounds/776089/) is explicitly CC0. Its persistent low-frequency energy favoured a shoreline source. The [Tallinn waves listing](https://freesound.org/people/soundandmelodies/sounds/776133/) is also CC0. Bornholm had more distinct wave motion in the measured excerpts.
+- The [Tengmalm’s owl in the Yle archive](https://freesound.org/people/YleArkisto/sounds/338716/) requires CC BY 4.0. The [Tawny Owl from Molkom](https://freesound.org/people/Marcuspepsi/sounds/450214/) is CC0 and was recorded in Sweden. Its higher calls favoured the lower Eurasian eagle-owl hoot for this mix.
 - The fjord’s original field bed includes open air alongside water. Repovesi uses the existing natural bird detail sparingly, with no separate species call. After the coast recedes, the winter air begins below the tail of the waves and settles at a steady gain. The mix keeps this bed running while the reader remains on Chapter 11.
 - The Swedish hilltop source has distinctive call-like harmonics in the calm section examined. The [Slovak winter forest](https://freesound.org/people/bajko/sounds/378048/) has a much lower recorded level, and the [Altenthann winter night](https://freesound.org/people/TSP-Talk/sounds/845502/) documents an indoor vantage and distant traffic. The chosen Quaqtaq excerpt has a steadier texture and fewer foreground events in its measured spectrum.
 

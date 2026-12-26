@@ -1,4 +1,5 @@
-import { activePassage, beds, loopStart, passageGain, soundMix } from './soundscape'
+import { createFinaleCues, finaleWindow } from './finale-cues'
+import { activePassage, beds, loopStart, passageGain, soundMix, winterAirFile } from './soundscape'
 
 type Voice = {
   gain: GainNode
@@ -30,6 +31,8 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
     gain.connect(buses[bed.bus])
     return { gain, target: 0, failed: false }
   })
+  const winter = voices[beds.findIndex(bed => bed.file === winterAirFile)]
+  let finale: ReturnType<typeof createFinaleCues> | undefined
   let progress = 0
   let active = false
   let decoding = false
@@ -129,12 +132,17 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
       void load(next)
     }
     reportPlayback(gains)
+    if (progress >= finaleWindow.enter && winter.source) {
+      finale ??= createFinaleCues(context, buses.transition)
+      finale.play()
+    }
   }
 
   return {
     position(value: number) {
       if (value === progress) return
       progress = value
+      if (value < finaleWindow.leave) finale?.leave()
       if (active) reconcile()
     },
     play() {
@@ -145,6 +153,7 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
     pause() {
       active = false
       fadedIn = false
+      finale?.pause()
       const now = context.currentTime
       master.gain.cancelScheduledValues(now)
       master.gain.setTargetAtTime(0, now, soundMix.muteSeconds)
@@ -160,6 +169,7 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
     },
     dispose() {
       active = false
+      finale?.dispose()
       voices.forEach(release)
       master.disconnect()
     },

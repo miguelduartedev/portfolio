@@ -44,6 +44,8 @@ function finnishArrival(chapter: number) {
   return 0.18 * ease(0.82, 1, routeReveal(chapter)) + 0.82 * ease(5.11, 5.94, chapter)
 }
 
+export const winterAirFile = '/audio/winter-air.m4a'
+
 export const beds: readonly Bed[] = [
   {
     file: '/audio/woodland.m4a', bus: 'environment', seconds: 48,
@@ -102,10 +104,10 @@ export const beds: readonly Bed[] = [
     ],
   },
   {
-    file: '/audio/winter-air.m4a', bus: 'environment', seconds: 46,
+    file: winterAirFile, bus: 'environment', seconds: 46,
     passages: [
       {
-        level: 0.18, resident: [9.70, 10],
+        level: 0.42, resident: [9.70, 10],
         // Let the coastal wash subside before the quiet air becomes audible.
         enter: { range: [9.78, 10], headroomDb: 0 },
       },

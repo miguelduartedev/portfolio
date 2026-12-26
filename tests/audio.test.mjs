@@ -75,7 +75,7 @@ for (const engine of [chromium, webkit]) {
       await page.addInitScript(() => localStorage.setItem('northbound.sound', 'off'))
 
       for (const [chapter, files] of [
-        ['contact', ['/audio/winter-air.m4a']],
+        ['contact', ['/audio/winter-air.m4a', '/audio/winter-details.m4a']],
         ['portugal', ['/audio/lisbon.m4a']],
         ['finland', ['/audio/freshwater.m4a', '/audio/woodland.m4a']],
         ['mapsculpt', ['/audio/fjord.m4a']],
@@ -127,6 +127,39 @@ test('chromium · permitted autoplay starts on first and returning visits', asyn
     await page.reload()
     await page.waitForFunction(() => document.querySelector('.journey-sound-status')?.textContent === 'Sound on')
     assert.ok(requests.every(path => path === '/audio/woodland.m4a'))
+  } finally {
+    await browser.close()
+  }
+})
+
+test('chromium · finale details wait for arrival and stop on mute', async () => {
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' })
+    await page.addInitScript(() => {
+      localStorage.setItem('northbound.sound', 'off')
+      const start = AudioBufferSourceNode.prototype.start
+      window.finaleTest = { cues: [], audible: new Set() }
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        if (!this.loop) {
+          window.finaleTest.cues.push(args[1])
+          window.finaleTest.audible.add(this)
+          this.addEventListener('ended', () => window.finaleTest.audible.delete(this), { once: true })
+        }
+        return start.apply(this, args)
+      }
+    })
+    await page.goto(url + '#contact')
+    const button = page.getByRole('button', { name: 'Unmute sound' })
+    await button.waitFor()
+    assert.deepEqual(await page.evaluate(() => performance.getEntriesByName(location.origin + '/audio/winter-details.m4a')), [])
+    await button.press('Enter')
+    await page.waitForFunction(() => window.finaleTest.cues.length === 1)
+    assert.deepEqual(await page.evaluate(() => window.finaleTest.cues), [0.20])
+    await page.getByRole('button', { name: 'Mute sound' }).press('Enter')
+    await page.waitForFunction(() => window.finaleTest.audible.size === 0)
+    await page.getByRole('button', { name: 'Unmute sound' }).waitFor()
+    assert.deepEqual(await page.evaluate(() => window.finaleTest.cues), [0.20])
   } finally {
     await browser.close()
   }
