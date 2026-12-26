@@ -18,7 +18,7 @@ type Passage = {
   level: number
   resident: Range
   enter?: Blend
-  exit: Blend
+  exit?: Blend
 }
 
 // The AAC exports carry 16,384 samples of cyclic audio on either side of
@@ -101,6 +101,16 @@ export const beds: readonly Bed[] = [
       },
     ],
   },
+  {
+    file: '/audio/winter-air.m4a', bus: 'environment', seconds: 46,
+    passages: [
+      {
+        level: 0.18, resident: [9.70, 10],
+        // Let the coastal wash subside before the quiet air becomes audible.
+        enter: { range: [9.78, 10], headroomDb: 0 },
+      },
+    ],
+  },
 ]
 
 export function activePassage(bed: Bed, progress: number) {
@@ -118,5 +128,6 @@ function blendGain(progress: number, blend: Blend, entering: boolean) {
 export function passageGain(passage: Passage | undefined, progress: number) {
   if (!passage) return 0
   const incoming = passage.enter ? blendGain(progress, passage.enter, true) : 1
-  return passage.level * incoming * blendGain(progress, passage.exit, false)
+  const outgoing = passage.exit ? blendGain(progress, passage.exit, false) : 1
+  return passage.level * incoming * outgoing
 }
