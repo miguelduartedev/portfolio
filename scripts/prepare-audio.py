@@ -1,0 +1,105 @@
+"""Rebuild the three Northbound loops from the CC0 inputs in AUDIO_ASSET_CREDITS.md."""
+
+import argparse
+from pathlib import Path
+import subprocess
+
+import numpy as np
+
+
+RATE = 44_100
+PADDING = 16_384
+
+# Source name, output name, source start, loop length, overlap, EQ, LUFS target,
+# seam rotation in samples, and events (source seconds, half-width, gain in dB).
+TRACKS = (
+    (
+        "forest", "woodland", 39, 48, 3.8,
+        "highpass=f=90,lowpass=f=9400,equalizer=f=3200:t=o:w=1.6:g=-1.9,treble=f=5500:g=-1.5",
+        -25.8, 0,
+        ((44.65, 0.32, -2.0), (59.65, 0.4, -2.2), (62.95, 0.52, -4.5),
+         (69.85, 0.42, -2.2), (75.55, 0.38, -2.5), (83.85, 0.55, -4.0),
+         (88.95, 0.38, -2.0), (90.65, 0.40, -3.2)),
+    ),
+    (
+        "lake-norway", "freshwater", 12, 44, 3.8,
+        "highpass=f=105,lowpass=f=7800,treble=f=3800:g=-2.0",
+        -27.7, 1024,
+        ((25.75, 0.49, -2.4), (31.65, 0.43, -1.7), (43.65, 0.68, -3.7),
+         (46.75, 0.36, -1.3)),
+    ),
+    (
+        "wind", "fells-wind", 13, 39, 4.2,
+        "highpass=f=135,lowpass=f=6200,equalizer=f=300:t=o:w=1.3:g=-1.5,treble=f=3500:g=-1.3",
+        -25.8, 0,
+        ((22.03, 1.12, -3.8), (23.55, 0.56, -2.0), (34.65, 0.62, -1.5)),
+    ),
+)
+
+
+def run(ffmpeg, *arguments, data=None, quiet=True):
+    verbosity = ["-loglevel", "error"] if quiet else []
+    return subprocess.run(
+        [ffmpeg, "-hide_banner", *verbosity, *arguments],
+        input=data, capture_output=True, check=True,
+    )
+
+
+def prepare(track, sources, output, ffmpeg):
+    source, name, start, duration, overlap, eq, target, rotation, events = track
+    length, blend = round(duration * RATE), round(overlap * RATE)
+    raw = run(
+        ffmpeg, "-ss", str(start), "-i", str(sources / (source + ".mp3")),
+        "-t", str(duration + overlap), "-af", eq, "-ar", str(RATE), "-ac", "2",
+        "-f", "f32le", "-",
+    ).stdout
+    samples = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+    if len(samples) < length + blend:
+        raise ValueError(f"{source} is shorter than the documented excerpt")
+
+    for center, width, gain_db in events:
+        first = max(0, round((center - width - start) * RATE))
+        end = min(len(samples), round((center + width - start) * RATE))
+        seconds = start + np.arange(first, end) / RATE
+        distance = np.clip(np.abs(seconds - center) / width, 0, 1)
+        attenuation = 10 ** (gain_db * (1 + np.cos(np.pi * distance)) / 40)
+        samples[first:end] *= attenuation[:, None]
+
+    fade = (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, blend)))[:, None]
+    seam = samples[length:length + blend] * np.sqrt(1 - fade) + samples[:blend] * np.sqrt(fade)
+    loop = np.concatenate((samples[blend:length], seam)).astype(np.float32)
+    loop = np.roll(loop, rotation, axis=0)
+    pcm = ("-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", "-")
+    meter = run(ffmpeg, *pcm, "-af", "ebur128", "-f", "null", "-",
+                data=loop.tobytes(), quiet=False).stderr.decode()
+    loudness = float(meter.rsplit("Integrated loudness:", 1)[1].split("I:", 1)[1].split()[0])
+    # Match the artistic bed levels in LUFS. The peak ceiling is a headroom check.
+    gain = min(target - loudness, -5 - 20 * np.log10(np.max(np.abs(loop))))
+    padded = np.concatenate((loop[-PADDING:], loop, loop[:PADDING]))
+    padded *= 10 ** (gain / 20)
+    destination = output / (name + ".m4a")
+    run(ffmpeg, "-y", *pcm, "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart",
+        str(destination), data=padded.tobytes())
+
+    decoded = np.frombuffer(run(ffmpeg, "-i", str(destination), "-f", "f32le", "-").stdout,
+                            np.float32).reshape(-1, 2)
+    boundary = np.max(np.abs(decoded[PADDING] - decoded[PADDING + length - 1]))
+    peak = 20 * np.log10(np.max(np.abs(decoded)))
+    print(f"{name:12} {destination.stat().st_size:7} bytes  {loudness + gain:5.1f} LUFS  "
+          f"{peak:5.1f} dBFS peak  {boundary:.6f} loop boundary step")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sources", type=Path, help="directory with the three documented input MP3s")
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--output", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "public" / "audio")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    for track in TRACKS:
+        prepare(track, args.sources, args.output, args.ffmpeg)
+
+
+if __name__ == "__main__":
+    main()
