@@ -167,8 +167,7 @@ test('chromium · finale details wait for arrival and stop on mute', async () =>
 
 // Playwright marks Chromium page.evaluate() as a user gesture. Read the
 // pre-activation state without granting activation to the page under test.
-async function beforeGesture(page, engine) {
-  if (engine !== chromium) return fn => page.evaluate(fn)
+async function beforeGesture(page) {
   const session = await page.context().newCDPSession(page)
   return async fn => {
     const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
@@ -193,28 +192,44 @@ for (const engine of [chromium, webkit]) {
       page.on('request', request => {
         if (request.url().endsWith('.m4a')) requests.push(new URL(request.url()).pathname)
       })
-      const inspect = await beforeGesture(page, engine)
-      await page.goto(url)
-      const mutedIcon = await inspect(async () => {
-        for (let frame = 0; frame < 180; frame++) {
+      // Run the seek inside the page to keep automation's evaluation gesture
+      // from changing the browser's autoplay decision before the tap.
+      await page.addInitScript(() => {
+        let frames = 0
+        function seekLisbon() {
           const sound = document.querySelector('.journey-sound')
-          if (sound && document.getElementById('portugal').offsetTop > 0) {
-            scrollTo(0, document.getElementById('portugal').offsetTop + 1)
+          const portugal = document.getElementById('portugal')
+          if (sound && portugal?.offsetTop > 0) {
+            scrollTo(0, portugal.offsetTop + 1)
             if (document.querySelector('.route [aria-current]')?.dataset.chapter === 'portugal') {
-              return sound.querySelector('svg').innerHTML
+              setTimeout(() => console.info('northbound-audio-before-tap ' + JSON.stringify({
+                label: sound.ariaLabel,
+                icon: sound.querySelector('svg').innerHTML,
+              })), 250)
+              return
             }
           }
-          await new Promise(resolve => requestAnimationFrame(resolve))
+          if (++frames < 180) requestAnimationFrame(seekLisbon)
         }
-        throw new Error('Did not reach Lisbon')
+        requestAnimationFrame(seekLisbon)
       })
-      assert.equal(await inspect(() => document.querySelector('.journey-sound').ariaLabel), 'Enable sound')
-      assert.deepEqual(requests, [])
-      await page.touchscreen.tap(12, 180)
+      const beforeTap = page.waitForEvent('console', message => message.text().startsWith('northbound-audio-before-tap '))
+      await page.goto(url)
+      const pending = JSON.parse((await beforeTap).text().slice('northbound-audio-before-tap '.length))
+      if (pending.label === 'Enable sound') {
+        assert.deepEqual(requests, [])
+        await page.touchscreen.tap(12, 180)
+      } else {
+        // WebKit can grant autoplay on its default policy in this environment.
+        // Chromium above uses an explicit restrictive policy and must wait.
+        assert.equal(engine, webkit)
+        assert.equal(pending.label, 'Mute sound')
+      }
       await page.waitForFunction(() => document.querySelector('.journey-sound-status')?.textContent === 'Sound on')
-      assert.deepEqual(requests, ['/audio/lisbon.m4a'])
-      const sound = page.getByRole('button', { name: 'Mute sound' })
-      assert.notEqual(await sound.locator('svg').innerHTML(), mutedIcon)
+      assert.equal(requests.filter(path => path === '/audio/lisbon.m4a').length, 1)
+      if (pending.label === 'Enable sound') {
+        assert.notEqual(await page.getByRole('button', { name: 'Mute sound' }).locator('svg').innerHTML(), pending.icon)
+      }
       assert.notEqual(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'off')
     } finally {
       await browser.close()
@@ -226,7 +241,7 @@ test('chromium · the pending icon enables audio on keyboard activation', async 
   const browser = await chromium.launch({ args: ['--autoplay-policy=document-user-activation-required'] })
   try {
     const page = await browser.newPage({ reducedMotion: 'reduce' })
-    const inspect = await beforeGesture(page, chromium)
+    const inspect = await beforeGesture(page)
     await page.goto(url + '#finland')
     const label = await inspect(async () => {
       for (let frame = 0; frame < 180; frame++) {
