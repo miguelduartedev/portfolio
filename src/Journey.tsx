@@ -6,6 +6,7 @@ import './crossing.css'
 import AboutChapter from './AboutChapter'
 import { AttributionHost, ChapterScene, OpeningArtworkCredits } from './ArtworkAttribution'
 import { connectChapterNavigation } from './chapter-navigation'
+import { SoundControl, useJourneySound } from './audio/SoundControl'
 import { createTimeline, locate, offsetAt, stops, type Timeline } from './chapter-timeline'
 import { camera } from './geo/projection'
 import { Forest, Lake, Plane } from './Landscape'
@@ -83,6 +84,8 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
   )
   const destination = initialChapter ? stops.indexOf(initialChapter) : 0
   const opening = useOpening(stage, destination, current, reduced, fallback)
+  const soundReady = Boolean(destination) || opening.phase !== 'loading'
+  const { status, action, progress, mixer } = useJourneySound(soundReady)
   const skipOpening = opening.phase === 'loading' && !destination ? opening.skip : undefined
 
   useLayoutEffect(() => {
@@ -267,6 +270,8 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       }
       if (p !== previousProgress) {
         previousProgress = p
+        progress.current = p
+        mixer.current?.position(p)
         shell.dataset.geography = String(shown > 2)
         shell.style.setProperty('--depart', String(ease((shown - 2) / 0.56)))
         shell.style.setProperty('--chapter-position', String(p))
@@ -347,7 +352,7 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', request)
     }
-  }, [destination, reduced])
+  }, [destination, reduced, progress, mixer])
   const PersonalGeography = geography.Component
   return (
     <main className="road" ref={track} onFocusCapture={skipOpening}>
@@ -408,6 +413,13 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
               <a href="/" data-chapter="fells">Experience</a>
               <a href="/" data-chapter="mapsculpt">Projects</a>
               <a href="/" data-chapter="contact">Contact</a>
+              {soundReady && (
+                <SoundControl
+                  opening={current === 0}
+                  status={status}
+                  onPress={() => action.current?.()}
+                />
+              )}
               <CvLink className="cv" />
             </nav>
           </header>

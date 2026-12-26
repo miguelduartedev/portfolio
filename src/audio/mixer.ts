@@ -1,0 +1,159 @@
+import { bedGain, beds, loopStart, soundMix } from './soundscape'
+
+type Voice = {
+  gain: GainNode
+  target: number
+  source?: AudioBufferSourceNode
+  request?: AbortController
+  release?: number
+  failed: boolean
+}
+
+export function createMixer(context: AudioContext, report: (state: 'on' | 'loading' | 'retry') => void) {
+  const master = context.createGain()
+  master.gain.value = 0
+  master.connect(context.destination)
+
+  const buses = {
+    environment: context.createGain(),
+    music: context.createGain(),
+    transition: context.createGain(),
+  }
+  for (const bus of Object.keys(buses) as (keyof typeof buses)[]) {
+    buses[bus].gain.value = soundMix.buses[bus]
+    buses[bus].connect(master)
+  }
+
+  const voices: Voice[] = beds.map(bed => {
+    const gain = context.createGain()
+    gain.gain.value = 0
+    gain.connect(buses[bed.bus])
+    return { gain, target: 0, failed: false }
+  })
+  let progress = 0
+  let active = false
+  let decoding = false
+  let fadedIn = false
+
+  const targetGain = (voice: Voice, gain: number) => {
+    if (gain === voice.target) return
+    voice.target = gain
+    const now = context.currentTime
+    voice.gain.gain.cancelScheduledValues(now)
+    voice.gain.gain.setTargetAtTime(gain, now, soundMix.smoothingSeconds)
+  }
+
+  function release(voice: Voice) {
+    window.clearTimeout(voice.release)
+    voice.release = undefined
+    voice.request?.abort()
+    voice.request = undefined
+    if (voice.source) {
+      voice.source.stop()
+      voice.source.disconnect()
+      voice.source = undefined
+    }
+    voice.gain.gain.cancelScheduledValues(context.currentTime)
+    voice.gain.gain.value = 0
+    voice.target = 0
+  }
+
+  function reportPlayback() {
+    const audible = beds.map(bed => bedGain(bed, progress) > 0.001)
+    const playing = voices.some((voice, i) => audible[i] && voice.source)
+    if (playing && !fadedIn) {
+      fadedIn = true
+      const now = context.currentTime
+      master.gain.cancelScheduledValues(now)
+      master.gain.setTargetAtTime(soundMix.master, now, soundMix.attackSeconds / 3)
+    }
+    if (!audible.some(Boolean) || playing) report('on')
+    else if (voices.some((voice, i) => audible[i] && !voice.failed)) report('loading')
+    else report('retry')
+  }
+
+  async function load(index: number) {
+    const voice = voices[index]
+    const request = new AbortController()
+    voice.request = request
+    decoding = true
+    try {
+      const response = await fetch(beds[index].file, { signal: request.signal })
+      if (!response.ok) throw new Error('Audio request failed')
+      const data = await response.arrayBuffer()
+      if (request.signal.aborted) return
+      const buffer = await context.decodeAudioData(data)
+      if (request.signal.aborted) return
+      const source = context.createBufferSource()
+      source.buffer = buffer
+      source.loop = true
+      source.loopStart = loopStart
+      source.loopEnd = loopStart + beds[index].seconds
+      source.connect(voice.gain)
+      voice.source = source
+      source.start(0, loopStart)
+    } catch {
+      if (!request.signal.aborted) voice.failed = true
+    } finally {
+      if (voice.request === request) voice.request = undefined
+      decoding = false
+      if (active) reconcile()
+    }
+  }
+
+  function reconcile() {
+    const gains = beds.map(bed => bedGain(bed, progress))
+    let next = -1
+    voices.forEach((voice, index) => {
+      const [start, end] = beds[index].resident
+      const wanted = progress >= start && progress <= end
+      if (wanted) {
+        window.clearTimeout(voice.release)
+        voice.release = undefined
+        if (!voice.source && !voice.failed && (next === -1 || gains[index] > gains[next])) next = index
+      } else {
+        voice.request?.abort()
+        if (voice.source && voice.release === undefined) {
+          voice.release = window.setTimeout(() => release(voice), soundMix.releaseAfterMs)
+        }
+      }
+      if (voice.source) targetGain(voice, gains[index])
+    })
+    if (!decoding && next !== -1) void load(next)
+    reportPlayback()
+  }
+
+  return {
+    position(value: number) {
+      if (value === progress) return
+      progress = value
+      if (active) reconcile()
+    },
+    play() {
+      if (active) return
+      active = true
+      reconcile()
+    },
+    pause() {
+      active = false
+      fadedIn = false
+      const now = context.currentTime
+      master.gain.cancelScheduledValues(now)
+      master.gain.setTargetAtTime(0, now, soundMix.muteSeconds)
+      for (const voice of voices) {
+        voice.request?.abort()
+        window.clearTimeout(voice.release)
+        voice.release = window.setTimeout(() => release(voice), soundMix.releaseAfterMs)
+      }
+    },
+    retry() {
+      for (const voice of voices) voice.failed = false
+      if (active) reconcile()
+    },
+    dispose() {
+      active = false
+      voices.forEach(release)
+      master.disconnect()
+    },
+  }
+}

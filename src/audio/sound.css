@@ -1,0 +1,41 @@
+.stage header nav:has(> .journey-sound) {
+  position: relative;
+}
+
+.journey-sound {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #fff7e579;
+  border-radius: 40px;
+  background: #19342c82;
+  color: #fff7e5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.journey-sound:hover,
+.journey-sound:focus-visible {
+  background: #19342c;
+}
+
+.journey-sound svg {
+  flex: none;
+}
+
+.journey-sound-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

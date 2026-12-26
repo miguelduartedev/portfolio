@@ -13,6 +13,10 @@ npm run dev
 
 Open http://127.0.0.1:4352/. To serve a production build locally, run `npm run build` then `npm run preview` and open http://127.0.0.1:4353/.
 
+## Review the Phase I soundscape locally
+
+Start the existing development server with `npm run dev` and open [the local portfolio](http://127.0.0.1:4352/). If the browser asks for activation, use **Enable sound** beside the CV button. Scroll from the woodland through the lake and fells to hear the mix follow the same timeline as the paintings. The speaker in the navigation mutes or enables sound anywhere. See [the internal audio register](AUDIO_ASSET_CREDITS.md) for recording sources and edits.
+
 ## Check the release
 
 ```sh
