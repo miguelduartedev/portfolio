@@ -1,4 +1,4 @@
-import { bedGain, beds, loopStart, soundMix } from './soundscape'
+import { activePassage, beds, loopStart, passageGain, soundMix } from './soundscape'
 
 type Voice = {
   gain: GainNode
@@ -58,8 +58,15 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
     voice.target = 0
   }
 
-  function reportPlayback() {
-    const audible = beds.map(bed => bedGain(bed, progress) > 0.001)
+  function releaseAfterFade(voice: Voice) {
+    voice.release = window.setTimeout(() => {
+      release(voice)
+      if (active) reconcile()
+    }, soundMix.releaseAfterMs)
+  }
+
+  function reportPlayback(gains: number[]) {
+    const audible = gains.map(gain => gain > 0.001)
     const playing = voices.some((voice, i) => audible[i] && voice.source)
     if (playing && !fadedIn) {
       fadedIn = true
@@ -102,25 +109,26 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
   }
 
   function reconcile() {
-    const gains = beds.map(bed => bedGain(bed, progress))
+    const passages = beds.map(bed => activePassage(bed, progress))
+    const gains = passages.map(passage => passageGain(passage, progress))
     let next = -1
     voices.forEach((voice, index) => {
-      const [start, end] = beds[index].resident
-      const wanted = progress >= start && progress <= end
-      if (wanted) {
+      if (passages[index]) {
         window.clearTimeout(voice.release)
         voice.release = undefined
         if (!voice.source && !voice.failed && (next === -1 || gains[index] > gains[next])) next = index
       } else {
         voice.request?.abort()
         if (voice.source && voice.release === undefined) {
-          voice.release = window.setTimeout(() => release(voice), soundMix.releaseAfterMs)
+          releaseAfterFade(voice)
         }
       }
       if (voice.source) targetGain(voice, gains[index])
     })
-    if (!decoding && next !== -1) void load(next)
-    reportPlayback()
+    if (!decoding && next !== -1 && voices.filter(voice => voice.source).length < soundMix.maxVoices) {
+      void load(next)
+    }
+    reportPlayback(gains)
   }
 
   return {
@@ -143,7 +151,7 @@ export function createMixer(context: AudioContext, report: (state: 'on' | 'loadi
       for (const voice of voices) {
         voice.request?.abort()
         window.clearTimeout(voice.release)
-        voice.release = window.setTimeout(() => release(voice), soundMix.releaseAfterMs)
+        releaseAfterFade(voice)
       }
     },
     retry() {

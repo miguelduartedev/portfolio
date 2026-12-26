@@ -2,6 +2,7 @@ import {
   ease,
   mix,
   project,
+  routeReveal,
   radians as degrees,
   type Camera,
 } from './projection'
@@ -63,8 +64,6 @@ function geodesic(t: number): [number, number] {
   return [Math.atan2(p[1], p[0]) / degrees, Math.asin(p[2]) / degrees]
 }
 const route = Array.from({ length: 121 }, (_, i) => geodesic(i / 120))
-
-export const routeReveal = (progress: number) => ease(4.28, 4.96, progress)
 
 export class GeographicInk {
   constructor(

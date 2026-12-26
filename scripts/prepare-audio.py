@@ -1,4 +1,4 @@
-"""Rebuild the three Northbound loops from the CC0 inputs in AUDIO_ASSET_CREDITS.md."""
+"""Rebuild the Northbound loops from the CC0 inputs in AUDIO_ASSET_CREDITS.md."""
 
 import argparse
 from pathlib import Path
@@ -33,6 +33,13 @@ TRACKS = (
         "highpass=f=135,lowpass=f=6200,equalizer=f=300:t=o:w=1.3:g=-1.5,treble=f=3500:g=-1.3",
         -25.8, 0,
         ((22.03, 1.12, -3.8), (23.55, 0.56, -2.0), (34.65, 0.62, -1.5)),
+    ),
+    (
+        "lisbon-balcony", "lisbon", 22.75, 47, 4.0,
+        "highpass=f=92,lowpass=f=6800,equalizer=f=430:t=o:w=1.5:g=-1.2,treble=f=3300:g=-2.2",
+        -26.4, 256,
+        ((36.85, 0.62, -2.6), (38.85, 0.48, -1.3), (45.45, 0.55, -1.5),
+         (47.75, 0.45, -1.2), (69.75, 0.52, -1.2)),
     ),
 )
 
@@ -91,14 +98,16 @@ def prepare(track, sources, output, ffmpeg):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sources", type=Path, help="directory with the three documented input MP3s")
+    parser.add_argument("sources", type=Path, help="directory with the documented input MP3s")
     parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--track", choices=[track[1] for track in TRACKS])
     parser.add_argument("--output", type=Path,
                         default=Path(__file__).resolve().parents[1] / "public" / "audio")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for track in TRACKS:
-        prepare(track, args.sources, args.output, args.ffmpeg)
+        if args.track is None or track[1] == args.track:
+            prepare(track, args.sources, args.output, args.ffmpeg)
 
 
 if __name__ == "__main__":
