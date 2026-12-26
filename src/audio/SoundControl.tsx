@@ -27,8 +27,7 @@ export function useJourneySound(ready: boolean) {
     let context: AudioContext | undefined
     let loadingMixer = false
     let disposed = false
-    let unlocked = false
-    let resumePending = false
+    let pendingResume: Promise<void> | undefined
     let pauseTimer: number | undefined
     const listeners = new AbortController()
 
@@ -48,19 +47,18 @@ export function useJourneySound(ready: boolean) {
         mixer.current.position(progress.current)
         sync()
       } catch {
-        if (!disposed) report('retry')
+        if (!disposed && shouldPlay.current) report('retry')
       } finally {
         loadingMixer = false
       }
     }
 
     function sync() {
-      if (!readyRef.current || document.hidden || !shouldPlay.current || !context) return
+      if (disposed || !readyRef.current || document.hidden || !shouldPlay.current || !context) return
       if (context.state !== 'running') {
         report('enable')
         return
       }
-      unlocked = true
       if (mixer.current) mixer.current.play()
       else {
         report('loading')
@@ -68,8 +66,9 @@ export function useJourneySound(ready: boolean) {
       }
     }
 
-    function resume() {
-      if (!readyRef.current || document.hidden || resumePending) return
+    function resume(fromGesture = false) {
+      if (disposed || document.hidden || !shouldPlay.current) return
+      if (!fromGesture && (!readyRef.current || pendingResume)) return
       window.clearTimeout(pauseTimer)
       try {
         if (!context) {
@@ -84,11 +83,15 @@ export function useJourneySound(ready: boolean) {
           sync()
           return
         }
-        resumePending = true
-        // Resume here so the browser can see the activation on a sound-button click.
-        void context.resume().then(sync, () => {
-          if (!disposed && shouldPlay.current) report('enable')
-        }).finally(() => { resumePending = false })
+        // A blocked autoplay promise can stay pending. A trusted gesture can
+        // retry synchronously while the browser still grants activation.
+        const attempt = context.resume()
+        pendingResume = attempt
+        void attempt.then(sync, () => {
+          if (!disposed && shouldPlay.current && pendingResume === attempt) report('enable')
+        }).finally(() => {
+          if (pendingResume === attempt) pendingResume = undefined
+        })
       } catch {
         report('unavailable')
       }
@@ -99,9 +102,23 @@ export function useJourneySound(ready: boolean) {
         window.clearTimeout(pauseTimer)
         mixer.current?.pause()
         if (context?.state === 'running') void context.suspend().catch(() => undefined)
-      } else if (shouldPlay.current && unlocked) {
+      } else {
         resume()
       }
+    }
+
+    function onInteraction(event: Event) {
+      if (!event.isTrusted || !shouldPlay.current || context?.state === 'running' ||
+        playbackStatus.current === 'unavailable') return
+      // The sound button handles its own click so it cannot activate and then
+      // immediately mute playback during the same gesture.
+      if (event.target instanceof Element && event.target.closest('.journey-sound')) return
+      if ('pointerType' in event) {
+        const activationEvent = event.pointerType === 'mouse' ? 'pointerdown' : 'pointerup'
+        if (event.type !== activationEvent) return
+      }
+      if (event instanceof KeyboardEvent && (event.repeat || event.key === 'Escape' || event.metaKey || event.ctrlKey || event.altKey)) return
+      resume(true)
     }
 
     action.current = () => {
@@ -112,10 +129,8 @@ export function useJourneySound(ready: boolean) {
         localStorage.setItem(preferenceKey, next ? 'on' : 'off')
       } catch { /* Playback is still available when storage is disabled. */ }
       if (next) {
-        // An autoplay resume can still be pending. Retry in this trusted gesture.
-        resumePending = false
         mixer.current?.retry()
-        resume()
+        resume(true)
       } else {
         mixer.current?.pause()
         pauseTimer = window.setTimeout(() => {
@@ -125,8 +140,11 @@ export function useJourneySound(ready: boolean) {
       }
     }
 
-    autoplay.current = () => { if (shouldPlay.current) resume() }
+    autoplay.current = () => resume()
     document.addEventListener('visibilitychange', onVisibility, { signal: listeners.signal })
+    for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown']) {
+      document.addEventListener(type, onInteraction, { capture: true, passive: true, signal: listeners.signal })
+    }
     return () => {
       disposed = true
       listeners.abort()
@@ -159,30 +177,29 @@ const statusText: Record<Status, string> = {
   unavailable: 'Sound unavailable',
 }
 
-export function SoundControl({ opening, status, onPress }: {
-  opening: boolean
+export function SoundControl({ status, onPress }: {
   status: Status
   onPress: () => void
 }) {
   const label = statusText[status]
-  const audible = status === 'on' || status === 'loading'
-  const action = audible ? 'Mute sound' : status === 'off' ? 'Enable sound' : label
+  const active = status === 'on'
+  const action = active || status === 'loading' ? 'Mute sound' : status === 'off' ? 'Unmute sound' : label
 
   return (
     <button
       type="button"
       className="journey-sound"
-      data-opening={opening || undefined}
+      title={action}
       aria-label={action}
       aria-disabled={status === 'unavailable'}
       onClick={onPress}
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M11 5 6 9H3v6h3l5 4z" />
-        {audible ? <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /> : <path d="m16 10 5 5m0-5-5 5" />}
+        {active ? <path d="M15 9a4.25 4.25 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12" /> : <path d="m16 10 5 5m0-5-5 5" />}
       </svg>
-      <span className={opening ? undefined : 'journey-sound-status'} aria-live="polite">{label}</span>
+      <span className="journey-sound-status" aria-live="polite">{label}</span>
     </button>
   )
 }

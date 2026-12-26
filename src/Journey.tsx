@@ -413,14 +413,15 @@ export default function Journey({ fallback }: { fallback: (chapter: number) => v
               <a href="/" data-chapter="fells">Experience</a>
               <a href="/" data-chapter="mapsculpt">Projects</a>
               <a href="/" data-chapter="contact">Contact</a>
-              {soundReady && (
-                <SoundControl
-                  opening={current === 0}
-                  status={status}
-                  onPress={() => action.current?.()}
-                />
-              )}
-              <CvLink className="cv" />
+              <div className="nav-actions">
+                {soundReady && (
+                  <SoundControl
+                    status={status}
+                    onPress={() => action.current?.()}
+                  />
+                )}
+                <CvLink className="cv" />
+              </div>
             </nav>
           </header>
           <nav className="route" aria-label="Jump to chapter">

@@ -32,7 +32,7 @@ for (const engine of [chromium, webkit]) {
       })
       await page.goto(url)
       const sound = page.locator('.journey-sound')
-      assert.equal(await sound.textContent(), 'Sound off')
+      assert.equal(await sound.getAttribute('aria-label'), 'Unmute sound')
       assert.deepEqual(requests, [])
       await sound.press('Enter')
       await page.waitForFunction(() => [...window.soundVoices].some(source =>
@@ -44,9 +44,13 @@ for (const engine of [chromium, webkit]) {
       await page.getByRole('button', { name: 'Mute sound' }).press('Enter')
       assert.equal(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'off')
       const previousRequests = requests.length
-      await page.goto(url + '#forest')
-      assert.equal(await sound.textContent(), 'Sound off')
+      await page.evaluate(() => scrollTo(0, 0))
+      await page.waitForFunction(() => document.querySelector('.route [aria-current]')?.dataset.chapter === 'forest')
+      await page.reload()
+      assert.equal(await sound.getAttribute('aria-label'), 'Unmute sound')
+      await page.mouse.click(15, 150)
       assert.equal(requests.length, previousRequests)
+      assert.equal(await sound.getAttribute('aria-label'), 'Unmute sound')
       await page.route('**/audio/*.m4a', route => route.abort())
       await sound.press('Enter')
       await page.getByRole('button', { name: 'Retry sound' }).waitFor()
@@ -76,7 +80,7 @@ for (const engine of [chromium, webkit]) {
         await page.waitForFunction(chapter =>
           document.querySelector('.route [aria-current]')?.dataset.chapter === chapter, chapter)
         assert.deepEqual(requests, [])
-        await page.getByRole('button', { name: 'Enable sound' }).press('Enter')
+        await page.getByRole('button', { name: 'Unmute sound' }).press('Enter')
         await page.getByRole('button', { name: 'Mute sound' }).waitFor()
         await page.waitForFunction(files => files.every(file =>
           performance.getEntriesByName(location.origin + file).length > 0), files)
@@ -87,3 +91,122 @@ for (const engine of [chromium, webkit]) {
     }
   })
 }
+
+test('chromium · permitted autoplay starts on first and returning visits', async () => {
+  const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' })
+    const requests = []
+    page.on('request', request => {
+      if (request.url().endsWith('.m4a')) requests.push(new URL(request.url()).pathname)
+    })
+    await page.goto(url)
+    const sound = page.getByRole('button', { name: 'Mute sound' })
+    await page.waitForFunction(() => document.querySelector('.journey-sound-status')?.textContent === 'Sound on')
+    assert.deepEqual(requests, ['/audio/woodland.m4a'])
+    const target = await sound.boundingBox()
+    assert.ok(target.width >= 44 && target.height >= 44)
+    const cv = await page.locator('header .cv').boundingBox()
+    assert.equal(cv.x - target.x - target.width, 6)
+    assert.equal(cv.y + cv.height / 2, target.y + target.height / 2)
+    assert.equal(await sound.locator('svg').getAttribute('aria-hidden'), 'true')
+    assert.equal(await sound.locator('.journey-sound-status').evaluate(node => getComputedStyle(node).clipPath), 'inset(50%)')
+
+    await sound.click()
+    await page.getByRole('button', { name: 'Unmute sound' }).click()
+    await sound.waitFor()
+    assert.equal(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'on')
+    await page.reload()
+    await page.waitForFunction(() => document.querySelector('.journey-sound-status')?.textContent === 'Sound on')
+    assert.ok(requests.every(path => path === '/audio/woodland.m4a'))
+  } finally {
+    await browser.close()
+  }
+})
+
+// Playwright marks Chromium page.evaluate() as a user gesture. Read the
+// pre-activation state without granting activation to the page under test.
+async function beforeGesture(page, engine) {
+  if (engine !== chromium) return fn => page.evaluate(fn)
+  const session = await page.context().newCDPSession(page)
+  return async fn => {
+    const { result, exceptionDetails } = await session.send('Runtime.evaluate', {
+      expression: '(' + fn.toString() + ')()',
+      awaitPromise: true,
+      returnByValue: true,
+      userGesture: false,
+    })
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
+    return result.value
+  }
+}
+
+for (const engine of [chromium, webkit]) {
+  test(engine.name() + ' · an eligible gesture unlocks the current soundscape on mobile', async () => {
+    const browser = await engine.launch(engine === chromium ? { args: ['--autoplay-policy=document-user-activation-required'] } : {})
+    try {
+      const page = await browser.newPage({
+        reducedMotion: 'reduce', viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true,
+      })
+      const requests = []
+      page.on('request', request => {
+        if (request.url().endsWith('.m4a')) requests.push(new URL(request.url()).pathname)
+      })
+      const inspect = await beforeGesture(page, engine)
+      await page.goto(url)
+      const mutedIcon = await inspect(async () => {
+        for (let frame = 0; frame < 180; frame++) {
+          const sound = document.querySelector('.journey-sound')
+          if (sound && document.getElementById('portugal').offsetTop > 0) {
+            scrollTo(0, document.getElementById('portugal').offsetTop + 1)
+            if (document.querySelector('.route [aria-current]')?.dataset.chapter === 'portugal') {
+              return sound.querySelector('svg').innerHTML
+            }
+          }
+          await new Promise(resolve => requestAnimationFrame(resolve))
+        }
+        throw new Error('Did not reach Lisbon')
+      })
+      assert.equal(await inspect(() => document.querySelector('.journey-sound').ariaLabel), 'Enable sound')
+      assert.deepEqual(requests, [])
+      await page.touchscreen.tap(12, 180)
+      await page.waitForFunction(() => document.querySelector('.journey-sound-status')?.textContent === 'Sound on')
+      assert.deepEqual(requests, ['/audio/lisbon.m4a'])
+      const sound = page.getByRole('button', { name: 'Mute sound' })
+      assert.notEqual(await sound.locator('svg').innerHTML(), mutedIcon)
+      assert.notEqual(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'off')
+    } finally {
+      await browser.close()
+    }
+  })
+}
+
+test('chromium · the pending icon enables audio on keyboard activation', async () => {
+  const browser = await chromium.launch({ args: ['--autoplay-policy=document-user-activation-required'] })
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce' })
+    const inspect = await beforeGesture(page, chromium)
+    await page.goto(url + '#finland')
+    const label = await inspect(async () => {
+      for (let frame = 0; frame < 180; frame++) {
+        const sound = document.querySelector('.journey-sound')
+        if (sound) {
+          sound.focus()
+          return sound.ariaLabel
+        }
+        await new Promise(resolve => requestAnimationFrame(resolve))
+      }
+      throw new Error('Sound control did not mount')
+    })
+    assert.equal(label, 'Enable sound')
+    await page.keyboard.press('Enter')
+    await page.getByRole('button', { name: 'Mute sound' }).waitFor()
+    await page.waitForFunction(() => {
+      const paths = performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname)
+      return paths.includes('/audio/woodland.m4a') && paths.includes('/audio/freshwater.m4a')
+    })
+    assert.equal(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'on')
+  } finally {
+    await browser.close()
+  }
+})
