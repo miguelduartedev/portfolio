@@ -34,7 +34,9 @@ type Bed = {
 
 const shoreline: Blend = { range: [0.10, 1.10], headroomDb: 0.45 }
 const pineCrossing: Blend = { range: [1.13, 2.13], headroomDb: 0.45 }
-const leaveFinland: Blend = { range: [6.26, 6.96], headroomDb: 0 }
+const leaveFinnishWoodland: Blend = { range: [6.26, 6.77], headroomDb: 0 }
+const lakeToFjord: Blend = { range: [6.33, 6.88], headroomDb: 0.35 }
+const fjordToClearing: Blend = { range: [7.23, 7.84], headroomDb: 0.35 }
 
 function finnishArrival(chapter: number) {
   // A trace arrives with the last part of the plotted route. The full bed
@@ -47,16 +49,16 @@ export const beds: readonly Bed[] = [
     file: '/audio/woodland.m4a', bus: 'environment', seconds: 48,
     passages: [
       { level: 0.87, resident: [0, 1.13], exit: shoreline },
-      { level: 0.65, resident: [4.67, 6.99],
-        enter: { range: [0, 1], headroomDb: 0, progress: finnishArrival }, exit: leaveFinland },
+      { level: 0.65, resident: [4.67, 6.80],
+        enter: { range: [0, 1], headroomDb: 0, progress: finnishArrival }, exit: leaveFinnishWoodland },
     ],
   },
   {
     file: '/audio/freshwater.m4a', bus: 'environment', seconds: 44,
     passages: [
       { level: 0.93, resident: [0.025, 2.17], enter: shoreline, exit: pineCrossing },
-      { level: 0.58, resident: [5.26, 6.99],
-        enter: { range: [5.43, 5.98], headroomDb: 0 }, exit: leaveFinland },
+      { level: 0.58, resident: [5.26, 6.91],
+        enter: { range: [5.43, 5.98], headroomDb: 0 }, exit: lakeToFjord },
     ],
   },
   {
@@ -72,6 +74,31 @@ export const beds: readonly Bed[] = [
       { level: 0.88, resident: [3.27, 4.71],
         enter: { range: [3.43, 3.98], headroomDb: 0 },
         exit: { range: [0.02, 0.58], headroomDb: 0, progress: routeReveal } },
+    ],
+  },
+  {
+    file: '/audio/fjord.m4a', bus: 'environment', seconds: 40,
+    passages: [
+      { level: 0.87, resident: [6.27, 7.88], enter: lakeToFjord, exit: fjordToClearing },
+    ],
+  },
+  {
+    file: '/audio/clearing.m4a', bus: 'environment', seconds: 66,
+    passages: [
+      {
+        level: 0.85, resident: [7.12, 8.96], enter: fjordToClearing,
+        exit: { range: [8.24, 8.93], headroomDb: 0.85 },
+      },
+    ],
+  },
+  {
+    file: '/audio/baltic-coast.m4a', bus: 'environment', seconds: 42,
+    passages: [
+      {
+        level: 0.88, resident: [8.07, 9.98],
+        enter: { range: [8.14, 8.85], headroomDb: 0.85 },
+        exit: { range: [9.18, 9.94], headroomDb: 0 },
+      },
     ],
   },
 ]

@@ -39,7 +39,7 @@ for (const engine of [chromium, webkit]) {
         source.loop && source.loopEnd - source.loopStart === 48))
       await page.evaluate(() => scrollTo(0, document.getElementById('lake').offsetTop * 0.65))
       await page.waitForFunction(() => window.soundVoices.size === 2)
-      await page.evaluate(() => scrollTo(0, document.getElementById('mapsculpt').offsetTop))
+      await page.evaluate(() => scrollTo(0, document.getElementById('contact').offsetTop))
       await page.waitForFunction(() => window.soundVoices.size === 0)
       await page.getByRole('button', { name: 'Mute sound' }).press('Enter')
       assert.equal(await page.evaluate(() => localStorage.getItem('northbound.sound')), 'off')
@@ -59,7 +59,7 @@ for (const engine of [chromium, webkit]) {
       await browser.close()
     }
   })
-  test(engine.name() + ' · direct Lisbon and Finland audio and silent later chapters', async () => {
+  test(engine.name() + ' · direct chapter audio and silent finale', async () => {
     const browser = await engine.launch()
     try {
       const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 393, height: 852 }, hasTouch: true })
@@ -70,9 +70,12 @@ for (const engine of [chromium, webkit]) {
       await page.addInitScript(() => localStorage.setItem('northbound.sound', 'off'))
 
       for (const [chapter, files] of [
-        ['mapsculpt', []],
+        ['contact', []],
         ['portugal', ['/audio/lisbon.m4a']],
         ['finland', ['/audio/freshwater.m4a', '/audio/woodland.m4a']],
+        ['mapsculpt', ['/audio/fjord.m4a']],
+        ['vokri', ['/audio/clearing.m4a']],
+        ['swimcity', ['/audio/baltic-coast.m4a']],
       ]) {
         await page.goto('about:blank')
         requests.length = 0
