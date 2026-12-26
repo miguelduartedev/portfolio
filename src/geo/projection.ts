@@ -5,6 +5,8 @@ export const ease = (a: number, b: number, value: number) => {
   return t * t * (3 - 2 * t)
 }
 
+export const routeReveal = (progress: number) => ease(4.28, 4.96, progress)
+
 export function camera(
   w: number,
   h: number,

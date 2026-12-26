@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createGlPlate } from './plate-renderer'
 import { createCpuPlate } from './cpu-plate'
-import { camera, ease, radians } from './projection'
-import { GeographicInk, routeReveal } from './ink'
+import { camera, ease, radians, routeReveal } from './projection'
+import { GeographicInk } from './ink'
 import './geography.css'
 import { portrait } from '../journey-assets'
 
